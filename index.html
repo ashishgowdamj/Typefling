@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="paper" data-ui-mode="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Typefling — Kinetic Typography Library</title>
+  <meta name="description" content="Interactive kinetic typography library: type any phrase, grab and fling letters, switch physics presets, and export PNG posters or shareable links." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500..800;1,6..96,500..700&family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Onest:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Sticky Top Navigation Bar -->
+  <header class="site-header" aria-label="Primary navigation">
+    <div class="header-inner">
+      <a href="#playground" class="brand-link" aria-label="Typefling home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="none">
+            <path d="M4 5.5H16M10 5.5V15.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+            <circle cx="15.5" cy="14.5" r="2.5" fill="var(--accent)" />
+          </svg>
+        </span>
+        <span class="brand-wordmark">Typefling</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Sections">
+        <a href="#library-intro" class="nav-link is-active">
+          <span>Library</span>
+          <svg class="nav-underline" width="44" height="6" viewBox="0 0 44 6" fill="none" aria-hidden="true">
+            <path d="M2 4.5C14 1.5 30 1.5 42 4.5" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </a>
+        <a href="#playground" class="nav-link">Playground</a>
+        <a href="#shortcuts" class="nav-link">Shortcuts</a>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          class="header-pill"
+          id="motion-toggle"
+          aria-pressed="false"
+          title="Toggle reduced motion"
+        >
+          <span class="motion-dot" aria-hidden="true"></span>
+          <span id="motion-label">Motion: Full</span>
+        </button>
+
+        <button
+          type="button"
+          class="header-pill header-pill-accent"
+          id="export-png-btn"
+          title="Save current kinetic frame as PNG"
+        >
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M8 2.5v7.5m0 0L5 7m3 3l3-3M3 12.5h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>Save PNG</span>
+        </button>
+
+        <button
+          type="button"
+          class="theme-icon-btn"
+          id="ui-mode-toggle"
+          aria-pressed="false"
+          aria-label="Switch to dark mode"
+          title="Switch Light / Dark mode"
+        >
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <circle cx="8" cy="8" r="3.1" stroke="currentColor" stroke-width="1.5" />
+            <path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+          </svg>
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M13.2 9.9A5.5 5.5 0 016.1 2.8a5.5 5.5 0 107.1 7.1z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Two-Column Library Shell -->
+  <div class="library-shell">
+    <div class="main-column">
+      <!-- Concise Intro -->
+      <section class="library-intro" id="library-intro">
+        <h1 class="intro-title">Library</h1>
+        <p class="intro-meta">16 specimens · 4 collections · spring physics &amp; PNG export</p>
+        <p class="intro-copy">
+          Type any phrase, grab and fling individual letters, or click a specimen below to load its physics, typeface, and ink.
+        </p>
+        <div class="intro-links">
+          <button type="button" class="inline-action" id="share-btn">
+            <span id="share-label">Share scene link</span>
+          </button>
+          <span class="dot-sep" aria-hidden="true">·</span>
+          <button type="button" class="inline-action" id="specs-btn">
+            <span id="specs-label">Copy JSON specs</span>
+          </button>
+          <span class="dot-sep" aria-hidden="true">·</span>
+          <button type="button" class="inline-action" id="intro-png-btn">Save PNG poster</button>
+        </div>
+      </section>
+
+      <!-- Live Interactive Playground Stage -->
+      <section class="playground-section" id="playground" aria-label="Interactive kinetic typography stage">
+        <main class="stage" id="stage" tabindex="-1">
+          <canvas class="stage-canvas" id="stage-canvas" aria-hidden="true"></canvas>
+
+          <div class="artboard-chrome" aria-hidden="true">
+            <div class="artboard-top-bar">
+              <div class="specimen-tag">
+                <span class="specimen-code">TF—01</span>
+                <svg class="oscilloscope" id="oscilloscope" width="70" height="18" viewBox="0 0 76 20" fill="none">
+                  <path id="osc-path" d="M2 10 L74 10" stroke="var(--accent)" stroke-width="1.6" stroke-linecap="round" />
+                </svg>
+              </div>
+              <div class="live-readout" id="telemetry">ELASTIC · k260 · c16 · 60fps</div>
+            </div>
+            <span class="crop-mark crop-tl"></span>
+            <span class="crop-mark crop-tr"></span>
+            <span class="crop-mark crop-bl"></span>
+            <span class="crop-mark crop-br"></span>
+            <div class="artboard-horizon"></div>
+          </div>
+
+          <div
+            class="type-layer"
+            id="type-layer"
+            data-font="bricolage"
+            data-size="md"
+            data-tracking="normal"
+            data-case="normal"
+            role="region"
+            aria-label="Live kinetic letters"
+          ></div>
+        </main>
+
+        <!-- Stage Input & Pulse Bar -->
+        <div class="stage-command-bar">
+          <label class="sr-only" for="phrase-input">Phrase to animate</label>
+          <div class="command-input-wrap">
+            <span class="command-aa" aria-hidden="true">Aa</span>
+            <input
+              id="phrase-input"
+              class="phrase-input"
+              type="text"
+              maxlength="40"
+              value="Pull &amp; Fling"
+              placeholder="Type a phrase…"
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <span class="char-count" id="char-count" aria-hidden="true">12/40</span>
+            <button type="button" class="icon-btn" id="clear-btn" aria-label="Clear phrase" title="Clear phrase">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M4 4L12 12M12 4L4 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="command-actions">
+            <button type="button" class="cmd-btn cmd-primary" id="pulse-btn" title="Send shockwave pulse (Space)">
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <circle cx="8" cy="8" r="2.2" fill="currentColor" />
+                <circle cx="8" cy="8" r="5.5" stroke="currentColor" stroke-width="1.4" stroke-dasharray="2.4 2.4" />
+              </svg>
+              <span>Pulse</span>
+            </button>
+            <button type="button" class="cmd-btn" id="reset-btn" title="Reset letters to baseline (Esc)">
+              <span>Reset</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Grouped Specimen Gallery (rendered dynamically from specimens.js) -->
+      <div class="gallery-groups" id="gallery-groups"></div>
+
+      <!-- Compact Keyboard & Touch Reference -->
+      <section class="shortcuts-section" id="shortcuts" aria-label="Keyboard and interaction shortcuts">
+        <h2 class="section-heading">Controls &amp; Shortcuts</h2>
+        <div class="shortcut-list">
+          <div class="shortcut-item"><kbd>Drag</kbd><span>Grab &amp; fling any letter</span></div>
+          <div class="shortcut-item"><kbd>Space</kbd><span>Trigger radial pulse</span></div>
+          <div class="shortcut-item"><kbd>Esc</kbd><span>Reset letters to baseline</span></div>
+          <div class="shortcut-item"><kbd>Tab</kbd><span>Focus &amp; bounce individual letters</span></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Sticky Right "On this page" Section Index -->
+    <aside class="page-index" aria-label="On this page">
+      <div class="page-index-sticky">
+        <h2 class="index-title">On this page</h2>
+        <nav class="index-nav" id="index-nav">
+          <a href="#playground" class="index-link" data-section="playground" aria-current="location">Playground</a>
+          <a href="#spring-bounce" class="index-link" data-section="spring-bounce">Spring &amp; Bounce</a>
+          <a href="#editorial-serif" class="index-link" data-section="editorial-serif">Editorial &amp; Serif</a>
+          <a href="#magnetic-wave" class="index-link" data-section="magnetic-wave">Magnetic &amp; Wave</a>
+          <a href="#gravity-orbit" class="index-link" data-section="gravity-orbit">Gravity &amp; Orbit</a>
+          <a href="#shortcuts" class="index-link" data-section="shortcuts">Shortcuts</a>
+        </nav>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Persistent Bottom-Center Floating Control Dock -->
+  <div class="floating-dock-wrap" aria-label="Persistent physics and style controls">
+    <!-- Popover for Typography, Spring Feel & Ink Palette -->
+    <div class="tune-popover" id="tune-popover" hidden>
+      <div class="popover-section">
+        <span class="popover-label">Typeface</span>
+        <div class="segmented" id="font-group" role="group" aria-label="Typeface">
+          <button type="button" class="seg-btn is-active" data-font="bricolage" aria-pressed="true">Bricolage</button>
+          <button type="button" class="seg-btn" data-font="bodoni" aria-pressed="false">Bodoni</button>
+          <button type="button" class="seg-btn" data-font="instrument" aria-pressed="false">Serif</button>
+          <button type="button" class="seg-btn" data-font="mono" aria-pressed="false">Mono</button>
+        </div>
+      </div>
+
+      <div class="popover-row">
+        <div class="popover-section">
+          <span class="popover-label">Size</span>
+          <div class="segmented" id="size-group" role="group" aria-label="Size">
+            <button type="button" class="seg-btn" data-size="sm" aria-pressed="false">S</button>
+            <button type="button" class="seg-btn is-active" data-size="md" aria-pressed="true">M</button>
+            <button type="button" class="seg-btn" data-size="lg" aria-pressed="false">L</button>
+          </div>
+        </div>
+
+        <div class="popover-section">
+          <span class="popover-label">Track</span>
+          <div class="segmented" id="tracking-group" role="group" aria-label="Tracking">
+            <button type="button" class="seg-btn" data-tracking="tight" aria-pressed="false">Tight</button>
+            <button type="button" class="seg-btn is-active" data-tracking="normal" aria-pressed="true">Norm</button>
+            <button type="button" class="seg-btn" data-tracking="wide" aria-pressed="false">Wide</button>
+          </div>
+        </div>
+
+        <div class="popover-section">
+          <span class="popover-label">Case</span>
+          <button type="button" class="case-btn" id="case-toggle" aria-pressed="false" title="Toggle uppercase">AA</button>
+        </div>
+      </div>
+
+      <div class="popover-section">
+        <div class="popover-label-row">
+          <span class="popover-label">Spring Feel</span>
+          <div class="feel-presets" id="feel-group">
+            <button type="button" class="feel-btn is-active" data-feel="snappy">Snappy</button>
+            <button type="button" class="feel-btn" data-feel="bouncy">Bouncy</button>
+            <button type="button" class="feel-btn" data-feel="floaty">Floaty</button>
+          </div>
+        </div>
+        <div class="sliders-stack">
+          <label class="slider-row" for="stiffness-range">
+            <span class="slider-name">Tension</span>
+            <input id="stiffness-range" type="range" min="90" max="520" step="10" value="260" />
+            <span class="slider-val" id="stiffness-val">260</span>
+          </label>
+          <label class="slider-row" for="damping-range">
+            <span class="slider-name">Friction</span>
+            <input id="damping-range" type="range" min="6" max="38" step="1" value="16" />
+            <span class="slider-val" id="damping-val">16</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="popover-section">
+        <span class="popover-label">Ink Palette</span>
+        <div class="palette-row" id="theme-group">
+          <button type="button" class="palette-pill is-active" data-theme="paper" aria-pressed="true">
+            <span class="swatch-dot" style="background: #faf7f0; border-color: #151412;"></span>
+            <span>Paper</span>
+          </button>
+          <button type="button" class="palette-pill" data-theme="cobalt" aria-pressed="false">
+            <span class="swatch-dot" style="background: #1634eb;"></span>
+            <span>Cobalt</span>
+          </button>
+          <button type="button" class="palette-pill" data-theme="matcha" aria-pressed="false">
+            <span class="swatch-dot" style="background: #103228;"></span>
+            <span>Matcha</span>
+          </button>
+          <button type="button" class="palette-pill" data-theme="obsidian" aria-pressed="false">
+            <span class="swatch-dot" style="background: #141721;"></span>
+            <span>Obsidian</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Persistent Floating Pill -->
+    <div class="floating-dock">
+      <div class="dock-modes" id="mode-group" role="radiogroup" aria-label="Motion mode">
+        <button type="button" class="dock-btn is-active" data-mode="elastic" role="radio" aria-checked="true" aria-label="Elastic">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M2 8h2.5l1.5-4 2 8 2-8 1.5 4H14" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>Elastic</span>
+        </button>
+        <button type="button" class="dock-btn" data-mode="magnet" role="radio" aria-checked="false" aria-label="Magnet">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M4.5 3.5v4.8a3.5 3.5 0 007 0V3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+          </svg>
+          <span>Magnet</span>
+        </button>
+        <button type="button" class="dock-btn" data-mode="wave" role="radio" aria-checked="false" aria-label="Wave">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M2 8c1.5-3.5 3-3.5 4.5 0s3 3.5 4.5 0 2.5-2 3-1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+          </svg>
+          <span>Wave</span>
+        </button>
+        <button type="button" class="dock-btn" data-mode="gravity" role="radio" aria-checked="false" aria-label="Gravity">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M8 2.5v8.5m0 0l-3-3m3 3l3-3M3 13.5h10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>Gravity</span>
+        </button>
+        <button type="button" class="dock-btn" data-mode="orbit" role="radio" aria-checked="false" aria-label="Orbit">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <ellipse cx="8" cy="8" rx="5.8" ry="2.8" transform="rotate(-24 8 8)" stroke="currentColor" stroke-width="1.3" />
+            <circle cx="8" cy="8" r="1.6" fill="currentColor" />
+          </svg>
+          <span>Orbit</span>
+        </button>
+      </div>
+
+      <span class="dock-divider" aria-hidden="true"></span>
+
+      <button
+        type="button"
+        class="dock-tune-btn"
+        id="tune-toggle"
+        aria-expanded="false"
+        aria-controls="tune-popover"
+      >
+        <span class="tune-swatch" id="tune-swatch" aria-hidden="true"></span>
+        <span>Customize</span>
+        <svg class="tune-chevron" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M4 10l4-4 4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

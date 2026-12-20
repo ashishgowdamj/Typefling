@@ -1,0 +1,710 @@
+import { SpringEngine } from "./physics.js";
+import { encodeSceneUrl, decodeSceneUrl, buildSpecsJson, exportPosterPng } from "./export.js";
+import { SPECIMEN_COLLECTIONS } from "./specimens.js";
+
+const stageEl = document.getElementById("stage");
+const typeLayerEl = document.getElementById("type-layer");
+const canvasEl = document.getElementById("stage-canvas");
+const oscPath = document.getElementById("osc-path");
+const phraseInput = document.getElementById("phrase-input");
+const charCountEl = document.getElementById("char-count");
+const clearBtn = document.getElementById("clear-btn");
+const pulseBtn = document.getElementById("pulse-btn");
+const resetBtn = document.getElementById("reset-btn");
+const modeGroup = document.getElementById("mode-group");
+const fontGroup = document.getElementById("font-group");
+const sizeGroup = document.getElementById("size-group");
+const trackingGroup = document.getElementById("tracking-group");
+const caseToggle = document.getElementById("case-toggle");
+const feelGroup = document.getElementById("feel-group");
+const themeGroup = document.getElementById("theme-group");
+const stiffnessRange = document.getElementById("stiffness-range");
+const stiffnessVal = document.getElementById("stiffness-val");
+const dampingRange = document.getElementById("damping-range");
+const dampingVal = document.getElementById("damping-val");
+const telemetryEl = document.getElementById("telemetry");
+const motionToggle = document.getElementById("motion-toggle");
+const motionLabel = document.getElementById("motion-label");
+const uiModeToggle = document.getElementById("ui-mode-toggle");
+const shareBtn = document.getElementById("share-btn");
+const shareLabel = document.getElementById("share-label");
+const specsBtn = document.getElementById("specs-btn");
+const specsLabel = document.getElementById("specs-label");
+const exportPngBtn = document.getElementById("export-png-btn");
+const introPngBtn = document.getElementById("intro-png-btn");
+const galleryGroupsEl = document.getElementById("gallery-groups");
+const indexNavEl = document.getElementById("index-nav");
+const tuneToggle = document.getElementById("tune-toggle");
+const tunePopover = document.getElementById("tune-popover");
+
+const MAX_CHARS = 40;
+
+const FEEL_PRESETS = {
+  snappy: { k: 260, c: 16 },
+  bouncy: { k: 340, c: 9 },
+  floaty: { k: 120, c: 10 },
+};
+
+const THEME_PALETTES = {
+  paper: {
+    accent: "#d63815",
+    alt: "#1534e6",
+    board: "#fbf8f1",
+    dot: "rgba(21, 20, 18, 0.12)",
+    rule: "rgba(21, 20, 18, 0.2)",
+    face: "#141311",
+    shadow: "#d63815",
+    echo: "rgba(21, 20, 18, 0.12)",
+  },
+  cobalt: {
+    accent: "#ffd13b",
+    alt: "#ff5a36",
+    board: "#1634eb",
+    dot: "rgba(250, 245, 235, 0.18)",
+    rule: "rgba(250, 245, 235, 0.34)",
+    face: "#faf5eb",
+    shadow: "#09177a",
+    echo: "rgba(250, 245, 235, 0.2)",
+  },
+  matcha: {
+    accent: "#c8f135",
+    alt: "#ff6b4a",
+    board: "#103228",
+    dot: "rgba(243, 239, 228, 0.15)",
+    rule: "rgba(200, 241, 53, 0.35)",
+    face: "#f3efe4",
+    shadow: "#061611",
+    echo: "rgba(243, 239, 228, 0.18)",
+  },
+  obsidian: {
+    accent: "#ff5a36",
+    alt: "#ffd13b",
+    board: "#141721",
+    dot: "rgba(246, 241, 231, 0.11)",
+    rule: "rgba(246, 241, 231, 0.22)",
+    face: "#f6f1e7",
+    shadow: "#ff5a36",
+    echo: "rgba(246, 241, 231, 0.14)",
+  },
+};
+
+const state = {
+  phrase: "Pull & Fling",
+  mode: "elastic",
+  font: "bricolage",
+  size: "md",
+  tracking: "normal",
+  uppercase: false,
+  theme: "paper",
+  uiMode: "light",
+  stiffness: 260,
+  damping: 16,
+  activeSpecimenId: "pull-fling",
+};
+
+function updateOscilloscope(energy, now) {
+  if (!oscPath) return;
+  const amp = Math.min(7.5, energy * 14);
+  if (amp < 0.25) {
+    oscPath.setAttribute("d", "M2 10 L74 10");
+    return;
+  }
+  const phase = now * 0.018;
+  let d = "M2 10";
+  for (let x = 2; x <= 74; x += 4) {
+    const env = Math.sin(((x - 2) / 72) * Math.PI);
+    const y = 10 + Math.sin(x * 0.24 + phase) * amp * env;
+    d += ` L${x} ${y.toFixed(1)}`;
+  }
+  oscPath.setAttribute("d", d);
+}
+
+const engine = new SpringEngine({
+  stageEl,
+  typeLayerEl,
+  canvasEl,
+  onTelemetry(fps) {
+    telemetryEl.textContent = `${state.mode.toUpperCase()} · k${engine.stiffness} · c${engine.damping} · ${fps}fps`;
+  },
+  onOscilloscope: updateOscilloscope,
+});
+
+function updateCharCount(len) {
+  charCountEl.textContent = `${len}/${MAX_CHARS}`;
+}
+
+function renderPhrase(rawText, { entrance = true } = {}) {
+  const text = rawText.slice(0, MAX_CHARS);
+  state.phrase = text;
+  typeLayerEl.innerHTML = "";
+
+  if (!text.trim()) {
+    const empty = document.createElement("span");
+    empty.className = "stage-empty";
+    empty.textContent = "Type something below to bring it to life";
+    typeLayerEl.appendChild(empty);
+    engine.setGlyphs([], { entrance: false });
+    return;
+  }
+
+  const glyphRecords = [];
+  const tokens = text.split(/(\s+)/);
+
+  for (const token of tokens) {
+    if (!token) continue;
+    if (/^\s+$/.test(token)) {
+      const space = document.createElement("span");
+      space.className = "glyph-space";
+      space.setAttribute("aria-hidden", "true");
+      typeLayerEl.appendChild(space);
+      continue;
+    }
+
+    const wordSpan = document.createElement("span");
+    wordSpan.className = "word-group";
+
+    for (const ch of Array.from(token)) {
+      const slot = document.createElement("span");
+      slot.className = "glyph-slot";
+      slot.dataset.char = state.uppercase ? ch.toUpperCase() : ch;
+
+      const charEl = document.createElement("span");
+      charEl.className = "glyph-char";
+      charEl.textContent = ch;
+      charEl.dataset.glyph = "true";
+      charEl.tabIndex = 0;
+      charEl.setAttribute("role", "button");
+      charEl.setAttribute("aria-label", `Letter ${ch}, press Enter or Space to bounce`);
+
+      slot.appendChild(charEl);
+      wordSpan.appendChild(slot);
+      glyphRecords.push({ el: charEl, slotEl: slot, char: ch });
+    }
+
+    typeLayerEl.appendChild(wordSpan);
+  }
+
+  requestAnimationFrame(() => {
+    engine.setGlyphs(glyphRecords, { entrance });
+  });
+}
+
+function setMode(mode) {
+  if (!["elastic", "magnet", "wave", "gravity", "orbit"].includes(mode)) return;
+  state.mode = mode;
+  modeGroup.querySelectorAll(".dock-btn").forEach((b) => {
+    const active = b.dataset.mode === mode;
+    b.classList.toggle("is-active", active);
+    b.setAttribute("aria-checked", String(active));
+  });
+  engine.setParams({ mode });
+  telemetryEl.textContent = `${mode.toUpperCase()} · k${engine.stiffness} · c${engine.damping}`;
+}
+
+function setFont(font) {
+  if (!["bricolage", "bodoni", "instrument", "mono"].includes(font)) return;
+  state.font = font;
+  typeLayerEl.dataset.font = font;
+  fontGroup.querySelectorAll(".seg-btn").forEach((b) => {
+    const active = b.dataset.font === font;
+    b.classList.toggle("is-active", active);
+    b.setAttribute("aria-pressed", String(active));
+  });
+  requestAnimationFrame(() => engine.measureAnchors());
+}
+
+function setSize(size) {
+  if (!["sm", "md", "lg"].includes(size)) return;
+  state.size = size;
+  typeLayerEl.dataset.size = size;
+  sizeGroup.querySelectorAll(".seg-btn").forEach((b) => {
+    const active = b.dataset.size === size;
+    b.classList.toggle("is-active", active);
+    b.setAttribute("aria-pressed", String(active));
+  });
+  requestAnimationFrame(() => engine.measureAnchors());
+}
+
+function setTracking(tracking) {
+  if (!["tight", "normal", "wide"].includes(tracking)) return;
+  state.tracking = tracking;
+  typeLayerEl.dataset.tracking = tracking;
+  trackingGroup.querySelectorAll(".seg-btn").forEach((b) => {
+    const active = b.dataset.tracking === tracking;
+    b.classList.toggle("is-active", active);
+    b.setAttribute("aria-pressed", String(active));
+  });
+  requestAnimationFrame(() => engine.measureAnchors());
+}
+
+function setUppercase(upper) {
+  state.uppercase = Boolean(upper);
+  typeLayerEl.dataset.case = state.uppercase ? "upper" : "normal";
+  caseToggle.setAttribute("aria-pressed", String(state.uppercase));
+  typeLayerEl.querySelectorAll(".glyph-slot").forEach((slot) => {
+    const ch = slot.querySelector(".glyph-char")?.textContent || "";
+    slot.dataset.char = state.uppercase ? ch.toUpperCase() : ch;
+  });
+  requestAnimationFrame(() => engine.measureAnchors());
+}
+
+function setTheme(theme) {
+  if (!THEME_PALETTES[theme]) return;
+  state.theme = theme;
+  document.documentElement.dataset.theme = theme;
+  themeGroup.querySelectorAll(".palette-pill").forEach((b) => {
+    const active = b.dataset.theme === theme;
+    b.classList.toggle("is-active", active);
+    b.setAttribute("aria-pressed", String(active));
+  });
+  const palette = THEME_PALETTES[theme];
+  engine.setThemeColors(palette.accent, palette.alt);
+}
+
+function setUiMode(mode, { pairInk = false } = {}) {
+  const next = mode === "dark" ? "dark" : "light";
+  state.uiMode = next;
+  document.documentElement.dataset.uiMode = next;
+  const isDark = next === "dark";
+  uiModeToggle.setAttribute("aria-pressed", String(isDark));
+  uiModeToggle.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
+
+  if (pairInk) {
+    if (isDark && state.theme === "paper") setTheme("obsidian");
+    else if (!isDark && state.theme === "obsidian") setTheme("paper");
+  }
+}
+
+function syncFeelPresetHighlight() {
+  feelGroup.querySelectorAll(".feel-btn").forEach((b) => {
+    const preset = FEEL_PRESETS[b.dataset.feel];
+    const matches = preset && preset.k === state.stiffness && preset.c === state.damping;
+    b.classList.toggle("is-active", Boolean(matches));
+  });
+}
+
+function setSpring(k, c) {
+  state.stiffness = k;
+  state.damping = c;
+  stiffnessRange.value = String(k);
+  stiffnessVal.textContent = String(k);
+  dampingRange.value = String(c);
+  dampingVal.textContent = String(c);
+  engine.setParams({ stiffness: k, damping: c });
+  syncFeelPresetHighlight();
+}
+
+function syncActiveTile(specimenId) {
+  state.activeSpecimenId = specimenId;
+  galleryGroupsEl.querySelectorAll(".specimen-tile").forEach((tile) => {
+    const active = tile.dataset.specimenId === specimenId;
+    tile.classList.toggle("is-active", active);
+    tile.setAttribute("aria-pressed", String(active));
+  });
+}
+
+function applySpecimen(spec) {
+  phraseInput.value = spec.phrase;
+  updateCharCount(spec.phrase.length);
+  setMode(spec.mode);
+  setFont(spec.font);
+  setSize(spec.size);
+  setTracking(spec.tracking);
+  setUppercase(spec.uppercase);
+  setTheme(spec.theme);
+  setSpring(spec.k, spec.c);
+  syncActiveTile(spec.id);
+  renderPhrase(spec.phrase, { entrance: true });
+
+  const rect = stageEl.getBoundingClientRect();
+  if (rect.top < 58) {
+    stageEl.scrollIntoView({
+      behavior: engine.reducedMotion ? "auto" : "smooth",
+      block: "center",
+    });
+  }
+}
+
+// Render Grouped Specimen Gallery
+function renderGallery() {
+  galleryGroupsEl.innerHTML = "";
+  for (const group of SPECIMEN_COLLECTIONS) {
+    const section = document.createElement("section");
+    section.className = "collection-section";
+    section.id = group.id;
+
+    const header = document.createElement("div");
+    header.className = "collection-header";
+
+    const titleWrap = document.createElement("div");
+    titleWrap.className = "collection-title-wrap";
+    const h2 = document.createElement("h2");
+    h2.className = "collection-title";
+    h2.textContent = group.title;
+    const meta = document.createElement("span");
+    meta.className = "collection-meta";
+    meta.textContent = group.meta;
+    titleWrap.append(h2, meta);
+
+    const actionBtn = document.createElement("button");
+    actionBtn.type = "button";
+    actionBtn.className = "collection-action";
+    actionBtn.textContent = "Load first";
+    actionBtn.addEventListener("click", () => {
+      if (group.specimens[0]) {
+        applySpecimen(group.specimens[0]);
+        stageEl.scrollIntoView({ behavior: engine.reducedMotion ? "auto" : "smooth", block: "center" });
+      }
+    });
+
+    header.append(titleWrap, actionBtn);
+
+    const grid = document.createElement("div");
+    grid.className = "specimen-grid";
+
+    for (const spec of group.specimens) {
+      const tile = document.createElement("button");
+      tile.type = "button";
+      tile.className = "specimen-tile";
+      if (spec.id === state.activeSpecimenId) tile.classList.add("is-active");
+      tile.dataset.specimenId = spec.id;
+      tile.setAttribute("aria-pressed", String(spec.id === state.activeSpecimenId));
+
+      const preview = document.createElement("div");
+      preview.className = "tile-preview";
+      preview.dataset.tileTheme = spec.theme;
+
+      const glyph = document.createElement("span");
+      glyph.className = "tile-glyph";
+      glyph.dataset.tileFont = spec.font;
+      glyph.textContent = spec.sample;
+      preview.appendChild(glyph);
+
+      const label = document.createElement("span");
+      label.className = "tile-label";
+      label.textContent = spec.label;
+
+      tile.append(preview, label);
+      tile.addEventListener("click", () => {
+        applySpecimen(spec);
+      });
+
+      grid.appendChild(tile);
+    }
+
+    section.append(header, grid);
+    galleryGroupsEl.appendChild(section);
+  }
+}
+
+// Sticky "On this page" Section Index Observer
+function initSectionObserver() {
+  const sections = ["playground", ...SPECIMEN_COLLECTIONS.map((g) => g.id), "shortcuts"]
+    .map((id) => document.getElementById(id))
+    .filter(Boolean);
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          const id = entry.target.id;
+          indexNavEl.querySelectorAll(".index-link").forEach((link) => {
+            if (link.dataset.section === id) {
+              link.setAttribute("aria-current", "location");
+            } else {
+              link.removeAttribute("aria-current");
+            }
+          });
+        }
+      }
+    },
+    { rootMargin: "-20% 0px -60% 0px", threshold: 0.05 }
+  );
+
+  sections.forEach((sec) => observer.observe(sec));
+}
+
+// Tune Popover
+function setPopoverOpen(open) {
+  tunePopover.hidden = !open;
+  tuneToggle.setAttribute("aria-expanded", String(open));
+}
+
+tuneToggle.addEventListener("click", (e) => {
+  e.stopPropagation();
+  setPopoverOpen(tunePopover.hidden);
+});
+
+document.addEventListener("click", (e) => {
+  if (!tunePopover.hidden && !e.target.closest(".floating-dock-wrap")) {
+    setPopoverOpen(false);
+  }
+});
+
+// Phrase input handling
+phraseInput.addEventListener("input", () => {
+  const val = phraseInput.value;
+  updateCharCount(val.length);
+  syncActiveTile("");
+  renderPhrase(val, { entrance: true });
+});
+
+clearBtn.addEventListener("click", () => {
+  phraseInput.value = "";
+  updateCharCount(0);
+  syncActiveTile("");
+  renderPhrase("", { entrance: false });
+  phraseInput.focus();
+});
+
+// Controls
+modeGroup.addEventListener("click", (e) => {
+  const btn = e.target.closest("[data-mode]");
+  if (btn) setMode(btn.dataset.mode);
+});
+
+fontGroup.addEventListener("click", (e) => {
+  const btn = e.target.closest("[data-font]");
+  if (btn) setFont(btn.dataset.font);
+});
+
+sizeGroup.addEventListener("click", (e) => {
+  const btn = e.target.closest("[data-size]");
+  if (btn) setSize(btn.dataset.size);
+});
+
+trackingGroup.addEventListener("click", (e) => {
+  const btn = e.target.closest("[data-tracking]");
+  if (btn) setTracking(btn.dataset.tracking);
+});
+
+caseToggle.addEventListener("click", () => {
+  setUppercase(!state.uppercase);
+});
+
+feelGroup.addEventListener("click", (e) => {
+  const btn = e.target.closest("[data-feel]");
+  if (!btn) return;
+  const preset = FEEL_PRESETS[btn.dataset.feel];
+  if (preset) setSpring(preset.k, preset.c);
+});
+
+themeGroup.addEventListener("click", (e) => {
+  const btn = e.target.closest("[data-theme]");
+  if (btn) setTheme(btn.dataset.theme);
+});
+
+stiffnessRange.addEventListener("input", () => {
+  setSpring(Number(stiffnessRange.value), state.damping);
+});
+
+dampingRange.addEventListener("input", () => {
+  setSpring(state.stiffness, Number(dampingRange.value));
+});
+
+// Pulse & Reset
+pulseBtn.addEventListener("click", () => {
+  engine.triggerPulse();
+});
+
+resetBtn.addEventListener("click", () => {
+  if (engine.mode === "gravity") setMode("elastic");
+  engine.reset();
+});
+
+// Share & Export actions
+function flashLabel(el, tempText, originalText) {
+  el.textContent = tempText;
+  setTimeout(() => {
+    el.textContent = originalText;
+  }, 1600);
+}
+
+shareBtn.addEventListener("click", async () => {
+  const shareUrl = encodeSceneUrl(state);
+  window.history.replaceState(null, "", shareUrl);
+  try {
+    await navigator.clipboard.writeText(shareUrl);
+    flashLabel(shareLabel, "Link copied!", "Share scene link");
+  } catch {
+    flashLabel(shareLabel, "URL updated", "Share scene link");
+  }
+});
+
+specsBtn.addEventListener("click", async () => {
+  const specs = buildSpecsJson(state);
+  try {
+    await navigator.clipboard.writeText(specs);
+    flashLabel(specsLabel, "Specs copied!", "Copy JSON specs");
+  } catch {
+    flashLabel(specsLabel, "Specs ready", "Copy JSON specs");
+  }
+});
+
+function handleExportPng() {
+  const snapshot = engine.getSnapshotData();
+  const themeStyle = THEME_PALETTES[state.theme] || THEME_PALETTES.paper;
+  exportPosterPng({
+    snapshot,
+    typeLayerEl,
+    themeStyle,
+    uppercase: state.uppercase,
+  });
+}
+
+exportPngBtn.addEventListener("click", handleExportPng);
+introPngBtn.addEventListener("click", handleExportPng);
+
+// Stage pointer & touch interactions
+stageEl.addEventListener("pointerdown", (e) => {
+  const glyphEl = e.target.closest('[data-glyph="true"]');
+  if (glyphEl) {
+    stageEl.setPointerCapture(e.pointerId);
+    engine.grabGlyphAt(glyphEl, e.clientX, e.clientY);
+  } else {
+    engine.updatePointer(e.clientX, e.clientY, true);
+    engine.triggerPulse(
+      e.clientX - engine.stageRect.left,
+      e.clientY - engine.stageRect.top
+    );
+  }
+});
+
+stageEl.addEventListener("pointermove", (e) => {
+  engine.updatePointer(e.clientX, e.clientY, true);
+});
+
+stageEl.addEventListener("pointerup", (e) => {
+  if (stageEl.hasPointerCapture(e.pointerId)) {
+    stageEl.releasePointerCapture(e.pointerId);
+  }
+  engine.releasePointer();
+});
+
+stageEl.addEventListener("pointercancel", () => {
+  engine.releasePointer();
+});
+
+stageEl.addEventListener("pointerleave", () => {
+  if (!engine.grabbed) {
+    engine.releasePointer();
+  }
+});
+
+// Keyboard accessibility on individual letters
+typeLayerEl.addEventListener("keydown", (e) => {
+  const glyphEl = e.target.closest('[data-glyph="true"]');
+  if (!glyphEl) return;
+  if (e.key === "Enter" || e.key === " ") {
+    e.preventDefault();
+    const rect = glyphEl.getBoundingClientRect();
+    engine.triggerPulse(
+      rect.left - engine.stageRect.left + rect.width / 2,
+      rect.top - engine.stageRect.top + rect.height / 2
+    );
+  }
+});
+
+// Global keyboard shortcuts
+window.addEventListener("keydown", (e) => {
+  const activeTag = document.activeElement?.tagName;
+  const isTyping = activeTag === "INPUT" || activeTag === "TEXTAREA";
+
+  if (e.key === "Escape") {
+    if (!tunePopover.hidden) {
+      setPopoverOpen(false);
+      return;
+    }
+    if (engine.mode === "gravity") setMode("elastic");
+    engine.reset();
+    return;
+  }
+
+  if (!isTyping && e.code === "Space" && !e.target.closest("button")) {
+    e.preventDefault();
+    engine.triggerPulse();
+    return;
+  }
+
+  if (
+    !isTyping &&
+    !e.metaKey &&
+    !e.ctrlKey &&
+    !e.altKey &&
+    e.key.length === 1 &&
+    e.key !== " " &&
+    activeTag !== "INPUT"
+  ) {
+    phraseInput.focus();
+  }
+});
+
+// Reduced motion support
+const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+function applyReducedMotion(reduced) {
+  document.documentElement.classList.toggle("reduced-motion", reduced);
+  motionToggle.setAttribute("aria-pressed", String(reduced));
+  motionLabel.textContent = reduced ? "Motion: Reduced" : "Motion: Full";
+  engine.setReducedMotion(reduced);
+  if (reduced && oscPath) oscPath.setAttribute("d", "M2 10 L74 10");
+}
+
+motionToggle.addEventListener("click", () => {
+  const next = motionToggle.getAttribute("aria-pressed") !== "true";
+  applyReducedMotion(next);
+});
+
+motionQuery.addEventListener("change", (e) => {
+  applyReducedMotion(e.matches);
+});
+
+uiModeToggle.addEventListener("click", () => {
+  const next = state.uiMode === "dark" ? "light" : "dark";
+  setUiMode(next, { pairInk: true });
+});
+
+// Resize & font load handling
+const resizeObserver = new ResizeObserver(() => {
+  engine.resizeCanvas();
+});
+resizeObserver.observe(stageEl);
+
+if (document.fonts && document.fonts.ready) {
+  document.fonts.ready.then(() => {
+    engine.measureAnchors();
+  });
+}
+
+// Initialize
+renderGallery();
+initSectionObserver();
+
+const urlState = decodeSceneUrl();
+if (urlState.phrase) {
+  phraseInput.value = urlState.phrase.slice(0, MAX_CHARS);
+  state.phrase = phraseInput.value;
+}
+if (urlState.mode) setMode(urlState.mode);
+if (urlState.font) setFont(urlState.font);
+if (urlState.size) setSize(urlState.size);
+if (urlState.tracking) setTracking(urlState.tracking);
+if (urlState.uppercase) setUppercase(true);
+if (urlState.theme) setTheme(urlState.theme);
+else setTheme(state.theme);
+if (urlState.uiMode) setUiMode(urlState.uiMode);
+else setUiMode(state.uiMode);
+
+const initK =
+  typeof urlState.stiffness === "number" && !Number.isNaN(urlState.stiffness)
+    ? Math.max(90, Math.min(520, urlState.stiffness))
+    : state.stiffness;
+const initC =
+  typeof urlState.damping === "number" && !Number.isNaN(urlState.damping)
+    ? Math.max(6, Math.min(38, urlState.damping))
+    : state.damping;
+setSpring(initK, initC);
+
+applyReducedMotion(motionQuery.matches);
+updateCharCount(phraseInput.value.length);
+renderPhrase(phraseInput.value, { entrance: true });
