@@ -239,6 +239,37 @@ body {
   color: var(--page-bg);
 }
 
+.github-pill {
+  appearance: none;
+  text-decoration: none;
+  border: 1px solid var(--chrome-rule);
+  background: var(--chrome-surface);
+  color: var(--chrome-ink);
+  font-family: var(--font-ui);
+  font-size: 0.76rem;
+  font-weight: 600;
+  height: 34px;
+  padding: 0 11px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.github-pill:hover {
+  border-color: var(--chrome-ink);
+  background: var(--chrome-well);
+}
+
+.github-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
 .motion-dot {
   width: 7px;
   height: 7px;
@@ -1301,11 +1332,37 @@ html[data-ui-mode="dark"] .icon-sun {
 
 @media (max-width: 600px) {
   .header-inner {
-    padding: 0 14px;
+    padding: 0 10px;
+    gap: 6px;
+  }
+
+  .brand-mark {
+    display: none;
+  }
+
+  .brand-wordmark {
+    font-size: 0.86rem;
+  }
+
+  .header-actions {
+    gap: 5px;
+  }
+
+  .header-pill,
+  .github-pill {
+    height: 30px;
+    padding: 0 8px;
+    font-size: 0.7rem;
+    gap: 4px;
+  }
+
+  .theme-icon-btn {
+    width: 30px;
+    height: 30px;
   }
 
   .header-pill span:not(.motion-dot) {
-    font-size: 0.72rem;
+    font-size: 0.7rem;
   }
 
   .stage {

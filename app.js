@@ -36,6 +36,8 @@ const galleryGroupsEl = document.getElementById("gallery-groups");
 const indexNavEl = document.getElementById("index-nav");
 const tuneToggle = document.getElementById("tune-toggle");
 const tunePopover = document.getElementById("tune-popover");
+const githubLink = document.getElementById("github-link");
+const githubStarsEl = document.getElementById("github-stars");
 
 const MAX_CHARS = 40;
 
@@ -675,6 +677,66 @@ if (document.fonts && document.fonts.ready) {
     engine.measureAnchors();
   });
 }
+
+// Live GitHub star count (unauthenticated public API, 5m stale window, truthful fallback)
+const GITHUB_REPO_API = "https://api.github.com/repos/ashishgowdamj/Typefling";
+const STAR_REFRESH_MS = 5 * 60 * 1000;
+let lastStarFetchAt = 0;
+let starFetchInFlight = false;
+
+function formatStarCount(count) {
+  if (count >= 1000) {
+    return `${(count / 1000).toFixed(1).replace(/\.0$/, "")}k`;
+  }
+  return String(count);
+}
+
+async function refreshGithubStars({ force = false } = {}) {
+  if (!githubStarsEl || !githubLink || starFetchInFlight) return;
+  const now = Date.now();
+  if (!force && lastStarFetchAt > 0 && now - lastStarFetchAt < STAR_REFRESH_MS) {
+    return;
+  }
+
+  starFetchInFlight = true;
+  try {
+    const res = await fetch(GITHUB_REPO_API, {
+      cache: "no-store",
+      headers: { Accept: "application/vnd.github+json" },
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    if (typeof data.stargazers_count === "number") {
+      const formatted = formatStarCount(data.stargazers_count);
+      githubStarsEl.textContent = formatted;
+      githubLink.setAttribute(
+        "aria-label",
+        `View Typefling on GitHub (${data.stargazers_count} stars)`
+      );
+      return;
+    }
+    throw new Error("Missing stargazers_count");
+  } catch {
+    githubStarsEl.textContent = "GitHub";
+    githubLink.setAttribute("aria-label", "View Typefling on GitHub");
+  } finally {
+    lastStarFetchAt = Date.now();
+    starFetchInFlight = false;
+  }
+}
+
+refreshGithubStars({ force: true });
+setInterval(() => {
+  if (document.visibilityState === "visible") {
+    refreshGithubStars();
+  }
+}, STAR_REFRESH_MS);
+
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible") {
+    refreshGithubStars();
+  }
+});
 
 // Initialize
 renderGallery();
