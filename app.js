@@ -1,5 +1,14 @@
 import { SpringEngine } from "./physics.js";
-import { encodeSceneUrl, decodeSceneUrl, buildSpecsJson, exportPosterPng } from "./export.js";
+import {
+  encodeSceneUrl,
+  decodeSceneUrl,
+  buildSpecsJson,
+  buildHtmlCode,
+  buildReactCode,
+  exportPosterPng,
+  exportPosterSvg,
+  recordKineticClip,
+} from "./export.js";
 import { SPECIMEN_COLLECTIONS } from "./specimens.js";
 
 const stageEl = document.getElementById("stage");
@@ -29,9 +38,17 @@ const uiModeToggle = document.getElementById("ui-mode-toggle");
 const shareBtn = document.getElementById("share-btn");
 const shareLabel = document.getElementById("share-label");
 const specsBtn = document.getElementById("specs-btn");
-const specsLabel = document.getElementById("specs-label");
 const exportPngBtn = document.getElementById("export-png-btn");
 const introPngBtn = document.getElementById("intro-png-btn");
+const exportSvgBtn = document.getElementById("export-svg-btn");
+const recordClipBtn = document.getElementById("record-clip-btn");
+const recordLabel = document.getElementById("record-label");
+const codeModal = document.getElementById("code-modal");
+const closeCodeModalBtn = document.getElementById("close-code-modal");
+const codeTabGroup = document.getElementById("code-tab-group");
+const codePreview = document.getElementById("code-preview");
+const copyCodeBtn = document.getElementById("copy-code-btn");
+const copyCodeLabel = document.getElementById("copy-code-label");
 const galleryGroupsEl = document.getElementById("gallery-groups");
 const indexNavEl = document.getElementById("index-nav");
 const tuneToggle = document.getElementById("tune-toggle");
@@ -533,13 +550,58 @@ shareBtn.addEventListener("click", async () => {
   }
 });
 
-specsBtn.addEventListener("click", async () => {
-  const specs = buildSpecsJson(state);
+let activeCodeTab = "html";
+
+function renderCodePreview() {
+  const themeStyle = THEME_PALETTES[state.theme] || THEME_PALETTES.paper;
+  if (activeCodeTab === "html") {
+    codePreview.textContent = buildHtmlCode(state, themeStyle);
+  } else if (activeCodeTab === "react") {
+    codePreview.textContent = buildReactCode(state, themeStyle);
+  } else {
+    codePreview.textContent = buildSpecsJson(state);
+  }
+}
+
+function setCodeModalOpen(open) {
+  codeModal.hidden = !open;
+  if (open) {
+    renderCodePreview();
+    closeCodeModalBtn.focus();
+  }
+}
+
+specsBtn.addEventListener("click", () => {
+  setCodeModalOpen(true);
+});
+
+closeCodeModalBtn.addEventListener("click", () => {
+  setCodeModalOpen(false);
+});
+
+codeModal.addEventListener("click", (e) => {
+  if (e.target === codeModal) setCodeModalOpen(false);
+});
+
+codeTabGroup.addEventListener("click", (e) => {
+  const btn = e.target.closest("[data-code-tab]");
+  if (!btn) return;
+  activeCodeTab = btn.dataset.codeTab;
+  codeTabGroup.querySelectorAll(".seg-btn").forEach((b) => {
+    const active = b === btn;
+    b.classList.toggle("is-active", active);
+    b.setAttribute("aria-selected", String(active));
+  });
+  renderCodePreview();
+});
+
+copyCodeBtn.addEventListener("click", async () => {
+  const text = codePreview.textContent || "";
   try {
-    await navigator.clipboard.writeText(specs);
-    flashLabel(specsLabel, "Specs copied!", "Copy JSON specs");
+    await navigator.clipboard.writeText(text);
+    flashLabel(copyCodeLabel, "Copied!", "Copy Code");
   } catch {
-    flashLabel(specsLabel, "Specs ready", "Copy JSON specs");
+    flashLabel(copyCodeLabel, "Ready", "Copy Code");
   }
 });
 
@@ -556,6 +618,39 @@ function handleExportPng() {
 
 exportPngBtn.addEventListener("click", handleExportPng);
 introPngBtn.addEventListener("click", handleExportPng);
+
+exportSvgBtn.addEventListener("click", () => {
+  const snapshot = engine.getSnapshotData();
+  const themeStyle = THEME_PALETTES[state.theme] || THEME_PALETTES.paper;
+  exportPosterSvg({
+    snapshot,
+    typeLayerEl,
+    themeStyle,
+    uppercase: state.uppercase,
+  });
+});
+
+recordClipBtn.addEventListener("click", async () => {
+  if (recordClipBtn.disabled) return;
+  recordClipBtn.disabled = true;
+  const themeStyle = THEME_PALETTES[state.theme] || THEME_PALETTES.paper;
+  const result = await recordKineticClip({
+    engine,
+    typeLayerEl,
+    themeStyle,
+    uppercase: state.uppercase,
+    durationMs: 5000,
+    onProgress(secsLeft) {
+      recordLabel.textContent = `Recording ${secsLeft}s…`;
+    },
+  });
+  recordClipBtn.disabled = false;
+  if (result.ok) {
+    flashLabel(recordLabel, "Clip saved!", "Record 5s clip");
+  } else {
+    flashLabel(recordLabel, "Unsupported", "Record 5s clip");
+  }
+});
 
 // Stage pointer & touch interactions
 stageEl.addEventListener("pointerdown", (e) => {
@@ -613,6 +708,10 @@ window.addEventListener("keydown", (e) => {
   const isTyping = activeTag === "INPUT" || activeTag === "TEXTAREA";
 
   if (e.key === "Escape") {
+    if (!codeModal.hidden) {
+      setCodeModalOpen(false);
+      return;
+    }
     if (!tunePopover.hidden) {
       setPopoverOpen(false);
       return;

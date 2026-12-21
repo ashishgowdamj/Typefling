@@ -383,6 +383,92 @@ html[data-ui-mode="dark"] .icon-sun {
   text-decoration-color: var(--accent);
 }
 
+.inline-action[disabled] {
+  opacity: 0.65;
+  cursor: progress;
+}
+
+/* Code Export Dialog */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(10, 12, 18, 0.56);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.modal-backdrop[hidden] {
+  display: none;
+}
+
+.code-dialog {
+  width: min(640px, 100%);
+  max-height: min(82dvh, 640px);
+  background: var(--chrome-surface);
+  border: 1px solid var(--chrome-rule);
+  border-radius: 18px;
+  box-shadow: var(--dock-shadow);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.dialog-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.dialog-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.dialog-sub {
+  margin: 3px 0 0;
+  font-size: 0.78rem;
+  color: var(--chrome-muted);
+}
+
+.dialog-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.dialog-copy-btn {
+  min-height: 34px;
+  padding: 0 14px;
+  border-radius: 9px;
+  font-size: 0.76rem;
+}
+
+.code-pre {
+  margin: 0;
+  padding: 14px;
+  border-radius: 12px;
+  background: var(--chrome-well);
+  border: 1px solid var(--chrome-rule);
+  color: var(--chrome-ink);
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  line-height: 1.5;
+  overflow: auto;
+  flex: 1;
+  min-height: 180px;
+  white-space: pre;
+}
+
 .dot-sep {
   color: var(--chrome-muted);
 }
@@ -1154,11 +1240,12 @@ html[data-ui-mode="dark"] .icon-sun {
   font-family: var(--font-ui);
   font-size: 0.71rem;
   font-weight: 600;
-  padding: 5px 7px;
+  padding: 5px 9px;
   border-radius: 6px;
   cursor: pointer;
   flex: 1;
   text-align: center;
+  white-space: nowrap;
 }
 
 .seg-btn.is-active {

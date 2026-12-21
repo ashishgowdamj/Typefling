@@ -113,10 +113,16 @@
           </button>
           <span class="dot-sep" aria-hidden="true">·</span>
           <button type="button" class="inline-action" id="specs-btn">
-            <span id="specs-label">Copy JSON specs</span>
+            <span id="specs-label">Export code</span>
           </button>
           <span class="dot-sep" aria-hidden="true">·</span>
-          <button type="button" class="inline-action" id="intro-png-btn">Save PNG poster</button>
+          <button type="button" class="inline-action" id="export-svg-btn">Save SVG</button>
+          <span class="dot-sep" aria-hidden="true">·</span>
+          <button type="button" class="inline-action" id="intro-png-btn">Save PNG</button>
+          <span class="dot-sep" aria-hidden="true">·</span>
+          <button type="button" class="inline-action" id="record-clip-btn">
+            <span id="record-label">Record 5s clip</span>
+          </button>
         </div>
       </section>
 
@@ -359,6 +365,37 @@
           <path d="M4 10l4-4 4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
         </svg>
       </button>
+    </div>
+  </div>
+
+  <!-- Code & Specs Export Dialog -->
+  <div class="modal-backdrop" id="code-modal" hidden>
+    <div class="code-dialog" role="dialog" aria-modal="true" aria-labelledby="code-dialog-title">
+      <div class="dialog-head">
+        <div>
+          <h2 class="dialog-title" id="code-dialog-title">Export Code &amp; Specs</h2>
+          <p class="dialog-sub">Ready-to-paste spring typography snippet with your active phrase and feel.</p>
+        </div>
+        <button type="button" class="icon-btn" id="close-code-modal" aria-label="Close code export">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M4 4L12 12M12 4L4 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="dialog-toolbar">
+        <div class="segmented" id="code-tab-group" role="tablist" aria-label="Code format">
+          <button type="button" class="seg-btn is-active" role="tab" data-code-tab="html" aria-selected="true">HTML / JS</button>
+          <button type="button" class="seg-btn" role="tab" data-code-tab="react" aria-selected="false">React</button>
+          <button type="button" class="seg-btn" role="tab" data-code-tab="json" aria-selected="false">JSON</button>
+        </div>
+
+        <button type="button" class="cmd-btn cmd-primary dialog-copy-btn" id="copy-code-btn">
+          <span id="copy-code-label">Copy Code</span>
+        </button>
+      </div>
+
+      <pre class="code-pre"><code id="code-preview"></code></pre>
     </div>
   </div>
 
