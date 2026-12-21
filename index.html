@@ -22,6 +22,21 @@
     rel="stylesheet"
   />
   <link rel="stylesheet" href="styles.css" />
+  <script>
+    (function () {
+      try {
+        var params = new URLSearchParams(location.search);
+        var saved = localStorage.getItem("typefling-ui-mode");
+        var sysDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        var mode = params.get("ui") || saved || (sysDark ? "dark" : "light");
+        if (mode !== "dark" && mode !== "light") mode = "light";
+        document.documentElement.dataset.uiMode = mode;
+        if (!params.get("theme") && mode === "dark") {
+          document.documentElement.dataset.theme = "obsidian";
+        }
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body>
   <!-- Sticky Top Navigation Bar (Clean 3-column layout) -->

@@ -795,9 +795,25 @@ motionQuery.addEventListener("change", (e) => {
   applyReducedMotion(e.matches);
 });
 
+const UI_MODE_STORAGE_KEY = "typefling-ui-mode";
+const colorSchemeQuery = window.matchMedia("(prefers-color-scheme: dark)");
+
 uiModeToggle.addEventListener("click", () => {
   const next = state.uiMode === "dark" ? "light" : "dark";
+  try {
+    localStorage.setItem(UI_MODE_STORAGE_KEY, next);
+  } catch {}
   setUiMode(next, { pairInk: true });
+});
+
+colorSchemeQuery.addEventListener("change", (e) => {
+  let saved = null;
+  try {
+    saved = localStorage.getItem(UI_MODE_STORAGE_KEY);
+  } catch {}
+  if (!saved) {
+    setUiMode(e.matches ? "dark" : "light", { pairInk: true });
+  }
 });
 
 soundToggle.addEventListener("click", () => {
@@ -895,10 +911,20 @@ if (urlState.font) setFont(urlState.font);
 if (urlState.size) setSize(urlState.size);
 if (urlState.tracking) setTracking(urlState.tracking);
 if (urlState.uppercase) setUppercase(true);
-if (urlState.theme) setTheme(urlState.theme);
-else setTheme(state.theme);
-if (urlState.uiMode) setUiMode(urlState.uiMode);
-else setUiMode(state.uiMode);
+let savedUiMode = null;
+try {
+  savedUiMode = localStorage.getItem(UI_MODE_STORAGE_KEY);
+} catch {}
+const resolvedUiMode = urlState.uiMode || savedUiMode || (colorSchemeQuery.matches ? "dark" : "light");
+
+if (urlState.theme) {
+  setTheme(urlState.theme);
+} else if (resolvedUiMode === "dark") {
+  setTheme("obsidian");
+} else {
+  setTheme(state.theme);
+}
+setUiMode(resolvedUiMode);
 
 const initK =
   typeof urlState.stiffness === "number" && !Number.isNaN(urlState.stiffness)
