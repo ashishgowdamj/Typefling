@@ -885,6 +885,7 @@ renderGallery();
 initSectionObserver();
 
 const urlState = decodeSceneUrl();
+const hasCustomUrlScene = Boolean(urlState.phrase || urlState.mode || urlState.font || urlState.theme);
 if (urlState.phrase) {
   phraseInput.value = urlState.phrase.slice(0, MAX_CHARS);
   state.phrase = phraseInput.value;
@@ -912,3 +913,37 @@ setSpring(initK, initC);
 applyReducedMotion(motionQuery.matches);
 updateCharCount(phraseInput.value.length);
 renderPhrase(phraseInput.value, { entrance: true });
+
+// Auto-showcase: cycles bottom dock modes on load until the user interacts
+const DEMO_MODES = ["elastic", "wave", "orbit", "magnet"];
+let demoIndex = 0;
+let demoTimerId = null;
+let autoDemoActive = !hasCustomUrlScene && !motionQuery.matches;
+
+function stopAutoDemo() {
+  if (!autoDemoActive && demoTimerId === null) return;
+  autoDemoActive = false;
+  if (demoTimerId !== null) {
+    clearInterval(demoTimerId);
+    demoTimerId = null;
+  }
+}
+
+function stepAutoDemo() {
+  if (!autoDemoActive || engine.reducedMotion || document.visibilityState !== "visible") {
+    return;
+  }
+  demoIndex = (demoIndex + 1) % DEMO_MODES.length;
+  const nextMode = DEMO_MODES[demoIndex];
+  setMode(nextMode);
+  engine.triggerPulse();
+}
+
+if (autoDemoActive) {
+  demoTimerId = setInterval(stepAutoDemo, 2200);
+}
+
+// Stop auto-showcase permanently on the first real user interaction
+["pointerdown", "keydown", "input", "touchstart"].forEach((evt) => {
+  window.addEventListener(evt, stopAutoDemo, { once: true, capture: true, passive: true });
+});
