@@ -1,4 +1,5 @@
 import { SpringEngine } from "./physics.js";
+import { TactileSound } from "./sound.js";
 import {
   encodeSceneUrl,
   decodeSceneUrl,
@@ -35,8 +36,11 @@ const telemetryEl = document.getElementById("telemetry");
 const motionToggle = document.getElementById("motion-toggle");
 const motionLabel = document.getElementById("motion-label");
 const uiModeToggle = document.getElementById("ui-mode-toggle");
+const soundToggle = document.getElementById("sound-toggle");
 const shareBtn = document.getElementById("share-btn");
 const shareLabel = document.getElementById("share-label");
+const shareXBtn = document.getElementById("share-x-btn");
+const springCurvePath = document.getElementById("spring-curve-path");
 const specsBtn = document.getElementById("specs-btn");
 const exportPngBtn = document.getElementById("export-png-btn");
 const introPngBtn = document.getElementById("intro-png-btn");
@@ -138,6 +142,8 @@ function updateOscilloscope(energy, now) {
   oscPath.setAttribute("d", d);
 }
 
+const sound = new TactileSound();
+
 const engine = new SpringEngine({
   stageEl,
   typeLayerEl,
@@ -146,6 +152,9 @@ const engine = new SpringEngine({
     telemetryEl.textContent = `${state.mode.toUpperCase()} · k${engine.stiffness} · c${engine.damping} · ${fps}fps`;
   },
   onOscilloscope: updateOscilloscope,
+  onGrab: () => sound.playGrab(),
+  onRelease: (speed) => sound.playRelease(speed),
+  onPulse: () => sound.playPulse(),
 });
 
 function updateCharCount(len) {
@@ -302,6 +311,24 @@ function syncFeelPresetHighlight() {
   });
 }
 
+function renderSpringCurve(k, c) {
+  if (!springCurvePath) return;
+  let x = 1; // normalized initial displacement
+  let v = 0;
+  const dt = 0.016;
+  const steps = 85; // ~1.36s
+  let d = "";
+  for (let i = 0; i <= steps; i++) {
+    const px = (i / steps) * 280;
+    const py = 22 + x * 16; // baseline at y=22
+    d += i === 0 ? `M${px.toFixed(1)} ${py.toFixed(1)}` : ` L${px.toFixed(1)} ${py.toFixed(1)}`;
+    const a = -k * x - c * v;
+    v += a * dt;
+    x += v * dt;
+  }
+  springCurvePath.setAttribute("d", d);
+}
+
 function setSpring(k, c) {
   state.stiffness = k;
   state.damping = c;
@@ -311,6 +338,7 @@ function setSpring(k, c) {
   dampingVal.textContent = String(c);
   engine.setParams({ stiffness: k, damping: c });
   syncFeelPresetHighlight();
+  renderSpringCurve(k, c);
 }
 
 function syncActiveTile(specimenId) {
@@ -544,10 +572,17 @@ shareBtn.addEventListener("click", async () => {
   window.history.replaceState(null, "", shareUrl);
   try {
     await navigator.clipboard.writeText(shareUrl);
-    flashLabel(shareLabel, "Link copied!", "Share scene link");
+    flashLabel(shareLabel, "link copied!", "share link");
   } catch {
-    flashLabel(shareLabel, "URL updated", "Share scene link");
+    flashLabel(shareLabel, "URL updated", "share link");
   }
+});
+
+shareXBtn.addEventListener("click", () => {
+  const shareUrl = encodeSceneUrl(state);
+  const text = `Made "${state.phrase || "kinetic type"}" in Typefling — grab, fling & bend letters with spring physics`;
+  const intentUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(shareUrl)}`;
+  window.open(intentUrl, "_blank", "noopener,noreferrer");
 });
 
 let activeCodeTab = "html";
@@ -763,6 +798,14 @@ motionQuery.addEventListener("change", (e) => {
 uiModeToggle.addEventListener("click", () => {
   const next = state.uiMode === "dark" ? "light" : "dark";
   setUiMode(next, { pairInk: true });
+});
+
+soundToggle.addEventListener("click", () => {
+  const next = soundToggle.getAttribute("aria-pressed") !== "true";
+  soundToggle.setAttribute("aria-pressed", String(next));
+  soundToggle.setAttribute("aria-label", next ? "Mute tactile sound" : "Enable tactile sound");
+  sound.setEnabled(next);
+  if (next) sound.playGrab();
 });
 
 // Resize & font load handling

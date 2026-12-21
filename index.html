@@ -5,6 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Typefling — Kinetic Typography Library</title>
   <meta name="description" content="Interactive kinetic typography library: type any phrase, grab and fling letters, switch physics presets, and export code, SVG, PNG, or video." />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Typefling — Kinetic Typography Library" />
+  <meta property="og:description" content="Type any phrase, grab and fling letters with spring physics, and export working HTML/React code, SVG, PNG, or 5s video." />
+  <meta property="og:url" content="https://typefling.vercel.app" />
+  <meta property="og:image" content="https://typefling.vercel.app/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Typefling — Kinetic Typography Library" />
+  <meta name="twitter:description" content="Interactive kinetic typography playground with real-time spring physics and code/asset export." />
+  <meta name="twitter:image" content="https://typefling.vercel.app/og-image.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -55,6 +65,24 @@
         <button
           type="button"
           class="theme-icon-btn"
+          id="sound-toggle"
+          aria-pressed="false"
+          aria-label="Enable tactile sound"
+          title="Toggle tactile sound (muted by default)"
+        >
+          <svg class="icon-sound-off" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M2.5 6v4h3l4 3V3l-4 3h-3z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" />
+            <path d="M12 6l3 4M15 6l-3 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+          </svg>
+          <svg class="icon-sound-on" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M2.5 6v4h3l4 3V3l-4 3h-3z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" />
+            <path d="M11.8 5.2a4 4 0 010 5.6M13.6 3.5a6.5 6.5 0 010 9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          class="theme-icon-btn"
           id="ui-mode-toggle"
           aria-pressed="false"
           aria-label="Switch to dark mode"
@@ -86,8 +114,9 @@
           <button type="button" class="inline-action" id="specs-btn"><span id="specs-label">HTML / React code</span></button>,
           <button type="button" class="inline-action" id="export-svg-btn">SVG</button>,
           <button type="button" class="inline-action" id="intro-png-btn">PNG</button>,
-          <button type="button" class="inline-action" id="record-clip-btn"><span id="record-label">5s clip</span></button>, or
-          <button type="button" class="inline-action" id="share-btn"><span id="share-label">share link</span></button>.
+          <button type="button" class="inline-action" id="record-clip-btn"><span id="record-label">5s clip</span></button>,
+          <button type="button" class="inline-action" id="share-btn"><span id="share-label">share link</span></button>, or
+          <button type="button" class="inline-action" id="share-x-btn">post on X</button>.
         </p>
       </section>
 
@@ -248,6 +277,12 @@
             <button type="button" class="feel-btn" data-feel="bouncy">Bouncy</button>
             <button type="button" class="feel-btn" data-feel="floaty">Floaty</button>
           </div>
+        </div>
+        <div class="spring-curve-box" aria-hidden="true">
+          <svg id="spring-curve-svg" width="100%" height="44" viewBox="0 0 280 44" preserveAspectRatio="none">
+            <line x1="0" y1="22" x2="280" y2="22" stroke="var(--chrome-rule)" stroke-width="1" stroke-dasharray="3 3" />
+            <path id="spring-curve-path" d="M0 40 L280 22" fill="none" stroke="var(--nav-gold)" stroke-width="2" stroke-linecap="round" />
+          </svg>
         </div>
         <div class="sliders-stack">
           <label class="slider-row" for="stiffness-range">

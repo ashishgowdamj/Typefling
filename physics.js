@@ -9,13 +9,16 @@ function clamp(val, min, max) {
 }
 
 export class SpringEngine {
-  constructor({ stageEl, typeLayerEl, canvasEl, onTelemetry, onOscilloscope }) {
+  constructor({ stageEl, typeLayerEl, canvasEl, onTelemetry, onOscilloscope, onGrab, onRelease, onPulse }) {
     this.stageEl = stageEl;
     this.typeLayerEl = typeLayerEl;
     this.canvasEl = canvasEl;
     this.ctx = canvasEl.getContext("2d");
     this.onTelemetry = onTelemetry;
     this.onOscilloscope = onOscilloscope;
+    this.onGrab = onGrab;
+    this.onRelease = onRelease;
+    this.onPulse = onPulse;
 
     this.glyphs = [];
     this.mode = "elastic"; // 'elastic' | 'magnet' | 'wave' | 'gravity' | 'orbit'
@@ -97,6 +100,8 @@ export class SpringEngine {
         vsx: 0,
         vsy: 0,
         energy: 0,
+        weight: 700,
+        lastAppliedWeight: 700,
       };
     });
 
@@ -167,6 +172,7 @@ export class SpringEngine {
 
   triggerPulse(originX, originY) {
     if (this.reducedMotion) return;
+    if (this.onPulse) this.onPulse();
     const cx = typeof originX === "number" ? originX : this.stageRect.width / 2;
     const cy = typeof originY === "number" ? originY : this.stageRect.height / 2;
 
@@ -213,6 +219,8 @@ export class SpringEngine {
     this.pointer.vx = 0;
     this.pointer.vy = 0;
     if (this.grabbed) {
+      const speed = Math.hypot(this.grabbed.vx, this.grabbed.vy);
+      if (this.onRelease) this.onRelease(speed);
       this.grabbed.el.classList.remove("is-grabbed");
       this.grabbed = null;
     }
@@ -226,6 +234,7 @@ export class SpringEngine {
     this.grabbed = found;
     found.el.classList.add("is-grabbed");
     found.energy = 1;
+    if (this.onGrab) this.onGrab();
     return true;
   }
 
@@ -405,6 +414,21 @@ export class SpringEngine {
       }
 
       g.el.style.transform = `translate3d(${g.x.toFixed(2)}px, ${g.y.toFixed(2)}px, 0) rotate(${g.rot.toFixed(2)}deg) scale(${g.sx.toFixed(3)}, ${g.sy.toFixed(3)})`;
+
+      // Variable weight-on-proximity (updates only when weight shifts >= 10)
+      let targetW = 700;
+      if (this.pointer.active) {
+        const d = Math.hypot(g.homeX + g.x - this.pointer.x, g.homeY + g.y - this.pointer.y);
+        if (d < 185) {
+          targetW = 700 + (1 - d / 185) * 140;
+        }
+      }
+      g.weight += (targetW - g.weight) * Math.min(1, 10 * dt);
+      const roundedW = Math.round(g.weight / 10) * 10;
+      if (roundedW !== g.lastAppliedWeight) {
+        g.lastAppliedWeight = roundedW;
+        g.el.style.fontVariationSettings = `"wght" ${roundedW}`;
+      }
     }
 
     for (let i = this.pulses.length - 1; i >= 0; i--) {
