@@ -452,6 +452,9 @@ function renderGallery() {
     grid.className = "specimen-grid";
 
     for (const spec of group.specimens) {
+      const card = document.createElement("div");
+      card.className = "specimen-card";
+
       const tile = document.createElement("button");
       tile.type = "button";
       tile.className = "specimen-tile";
@@ -478,7 +481,43 @@ function renderGallery() {
         applySpecimen(spec);
       });
 
-      grid.appendChild(tile);
+      const actions = document.createElement("div");
+      actions.className = "tile-actions";
+
+      const copyBtn = document.createElement("button");
+      copyBtn.type = "button";
+      copyBtn.className = "tile-mini-link";
+      copyBtn.dataset.action = "copy";
+      copyBtn.textContent = "Copy";
+      copyBtn.addEventListener("click", async (e) => {
+        e.stopPropagation();
+        const snippet = `<Typefling phrase="${spec.phrase}" mode="${spec.mode}" k={${spec.k}} c={${spec.c}} font="${spec.font}" theme="${spec.theme}" />`;
+        try {
+          await navigator.clipboard.writeText(snippet);
+          copyBtn.textContent = "Copied";
+          card.dataset.copied = "true";
+          setTimeout(() => {
+            copyBtn.textContent = "Copy";
+            delete card.dataset.copied;
+          }, 1400);
+        } catch {
+          copyBtn.textContent = "Copied";
+        }
+      });
+
+      const useBtn = document.createElement("button");
+      useBtn.type = "button";
+      useBtn.className = "tile-mini-link";
+      useBtn.textContent = "Apply";
+      useBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        applySpecimen(spec);
+        stageEl.scrollIntoView({ behavior: engine.reducedMotion ? "auto" : "smooth", block: "center" });
+      });
+
+      actions.append(copyBtn, useBtn);
+      card.append(tile, actions);
+      grid.appendChild(card);
     }
 
     section.append(header, grid);
@@ -612,40 +651,31 @@ function applyPrompt(rawPrompt) {
 }
 
 if (promptForm) {
-  promptForm.addEventListener("submit", (e) => {
-    e.preventDefault();
+  const submitHeroPrompt = (e) => {
+    if (e) e.preventDefault();
     applyPrompt(promptInput.value);
-  });
-}
-
-if (promptChipsEl) {
-  promptChipsEl.addEventListener("click", (e) => {
-    const chip = e.target.closest("[data-prompt]");
-    if (!chip) return;
-    const text = chip.dataset.prompt || "";
-    promptInput.value = text;
-    applyPrompt(text);
-  });
-}
-
-if (homeExportCodeBtn) {
-  homeExportCodeBtn.addEventListener("click", () => setCodeModalOpen(true));
-}
-
-if (homeSavePngBtn) {
-  homeSavePngBtn.addEventListener("click", handleExportPng);
+    setRoute("library");
+  };
+  promptForm.addEventListener("submit", submitHeroPrompt);
+  const promptSubmitBtn = document.getElementById("prompt-submit-btn");
+  if (promptSubmitBtn) {
+    promptSubmitBtn.addEventListener("click", submitHeroPrompt);
+  }
 }
 
 // View Routing (Home vs Library / Shortcuts)
 function setRoute(route) {
   const isLib = route === "library" || route === "shortcuts";
   state.route = route;
+  document.documentElement.dataset.route = isLib ? "library" : "home";
+  if (window.location.hash !== `#${route}`) {
+    history.replaceState(null, "", `#${route}`);
+  }
   viewHome.hidden = isLib;
   viewLibrary.hidden = !isLib;
 
-  const targetSlot = isLib ? libraryStageSlot : homeStageSlot;
-  if (targetSlot && playgroundSection && playgroundSection.parentElement !== targetSlot) {
-    targetSlot.appendChild(playgroundSection);
+  if (libraryStageSlot && playgroundSection && playgroundSection.parentElement !== libraryStageSlot) {
+    libraryStageSlot.appendChild(playgroundSection);
   }
 
   document.querySelectorAll("[data-route]").forEach((el) => {
@@ -1226,3 +1256,168 @@ if (autoDemoActive) {
 ["pointerdown", "keydown", "input", "touchstart"].forEach((evt) => {
   window.addEventListener(evt, stopAutoDemo, { once: true, capture: true, passive: true });
 });
+
+// Winkfold-style Hero Inline Badge & 3D Randomize Die
+const heroBadgeBtn = document.getElementById("hero-badge-btn");
+if (heroBadgeBtn) {
+  const badges = ["T", "F", "✦", "⚡", "🚀", "🪩"];
+  let badgeIdx = 0;
+  heroBadgeBtn.addEventListener("click", () => {
+    badgeIdx = (badgeIdx + 1) % badges.length;
+    heroBadgeBtn.textContent = badges[badgeIdx];
+    engine.triggerPulse();
+  });
+}
+
+const randomDieBtn = document.getElementById("random-die-btn");
+const wfDieEl = document.getElementById("wf-die");
+if (randomDieBtn) {
+  let dieRx = -26;
+  let dieRy = -35;
+  const allSpecimens = SPECIMEN_COLLECTIONS.flatMap((g) => g.specimens);
+  randomDieBtn.addEventListener("click", () => {
+    if (wfDieEl && !engine.reducedMotion) {
+      dieRx += 180 + Math.floor(Math.random() * 2) * 90;
+      dieRy += 180 + Math.floor(Math.random() * 2) * 90;
+      wfDieEl.style.transform = `rotateX(${dieRx}deg) rotateY(${dieRy}deg) scale3d(0.5, 0.5, 0.5)`;
+    }
+    const candidates = allSpecimens.filter((s) => s.id !== state.activeSpecimenId);
+    const pick = candidates[Math.floor(Math.random() * candidates.length)] || allSpecimens[0];
+    if (pick) applySpecimen(pick);
+  });
+}
+
+// Winkfold-style Hero Physics Floor (draggable, flingable kinetic pieces on #home)
+const heroFloorEl = document.getElementById("hero-physics-floor");
+if (heroFloorEl) {
+  const floorSpecs = [
+    { char: "T", tone: "gold", rot: -8 },
+    { char: "y", tone: "", rot: 6 },
+    { char: "p", tone: "cobalt", rot: -5 },
+    { char: "e", tone: "", rot: 9 },
+    { char: "⚡", tone: "", rot: -10 },
+    { char: "🚀", tone: "matcha", rot: 7 },
+    { char: "✦", tone: "gold", rot: -4 },
+  ];
+
+  const pieces = [];
+  let grabbedPiece = null;
+  let grabDx = 0;
+  let grabDy = 0;
+  let lastPtrX = 0;
+  let lastPtrY = 0;
+  let lastPtrT = 0;
+
+  function initFloorPieces() {
+    const fw = heroFloorEl.clientWidth || window.innerWidth;
+    const fh = heroFloorEl.clientHeight || window.innerHeight - 58;
+    const size = 64;
+    const gap = Math.min(28, Math.max(10, (fw - floorSpecs.length * size) / (floorSpecs.length + 1)));
+    const totalW = floorSpecs.length * size + (floorSpecs.length - 1) * gap;
+    const startX = Math.max(12, (fw - totalW) / 2);
+
+    floorSpecs.forEach((spec, idx) => {
+      const el = document.createElement("div");
+      el.className = "wf-floor-piece";
+      if (spec.tone) el.dataset.tone = spec.tone;
+      el.textContent = spec.char;
+      heroFloorEl.appendChild(el);
+
+      const piece = {
+        el,
+        x: startX + idx * (size + gap),
+        y: Math.max(0, fh - size - 14 - (idx % 2) * 18),
+        vx: 0,
+        vy: 0,
+        rot: spec.rot,
+        vr: 0,
+        size,
+      };
+      pieces.push(piece);
+
+      el.addEventListener("pointerdown", (e) => {
+        e.preventDefault();
+        el.setPointerCapture(e.pointerId);
+        grabbedPiece = piece;
+        const rect = heroFloorEl.getBoundingClientRect();
+        grabDx = e.clientX - rect.left - piece.x;
+        grabDy = e.clientY - rect.top - piece.y;
+        lastPtrX = e.clientX;
+        lastPtrY = e.clientY;
+        lastPtrT = performance.now();
+        piece.vx = 0;
+        piece.vy = 0;
+        sound.playGrab();
+      });
+
+      el.addEventListener("pointermove", (e) => {
+        if (grabbedPiece !== piece) return;
+        const rect = heroFloorEl.getBoundingClientRect();
+        const now = performance.now();
+        const dt = Math.max(8, now - lastPtrT) / 1000;
+        piece.vx = ((e.clientX - lastPtrX) / dt) * 0.45;
+        piece.vy = ((e.clientY - lastPtrY) / dt) * 0.45;
+        piece.x = e.clientX - rect.left - grabDx;
+        piece.y = e.clientY - rect.top - grabDy;
+        lastPtrX = e.clientX;
+        lastPtrY = e.clientY;
+        lastPtrT = now;
+      });
+
+      const release = () => {
+        if (grabbedPiece !== piece) return;
+        grabbedPiece = null;
+        piece.vr = Math.max(-180, Math.min(180, piece.vx * 0.15));
+        sound.playRelease(Math.hypot(piece.vx, piece.vy));
+      };
+      el.addEventListener("pointerup", release);
+      el.addEventListener("pointercancel", release);
+    });
+  }
+
+  initFloorPieces();
+
+  let lastFloorFrame = performance.now();
+  function stepFloor(now) {
+    const dt = Math.min(0.032, (now - lastFloorFrame) / 1000);
+    lastFloorFrame = now;
+
+    if (state.route === "home" || !state.route) {
+      const fw = heroFloorEl.clientWidth || window.innerWidth;
+      const fh = heroFloorEl.clientHeight || window.innerHeight - 58;
+      const gravity = engine.reducedMotion ? 0 : 1250;
+
+      for (const p of pieces) {
+        if (p !== grabbedPiece && !engine.reducedMotion) {
+          p.vy += gravity * dt;
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+          p.rot += p.vr * dt;
+          p.vr *= 0.96;
+
+          const floorY = fh - p.size - 12;
+          if (p.y > floorY) {
+            p.y = floorY;
+            p.vy = -p.vy * 0.48;
+            p.vx *= 0.86;
+            if (Math.abs(p.vy) < 18) p.vy = 0;
+          }
+          if (p.y < 8) {
+            p.y = 8;
+            p.vy = -p.vy * 0.5;
+          }
+          if (p.x < 8) {
+            p.x = 8;
+            p.vx = -p.vx * 0.6;
+          } else if (p.x > fw - p.size - 8) {
+            p.x = fw - p.size - 8;
+            p.vx = -p.vx * 0.6;
+          }
+        }
+        p.el.style.transform = `translate3d(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px, 0) rotate(${p.rot.toFixed(1)}deg)`;
+      }
+    }
+    requestAnimationFrame(stepFloor);
+  }
+  requestAnimationFrame(stepFloor);
+}

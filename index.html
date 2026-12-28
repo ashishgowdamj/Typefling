@@ -125,46 +125,72 @@
     </div>
   </header>
 
-  <!-- VIEW 1: DISTINCT MAIN PAGE (AI PROMPT + LIVE OUTPUT) -->
-  <main class="home-shell" id="view-home">
-    <section class="home-hero">
-      <h1 class="home-title">Prompt kinetic type, stickers &amp; motion.</h1>
-      <p class="home-sub">
-        Describe the vibe—Typefling turns your prompt into live spring typography, vector stickers, and exportable code.
+  <!-- VIEW 1: WINKFOLD-STYLE FULL-VIEWPORT HERO + AI PROMPT + LIVE STAGE -->
+  <main class="home-shell wf-hero" id="view-home">
+    <div class="wf-surface" aria-hidden="true">
+      <div class="wf-dot-grid"></div>
+    </div>
+
+    <section class="home-hero wf-center">
+      <h1 class="home-title wf-headline wf-reveal">
+        <span class="wf-headline-line">Kinetic type</span>
+        <span class="wf-headline-line">
+          <span class="wf-inline-wrap">
+            <button type="button" class="wf-inline-face" id="hero-badge-btn" aria-label="Bounce and cycle hero badge" title="Click to bounce">T</button>
+          </span>
+          that springs to life
+        </span>
+      </h1>
+      <p class="home-sub wf-description wf-reveal">
+        Prompt kinetic phrases, grab &amp; fling letters, or browse interactive presets &amp; stickers.
       </p>
 
-      <!-- AI Prompt Bar -->
-      <form class="prompt-form" id="prompt-form">
-        <label class="sr-only" for="prompt-input">Describe your kinetic scene</label>
-        <span class="prompt-spark" aria-hidden="true">✦</span>
-        <input
-          id="prompt-input"
-          class="prompt-input"
-          type="text"
-          maxlength="120"
-          placeholder="Try: Bouncy &quot;Launch Day&quot; in Cobalt with a lightning sticker 🚀"
-          autocomplete="off"
-        />
-        <button type="submit" class="prompt-submit-btn" id="prompt-submit-btn">Generate</button>
-      </form>
+      <!-- Winkfold Gooey Dual-Pill Action Bar: Browse Library + AI Prompt Pill -->
+      <div class="wf-actions-wrap wf-reveal">
+        <div class="wf-actions" id="wf-actions">
+          <button type="button" class="wf-library-link" data-route="library">
+            <span class="wf-pill-content">
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <rect x="2" y="2" width="5" height="5" rx="1.2" />
+                <rect x="9" y="2" width="5" height="5" rx="1.2" />
+                <rect x="2" y="9" width="5" height="5" rx="1.2" />
+                <rect x="9" y="9" width="5" height="5" rx="1.2" />
+              </svg>
+              <span>Browse Library</span>
+            </span>
+          </button>
 
-      <!-- Quick Prompt Examples -->
-      <div class="prompt-chips" id="prompt-chips" aria-label="Example prompts">
-        <button type="button" class="prompt-chip" data-prompt='Bouncy "Pull &amp; Fling" in Cobalt ⚡'>Bouncy "Pull &amp; Fling" in Cobalt ⚡</button>
-        <button type="button" class="prompt-chip" data-prompt='Floating serif "Midnight" in dark mode 🪩'>Floating serif "Midnight" in dark mode 🪩</button>
-        <button type="button" class="prompt-chip" data-prompt='Gravity drop "HEAVY" in Matcha mono'>Gravity drop "HEAVY" in Matcha mono</button>
-        <button type="button" class="prompt-chip" data-prompt='Wave "Launch Day" with starburst'>Wave "Launch Day" with starburst</button>
-      </div>
+          <span class="wf-goo-bridge" aria-hidden="true">
+            <svg class="wf-goo-svg wf-goo-svg-h" viewBox="0 0 32 44" fill="none">
+              <defs>
+                <linearGradient id="wf-goo-grad-h" x1="0" y1="0" x2="32" y2="0" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" class="wf-goo-stop-left" />
+                  <stop offset="100%" class="wf-goo-stop-right" />
+                </linearGradient>
+              </defs>
+              <path d="M0 0C10 0 10 10 16 10C22 10 22 0 32 0V44C22 44 22 34 16 34C10 34 10 44 0 44Z" fill="url(#wf-goo-grad-h)" />
+            </svg>
+          </span>
 
-      <!-- Live Generated Output Slot -->
-      <div class="home-stage-slot" id="home-stage-slot"></div>
-
-      <div class="home-bottom-actions">
-        <button type="button" class="home-cta-primary" data-route="library">Customize in Library</button>
-        <button type="button" class="home-cta-secondary" id="home-export-code-btn">Export Code</button>
-        <button type="button" class="home-cta-secondary" id="home-save-png-btn">Save PNG</button>
+          <form class="prompt-form wf-command" id="prompt-form">
+            <label class="sr-only" for="prompt-input">Describe your kinetic scene</label>
+            <span class="prompt-spark" aria-hidden="true">✦</span>
+            <input
+              id="prompt-input"
+              class="prompt-input"
+              type="text"
+              maxlength="120"
+              placeholder='Prompt: Bouncy "Launch Day" in Cobalt ⚡'
+              autocomplete="off"
+            />
+            <button type="submit" class="prompt-submit-btn" id="prompt-submit-btn">Generate</button>
+          </form>
+        </div>
       </div>
     </section>
+
+    <!-- Winkfold-style Physics Floor Pieces (drag & fling directly on home) -->
+    <div class="wf-physics-floor" id="hero-physics-floor" aria-hidden="true"></div>
   </main>
 
   <!-- VIEW 2: LIBRARY & STUDIO (Centered 660px Column + Floating Right TOC) -->
@@ -336,8 +362,8 @@
     </aside>
   </div>
 
-  <!-- Tactile Bottom-Center Floating Control Dock (Winkfold-inspired proportions) -->
-  <div class="floating-dock-wrap" aria-label="Persistent physics and style controls">
+  <!-- Tactile Bottom-Center Floating Control Dock + 3D Randomize Die (Winkfold-exact) -->
+  <div class="floating-dock-wrap" data-random="true" aria-label="Persistent physics and style controls">
     <!-- Popover for Typography, Spring Feel & Ink Palette -->
     <div class="tune-popover" id="tune-popover" hidden>
       <div class="popover-section">
@@ -487,6 +513,18 @@
         </span>
       </button>
     </div>
+
+    <!-- Winkfold-style 3D Yellow Randomize Die -->
+    <button type="button" class="wf-lib-roll" id="random-die-btn" aria-label="Randomize kinetic preset" title="Roll for a random kinetic preset">
+      <span class="wf-die" id="wf-die" aria-hidden="true">
+        <span class="wf-die-face"><span></span></span>
+        <span class="wf-die-face"><span></span><span></span></span>
+        <span class="wf-die-face"><span></span><span></span><span></span></span>
+        <span class="wf-die-face"><span></span><span></span><span></span><span></span></span>
+        <span class="wf-die-face"><span></span></span>
+        <span class="wf-die-face"><span></span><span></span><span></span><span></span><span></span><span></span></span>
+      </span>
+    </button>
   </div>
 
   <!-- Code & Specs Export Dialog -->
