@@ -1,5 +1,6 @@
 import { SpringEngine } from "./physics.js";
 import { TactileSound } from "./sound.js";
+import { parsePromptToScene } from "./prompt-engine.js";
 import {
   encodeSceneUrl,
   decodeSceneUrl,
@@ -10,7 +11,12 @@ import {
   exportPosterSvg,
   recordKineticClip,
 } from "./export.js";
-import { SPECIMEN_COLLECTIONS } from "./specimens.js";
+import {
+  SPECIMEN_COLLECTIONS,
+  STICKER_ITEMS,
+  EMOJI_ITEMS,
+  ANIMATION_PRESETS,
+} from "./specimens.js";
 
 const stageEl = document.getElementById("stage");
 const typeLayerEl = document.getElementById("type-layer");
@@ -54,6 +60,20 @@ const codePreview = document.getElementById("code-preview");
 const copyCodeBtn = document.getElementById("copy-code-btn");
 const copyCodeLabel = document.getElementById("copy-code-label");
 const galleryGroupsEl = document.getElementById("gallery-groups");
+const stickersGridEl = document.getElementById("stickers-grid");
+const clearStickerBtn = document.getElementById("clear-sticker-btn");
+const emojiGridEl = document.getElementById("emoji-grid");
+const animationsGridEl = document.getElementById("animations-grid");
+const viewHome = document.getElementById("view-home");
+const viewLibrary = document.getElementById("view-library");
+const playgroundSection = document.getElementById("playground");
+const homeStageSlot = document.getElementById("home-stage-slot");
+const libraryStageSlot = document.getElementById("library-stage-slot");
+const promptForm = document.getElementById("prompt-form");
+const promptInput = document.getElementById("prompt-input");
+const promptChipsEl = document.getElementById("prompt-chips");
+const homeExportCodeBtn = document.getElementById("home-export-code-btn");
+const homeSavePngBtn = document.getElementById("home-save-png-btn");
 const indexNavEl = document.getElementById("index-nav");
 const tuneToggle = document.getElementById("tune-toggle");
 const tunePopover = document.getElementById("tune-popover");
@@ -123,6 +143,8 @@ const state = {
   stiffness: 260,
   damping: 16,
   activeSpecimenId: "pull-fling",
+  activeSticker: null,
+  route: "home",
 };
 
 function updateOscilloscope(energy, now) {
@@ -210,6 +232,26 @@ function renderPhrase(rawText, { entrance = true } = {}) {
     }
 
     typeLayerEl.appendChild(wordSpan);
+  }
+
+  if (state.activeSticker) {
+    const space = document.createElement("span");
+    space.className = "glyph-space";
+    space.setAttribute("aria-hidden", "true");
+    typeLayerEl.appendChild(space);
+
+    const slot = document.createElement("span");
+    slot.className = "glyph-slot";
+    const stickerEl = document.createElement("span");
+    stickerEl.className = "glyph-char stage-sticker";
+    stickerEl.innerHTML = state.activeSticker.svg;
+    stickerEl.dataset.glyph = "true";
+    stickerEl.tabIndex = 0;
+    stickerEl.setAttribute("role", "button");
+    stickerEl.setAttribute("aria-label", `Sticker ${state.activeSticker.label}`);
+    slot.appendChild(stickerEl);
+    typeLayerEl.appendChild(slot);
+    glyphRecords.push({ el: stickerEl, slotEl: slot, char: state.activeSticker.label });
   }
 
   requestAnimationFrame(() => {
@@ -444,9 +486,211 @@ function renderGallery() {
   }
 }
 
+// Render Stickers, Emoji & Animations Sections
+function renderStickers() {
+  if (!stickersGridEl) return;
+  stickersGridEl.innerHTML = "";
+  for (const st of STICKER_ITEMS) {
+    const tile = document.createElement("button");
+    tile.type = "button";
+    tile.className = "specimen-tile";
+    tile.dataset.stickerId = st.id;
+    tile.setAttribute("aria-pressed", String(state.activeSticker?.id === st.id));
+
+    const preview = document.createElement("div");
+    preview.className = "tile-preview";
+    preview.dataset.tileTheme = state.theme;
+    preview.innerHTML = st.svg;
+
+    const label = document.createElement("span");
+    label.className = "tile-label";
+    label.textContent = st.label;
+
+    tile.append(preview, label);
+    tile.addEventListener("click", () => {
+      state.activeSticker = st;
+      stickersGridEl.querySelectorAll(".specimen-tile").forEach((t) => {
+        const active = t.dataset.stickerId === st.id;
+        t.classList.toggle("is-active", active);
+        t.setAttribute("aria-pressed", String(active));
+      });
+      renderPhrase(phraseInput.value, { entrance: true });
+      stageEl.scrollIntoView({ behavior: engine.reducedMotion ? "auto" : "smooth", block: "center" });
+    });
+    stickersGridEl.appendChild(tile);
+  }
+}
+
+if (clearStickerBtn) {
+  clearStickerBtn.addEventListener("click", () => {
+    state.activeSticker = null;
+    stickersGridEl?.querySelectorAll(".specimen-tile").forEach((t) => {
+      t.classList.remove("is-active");
+      t.setAttribute("aria-pressed", "false");
+    });
+    renderPhrase(phraseInput.value, { entrance: false });
+  });
+}
+
+function renderEmoji() {
+  if (!emojiGridEl) return;
+  emojiGridEl.innerHTML = "";
+  for (const em of EMOJI_ITEMS) {
+    const tile = document.createElement("button");
+    tile.type = "button";
+    tile.className = "specimen-tile";
+
+    const preview = document.createElement("div");
+    preview.className = "tile-preview";
+    preview.dataset.tileTheme = state.theme;
+    const span = document.createElement("span");
+    span.className = "emoji-tile-glyph";
+    span.textContent = em.char;
+    preview.appendChild(span);
+
+    const label = document.createElement("span");
+    label.className = "tile-label";
+    label.textContent = em.label;
+
+    tile.append(preview, label);
+    tile.addEventListener("click", () => {
+      const nextPhrase = `${em.char} ${phraseInput.value.replace(/^[\p{Emoji}\s]+/u, "").trim() || "Typefling"}`.slice(0, MAX_CHARS);
+      phraseInput.value = nextPhrase;
+      updateCharCount(nextPhrase.length);
+      renderPhrase(nextPhrase, { entrance: true });
+      stageEl.scrollIntoView({ behavior: engine.reducedMotion ? "auto" : "smooth", block: "center" });
+    });
+    emojiGridEl.appendChild(tile);
+  }
+}
+
+function renderAnimations() {
+  if (!animationsGridEl) return;
+  animationsGridEl.innerHTML = "";
+  for (const anim of ANIMATION_PRESETS) {
+    const card = document.createElement("button");
+    card.type = "button";
+    card.className = "anim-card";
+    card.innerHTML = `<span class="anim-card-title">${anim.label}</span><span class="anim-card-meta">${anim.desc}</span>`;
+    card.addEventListener("click", () => {
+      animationsGridEl.querySelectorAll(".anim-card").forEach((c) => c.classList.remove("is-active"));
+      card.classList.add("is-active");
+      setMode(anim.mode);
+      setSpring(anim.k, anim.c);
+      if (anim.pulse) engine.triggerPulse();
+      stageEl.scrollIntoView({ behavior: engine.reducedMotion ? "auto" : "smooth", block: "center" });
+    });
+    animationsGridEl.appendChild(card);
+  }
+}
+
+// Apply Natural-Language Prompt to Live Stage
+function applyPrompt(rawPrompt) {
+  const scene = parsePromptToScene(rawPrompt);
+  state.activeSticker = scene.sticker;
+  if (stickersGridEl) {
+    stickersGridEl.querySelectorAll(".specimen-tile").forEach((t) => {
+      const active = scene.sticker && t.dataset.stickerId === scene.sticker.id;
+      t.classList.toggle("is-active", Boolean(active));
+      t.setAttribute("aria-pressed", String(Boolean(active)));
+    });
+  }
+  phraseInput.value = scene.phrase;
+  updateCharCount(scene.phrase.length);
+  setMode(scene.mode);
+  setFont(scene.font);
+  setSize(scene.size);
+  setTracking(scene.tracking);
+  setUppercase(scene.uppercase);
+  setTheme(scene.theme);
+  setSpring(scene.k, scene.c);
+  syncActiveTile("");
+  renderPhrase(scene.phrase, { entrance: true });
+  if (scene.pulse) {
+    setTimeout(() => engine.triggerPulse(), 120);
+  }
+}
+
+if (promptForm) {
+  promptForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    applyPrompt(promptInput.value);
+  });
+}
+
+if (promptChipsEl) {
+  promptChipsEl.addEventListener("click", (e) => {
+    const chip = e.target.closest("[data-prompt]");
+    if (!chip) return;
+    const text = chip.dataset.prompt || "";
+    promptInput.value = text;
+    applyPrompt(text);
+  });
+}
+
+if (homeExportCodeBtn) {
+  homeExportCodeBtn.addEventListener("click", () => setCodeModalOpen(true));
+}
+
+if (homeSavePngBtn) {
+  homeSavePngBtn.addEventListener("click", handleExportPng);
+}
+
+// View Routing (Home vs Library / Shortcuts)
+function setRoute(route) {
+  const isLib = route === "library" || route === "shortcuts";
+  state.route = route;
+  viewHome.hidden = isLib;
+  viewLibrary.hidden = !isLib;
+
+  const targetSlot = isLib ? libraryStageSlot : homeStageSlot;
+  if (targetSlot && playgroundSection && playgroundSection.parentElement !== targetSlot) {
+    targetSlot.appendChild(playgroundSection);
+  }
+
+  document.querySelectorAll("[data-route]").forEach((el) => {
+    if (el.classList.contains("nav-link")) {
+      el.classList.toggle("is-active", el.dataset.route === route);
+    }
+  });
+
+  requestAnimationFrame(() => {
+    engine.resizeCanvas();
+    engine.measureAnchors();
+  });
+
+  if (isLib) {
+    if (route === "shortcuts") {
+      document.getElementById("shortcuts")?.scrollIntoView({ behavior: "smooth" });
+    } else {
+      window.scrollTo({ top: 0, behavior: "auto" });
+    }
+  } else {
+    window.scrollTo({ top: 0, behavior: "auto" });
+  }
+}
+
+document.addEventListener("click", (e) => {
+  const routeBtn = e.target.closest("[data-route]");
+  if (!routeBtn) return;
+  const route = routeBtn.dataset.route;
+  if (route) {
+    e.preventDefault();
+    setRoute(route);
+    history.replaceState(null, "", `#${route}`);
+  }
+});
+
 // Sticky "On this page" Section Index Observer
 function initSectionObserver() {
-  const sections = ["playground", ...SPECIMEN_COLLECTIONS.map((g) => g.id), "shortcuts"]
+  const sections = [
+    "playground",
+    ...SPECIMEN_COLLECTIONS.map((g) => g.id),
+    "stickers-section",
+    "emoji-section",
+    "animations-section",
+    "shortcuts",
+  ]
     .map((id) => document.getElementById(id))
     .filter(Boolean);
 
@@ -898,10 +1142,19 @@ document.addEventListener("visibilitychange", () => {
 
 // Initialize
 renderGallery();
+renderStickers();
+renderEmoji();
+renderAnimations();
 initSectionObserver();
 
 const urlState = decodeSceneUrl();
 const hasCustomUrlScene = Boolean(urlState.phrase || urlState.mode || urlState.font || urlState.theme);
+const hashRoute = window.location.hash.replace("#", "");
+if (hasCustomUrlScene || hashRoute === "library" || hashRoute === "shortcuts") {
+  setRoute(hashRoute === "shortcuts" ? "shortcuts" : "library");
+} else {
+  setRoute("home");
+}
 if (urlState.phrase) {
   phraseInput.value = urlState.phrase.slice(0, MAX_CHARS);
   state.phrase = phraseInput.value;

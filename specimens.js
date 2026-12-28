@@ -258,3 +258,66 @@ export const SPECIMEN_COLLECTIONS = [
     ],
   },
 ];
+
+export const STICKER_ITEMS = [
+  {
+    id: "starburst",
+    label: "Starburst",
+    svg: `<svg viewBox="0 0 64 64" fill="none"><path d="M32 4l6.8 17.2L56 14l-7.2 17.2L60 32l-11.2.8L56 50l-17.2-7.2L32 60l-6.8-17.2L8 50l7.2-17.2L4 32l11.2-.8L8 14l17.2 7.2L32 4z" fill="#FFD46B" stroke="#181617" stroke-width="2.5" stroke-linejoin="round"/></svg>`,
+  },
+  {
+    id: "bolt",
+    label: "Lightning",
+    svg: `<svg viewBox="0 0 64 64" fill="none"><path d="M36 6L12 36h18l-4 22 26-30H34l2-22z" fill="#FF5A36" stroke="#181617" stroke-width="2.5" stroke-linejoin="round"/></svg>`,
+  },
+  {
+    id: "sparkle",
+    label: "Sparkle",
+    svg: `<svg viewBox="0 0 64 64" fill="none"><path d="M32 6c2 16 10 24 26 26-16 2-24 10-26 26-2-16-10-24-26-26 16-2 24-10 26-26z" fill="#C8F135" stroke="#181617" stroke-width="2.5" stroke-linejoin="round"/></svg>`,
+  },
+  {
+    id: "heart",
+    label: "Pop Heart",
+    svg: `<svg viewBox="0 0 64 64" fill="none"><path d="M32 54S10 40.5 10 23.5C10 15.5 16.5 10 23.5 10c4.5 0 7.2 2.3 8.5 4.5C33.3 12.3 36 10 40.5 10 47.5 10 54 15.5 54 23.5 54 40.5 32 54 32 54z" fill="#FF5A36" stroke="#181617" stroke-width="2.5" stroke-linejoin="round"/></svg>`,
+  },
+  {
+    id: "smile",
+    label: "Happy",
+    svg: `<svg viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="24" fill="#FFD46B" stroke="#181617" stroke-width="2.5"/><circle cx="24" cy="27" r="3" fill="#181617"/><circle cx="40" cy="27" r="3" fill="#181617"/><path d="M22 37c2.5 5 17.5 5 20 0" stroke="#181617" stroke-width="3" stroke-linecap="round"/></svg>`,
+  },
+  {
+    id: "arrow",
+    label: "Pointer",
+    svg: `<svg viewBox="0 0 64 64" fill="none"><path d="M14 10l36 18-16 5-5 17L14 10z" fill="#1634EB" stroke="#FAF5EB" stroke-width="2.5" stroke-linejoin="round"/></svg>`,
+  },
+  {
+    id: "crown",
+    label: "Crown",
+    svg: `<svg viewBox="0 0 64 64" fill="none"><path d="M10 46L14 20l12 10 6-14 6 14 12-10 4 26H10z" fill="#FFD46B" stroke="#181617" stroke-width="2.5" stroke-linejoin="round"/></svg>`,
+  },
+  {
+    id: "target",
+    label: "Target",
+    svg: `<svg viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="24" fill="#FAF5EB" stroke="#181617" stroke-width="2.5"/><circle cx="32" cy="32" r="14" fill="#FF5A36"/><circle cx="32" cy="32" r="5" fill="#181617"/></svg>`,
+  },
+];
+
+export const EMOJI_ITEMS = [
+  { id: "em-zap", char: "⚡", label: "Zap" },
+  { id: "em-fire", char: "🔥", label: "Fire" },
+  { id: "em-sparkles", char: "✨", label: "Sparkles" },
+  { id: "em-rocket", char: "🚀", label: "Rocket" },
+  { id: "em-disco", char: "🪩", label: "Disco" },
+  { id: "em-boom", char: "💥", label: "Boom" },
+  { id: "em-eyes", char: "👀", label: "Eyes" },
+  { id: "em-heart", char: "🫶", label: "Hands" },
+];
+
+export const ANIMATION_PRESETS = [
+  { id: "anim-elastic", label: "Elastic Snap", desc: "k340 · c9", mode: "elastic", k: 340, c: 9, pulse: true },
+  { id: "anim-magnet", label: "Magnetic Pull", desc: "k240 · c14", mode: "magnet", k: 240, c: 14, pulse: false },
+  { id: "anim-wave", label: "Sine Wave", desc: "k210 · c12", mode: "wave", k: 210, c: 12, pulse: true },
+  { id: "anim-gravity", label: "Gravity Drop", desc: "Bounce floor", mode: "gravity", k: 260, c: 16, pulse: false },
+  { id: "anim-orbit", label: "Orbital Drift", desc: "k120 · c10", mode: "orbit", k: 120, c: 10, pulse: false },
+  { id: "anim-shock", label: "Shockwave", desc: "Radial burst", mode: "elastic", k: 280, c: 12, pulse: true },
+];

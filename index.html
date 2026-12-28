@@ -42,19 +42,29 @@
   <!-- Sticky Top Navigation Bar (Clean 3-column layout) -->
   <header class="site-header" aria-label="Primary navigation">
     <div class="header-inner">
-      <a href="#playground" class="brand-link" aria-label="Typefling home">
+      <a href="#home" class="brand-link" data-route="home" aria-label="Typefling home">
         <span class="brand-wordmark">Typefling</span>
       </a>
 
       <nav class="primary-nav" aria-label="Sections">
-        <a href="#library-intro" class="nav-link is-active">
+        <a href="#home" class="nav-link is-active" data-route="home">
+          <span>Home</span>
+          <svg class="nav-underline" width="44" height="6" viewBox="0 0 44 6" fill="none" aria-hidden="true">
+            <path d="M2 4.5C14 1.5 30 1.5 42 4.5" stroke="var(--nav-gold)" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </a>
+        <a href="#library" class="nav-link" data-route="library">
           <span>Library</span>
           <svg class="nav-underline" width="44" height="6" viewBox="0 0 44 6" fill="none" aria-hidden="true">
             <path d="M2 4.5C14 1.5 30 1.5 42 4.5" stroke="var(--nav-gold)" stroke-width="2" stroke-linecap="round" />
           </svg>
         </a>
-        <a href="#playground" class="nav-link">Playground</a>
-        <a href="#shortcuts" class="nav-link">Shortcuts</a>
+        <a href="#shortcuts" class="nav-link" data-route="shortcuts">
+          <span>Shortcuts</span>
+          <svg class="nav-underline" width="44" height="6" viewBox="0 0 44 6" fill="none" aria-hidden="true">
+            <path d="M2 4.5C14 1.5 30 1.5 42 4.5" stroke="var(--nav-gold)" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </a>
       </nav>
 
       <div class="header-actions">
@@ -115,14 +125,56 @@
     </div>
   </header>
 
-  <!-- Centered 660px Main Column + Floating Right TOC -->
-  <div class="library-shell">
+  <!-- VIEW 1: DISTINCT MAIN PAGE (AI PROMPT + LIVE OUTPUT) -->
+  <main class="home-shell" id="view-home">
+    <section class="home-hero">
+      <h1 class="home-title">Prompt kinetic type, stickers &amp; motion.</h1>
+      <p class="home-sub">
+        Describe the vibe—Typefling turns your prompt into live spring typography, vector stickers, and exportable code.
+      </p>
+
+      <!-- AI Prompt Bar -->
+      <form class="prompt-form" id="prompt-form">
+        <label class="sr-only" for="prompt-input">Describe your kinetic scene</label>
+        <span class="prompt-spark" aria-hidden="true">✦</span>
+        <input
+          id="prompt-input"
+          class="prompt-input"
+          type="text"
+          maxlength="120"
+          placeholder="Try: Bouncy &quot;Launch Day&quot; in Cobalt with a lightning sticker 🚀"
+          autocomplete="off"
+        />
+        <button type="submit" class="prompt-submit-btn" id="prompt-submit-btn">Generate</button>
+      </form>
+
+      <!-- Quick Prompt Examples -->
+      <div class="prompt-chips" id="prompt-chips" aria-label="Example prompts">
+        <button type="button" class="prompt-chip" data-prompt='Bouncy "Pull &amp; Fling" in Cobalt ⚡'>Bouncy "Pull &amp; Fling" in Cobalt ⚡</button>
+        <button type="button" class="prompt-chip" data-prompt='Floating serif "Midnight" in dark mode 🪩'>Floating serif "Midnight" in dark mode 🪩</button>
+        <button type="button" class="prompt-chip" data-prompt='Gravity drop "HEAVY" in Matcha mono'>Gravity drop "HEAVY" in Matcha mono</button>
+        <button type="button" class="prompt-chip" data-prompt='Wave "Launch Day" with starburst'>Wave "Launch Day" with starburst</button>
+      </div>
+
+      <!-- Live Generated Output Slot -->
+      <div class="home-stage-slot" id="home-stage-slot"></div>
+
+      <div class="home-bottom-actions">
+        <button type="button" class="home-cta-primary" data-route="library">Customize in Library</button>
+        <button type="button" class="home-cta-secondary" id="home-export-code-btn">Export Code</button>
+        <button type="button" class="home-cta-secondary" id="home-save-png-btn">Save PNG</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- VIEW 2: LIBRARY & STUDIO (Centered 660px Column + Floating Right TOC) -->
+  <div class="library-shell" id="view-library" hidden>
     <div class="main-column">
       <!-- Concise Intro -->
       <section class="library-intro" id="library-intro">
         <div class="intro-title-group">
           <h1 class="intro-title">Library</h1>
-          <p class="intro-meta">16 specimens · 4 collections · spring physics &amp; exports</p>
+          <p class="intro-meta">16 type specimens · 8 stickers · 8 emoji · 6 animations</p>
         </div>
         <p class="intro-copy">
           Type any phrase, grab and fling individual letters, or pick a specimen below. Export as
@@ -135,8 +187,9 @@
         </p>
       </section>
 
-      <!-- Live Interactive Playground Stage -->
-      <section class="playground-section" id="playground" aria-label="Interactive kinetic typography stage">
+      <div id="library-stage-slot">
+        <!-- Live Interactive Playground Stage (moves between Home & Library) -->
+        <section class="playground-section" id="playground" aria-label="Interactive kinetic typography stage">
         <main class="stage" id="stage" tabindex="-1">
           <canvas class="stage-canvas" id="stage-canvas" aria-hidden="true"></canvas>
 
@@ -200,10 +253,45 @@
             </button>
           </div>
         </div>
-      </section>
+        </section>
+      </div>
 
       <!-- Grouped Specimen Gallery (rendered dynamically from specimens.js) -->
       <div class="gallery-groups" id="gallery-groups"></div>
+
+      <!-- Stickers Section -->
+      <section class="collection-section" id="stickers-section">
+        <div class="collection-header">
+          <div class="collection-title-wrap">
+            <h2 class="collection-title">Vector Stickers</h2>
+            <span class="collection-meta">8 SVG stickers · fling on stage</span>
+          </div>
+          <button type="button" class="collection-action" id="clear-sticker-btn">Clear sticker</button>
+        </div>
+        <div class="specimen-grid" id="stickers-grid"></div>
+      </section>
+
+      <!-- Emoji Section -->
+      <section class="collection-section" id="emoji-section">
+        <div class="collection-header">
+          <div class="collection-title-wrap">
+            <h2 class="collection-title">Expressive Emoji</h2>
+            <span class="collection-meta">8 emoji · click to fling on stage</span>
+          </div>
+        </div>
+        <div class="specimen-grid" id="emoji-grid"></div>
+      </section>
+
+      <!-- Animations Section -->
+      <section class="collection-section" id="animations-section">
+        <div class="collection-header">
+          <div class="collection-title-wrap">
+            <h2 class="collection-title">Animations</h2>
+            <span class="collection-meta">6 motion presets · 1-click apply</span>
+          </div>
+        </div>
+        <div class="anim-grid" id="animations-grid"></div>
+      </section>
 
       <!-- Compact Keyboard & Accessibility Strip -->
       <section class="shortcuts-section" id="shortcuts" aria-label="Keyboard and accessibility controls">
@@ -239,6 +327,9 @@
           <a href="#editorial-serif" class="index-link" data-section="editorial-serif">Editorial &amp; Serif</a>
           <a href="#magnetic-wave" class="index-link" data-section="magnetic-wave">Magnetic &amp; Wave</a>
           <a href="#gravity-orbit" class="index-link" data-section="gravity-orbit">Gravity &amp; Orbit</a>
+          <a href="#stickers-section" class="index-link" data-section="stickers-section">Vector Stickers</a>
+          <a href="#emoji-section" class="index-link" data-section="emoji-section">Expressive Emoji</a>
+          <a href="#animations-section" class="index-link" data-section="animations-section">Animations</a>
           <a href="#shortcuts" class="index-link" data-section="shortcuts">Shortcuts</a>
         </nav>
       </div>
