@@ -3,7 +3,7 @@
 Type people can grab. Play in the library, then add it to any page with one tag.
 
 ```html
-<script src="https://typefling.vercel.app/typefling.js" defer></script>
+<script src="https://typefling.vortexlane.in/typefling.js" defer></script>
 <type-fling text="Hello there" mode="elastic"></type-fling>
 ```
 

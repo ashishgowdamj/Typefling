@@ -3,7 +3,7 @@
  * Paste payment links from the Dodo Payments dashboard (Products > your product > Share / payment link).
  * An empty link shows as "not open yet" on the site, so nobody can hit a dead checkout.
  */
-export const SITE_URL = "https://typefling.vercel.app";
+export const SITE_URL = "https://typefling.vortexlane.in";
 export const REPO_URL = "https://github.com/ashishgowdamj/Typefling";
 
 export const PAYMENTS = {
