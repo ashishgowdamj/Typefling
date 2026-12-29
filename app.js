@@ -11,12 +11,11 @@ import {
   exportPosterSvg,
   recordKineticClip,
 } from "./export.js";
-import {
-  SPECIMEN_COLLECTIONS,
-  STICKER_ITEMS,
-  EMOJI_ITEMS,
-  ANIMATION_PRESETS,
-} from "./specimens.js";
+import { SPECIMEN_COLLECTIONS, STICKER_ITEMS, EMOJI_ITEMS, ANIMATION_PRESETS } from "./specimens.js";
+import { initHero } from "./hero.js";
+import { initPages, sponsorLine } from "./pages.js";
+import { TRIAL_DAYS } from "./config.js";
+import { access, refreshLicense, startTrial } from "./pro.js";
 
 const stageEl = document.getElementById("stage");
 const typeLayerEl = document.getElementById("type-layer");
@@ -64,17 +63,8 @@ const stickersGridEl = document.getElementById("stickers-grid");
 const clearStickerBtn = document.getElementById("clear-sticker-btn");
 const emojiGridEl = document.getElementById("emoji-grid");
 const animationsGridEl = document.getElementById("animations-grid");
-const viewHome = document.getElementById("view-home");
-const viewLibrary = document.getElementById("view-library");
-const playgroundSection = document.getElementById("playground");
-const homeStageSlot = document.getElementById("home-stage-slot");
-const libraryStageSlot = document.getElementById("library-stage-slot");
 const promptForm = document.getElementById("prompt-form");
 const promptInput = document.getElementById("prompt-input");
-const promptChipsEl = document.getElementById("prompt-chips");
-const homeExportCodeBtn = document.getElementById("home-export-code-btn");
-const homeSavePngBtn = document.getElementById("home-save-png-btn");
-const indexNavEl = document.getElementById("index-nav");
 const tuneToggle = document.getElementById("tune-toggle");
 const tunePopover = document.getElementById("tune-popover");
 const githubLink = document.getElementById("github-link");
@@ -170,9 +160,6 @@ const engine = new SpringEngine({
   stageEl,
   typeLayerEl,
   canvasEl,
-  onTelemetry(fps) {
-    telemetryEl.textContent = `${state.mode.toUpperCase()} · k${engine.stiffness} · c${engine.damping} · ${fps}fps`;
-  },
   onOscilloscope: updateOscilloscope,
   onGrab: () => sound.playGrab(),
   onRelease: (speed) => sound.playRelease(speed),
@@ -191,7 +178,7 @@ function renderPhrase(rawText, { entrance = true } = {}) {
   if (!text.trim()) {
     const empty = document.createElement("span");
     empty.className = "stage-empty";
-    empty.textContent = "Type something below to bring it to life";
+    empty.textContent = "Type something below";
     typeLayerEl.appendChild(empty);
     engine.setGlyphs([], { entrance: false });
     return;
@@ -251,7 +238,9 @@ function renderPhrase(rawText, { entrance = true } = {}) {
     stickerEl.setAttribute("aria-label", `Sticker ${state.activeSticker.label}`);
     slot.appendChild(stickerEl);
     typeLayerEl.appendChild(slot);
-    glyphRecords.push({ el: stickerEl, slotEl: slot, char: state.activeSticker.label });
+    const img = new Image();
+    img.src = `data:image/svg+xml,${encodeURIComponent(state.activeSticker.svg)}`;
+    glyphRecords.push({ el: stickerEl, slotEl: slot, char: state.activeSticker.label, svg: state.activeSticker.svg, img });
   }
 
   requestAnimationFrame(() => {
@@ -268,7 +257,7 @@ function setMode(mode) {
     b.setAttribute("aria-checked", String(active));
   });
   engine.setParams({ mode });
-  telemetryEl.textContent = `${mode.toUpperCase()} · k${engine.stiffness} · c${engine.damping}`;
+  telemetryEl.textContent = mode[0].toUpperCase() + mode.slice(1);
 }
 
 function setFont(font) {
@@ -438,10 +427,10 @@ function renderGallery() {
     const actionBtn = document.createElement("button");
     actionBtn.type = "button";
     actionBtn.className = "collection-action";
-    actionBtn.textContent = "Load first";
+    actionBtn.textContent = "Try one";
     actionBtn.addEventListener("click", () => {
       if (group.specimens[0]) {
-        applySpecimen(group.specimens[0]);
+        applySpecimen(group.specimens[Math.floor(Math.random() * group.specimens.length)]);
         stageEl.scrollIntoView({ behavior: engine.reducedMotion ? "auto" : "smooth", block: "center" });
       }
     });
@@ -491,7 +480,7 @@ function renderGallery() {
       copyBtn.textContent = "Copy";
       copyBtn.addEventListener("click", async (e) => {
         e.stopPropagation();
-        const snippet = `<Typefling phrase="${spec.phrase}" mode="${spec.mode}" k={${spec.k}} c={${spec.c}} font="${spec.font}" theme="${spec.theme}" />`;
+        const snippet = buildHtmlCode({ ...spec, stiffness: spec.k, damping: spec.c }, THEME_PALETTES[spec.theme]);
         try {
           await navigator.clipboard.writeText(snippet);
           copyBtn.textContent = "Copied";
@@ -501,7 +490,7 @@ function renderGallery() {
             delete card.dataset.copied;
           }, 1400);
         } catch {
-          copyBtn.textContent = "Copied";
+          copyBtn.textContent = "Blocked";
         }
       });
 
@@ -520,16 +509,26 @@ function renderGallery() {
       grid.appendChild(card);
     }
 
-    section.append(header, grid);
+    const sponsor = document.createElement("div");
+    sponsor.className = "tf-sponsor-row";
+    sponsor.innerHTML = `<span>Sponsor</span>${sponsorLine(group.id)}`;
+    section.append(header, sponsor, grid);
     galleryGroupsEl.appendChild(section);
   }
 }
 
 // Render Stickers, Emoji & Animations Sections
-function renderStickers() {
-  if (!stickersGridEl) return;
-  stickersGridEl.innerHTML = "";
-  for (const st of STICKER_ITEMS) {
+function syncStickerTiles() {
+  document.querySelectorAll("[data-sticker-id]").forEach((t) => {
+    const active = t.dataset.stickerId === state.activeSticker?.id;
+    t.classList.toggle("is-active", active);
+    t.setAttribute("aria-pressed", String(active));
+  });
+}
+
+function renderStickers(gridEl, items) {
+  gridEl.innerHTML = "";
+  for (const st of items) {
     const tile = document.createElement("button");
     tile.type = "button";
     tile.className = "specimen-tile";
@@ -538,7 +537,7 @@ function renderStickers() {
 
     const preview = document.createElement("div");
     preview.className = "tile-preview";
-    preview.dataset.tileTheme = state.theme;
+    preview.classList.add("is-art");
     preview.innerHTML = st.svg;
 
     const label = document.createElement("span");
@@ -547,60 +546,21 @@ function renderStickers() {
 
     tile.append(preview, label);
     tile.addEventListener("click", () => {
-      state.activeSticker = st;
-      stickersGridEl.querySelectorAll(".specimen-tile").forEach((t) => {
-        const active = t.dataset.stickerId === st.id;
-        t.classList.toggle("is-active", active);
-        t.setAttribute("aria-pressed", String(active));
-      });
+      state.activeSticker = state.activeSticker?.id === st.id ? null : st;
+      syncStickerTiles();
       renderPhrase(phraseInput.value, { entrance: true });
       stageEl.scrollIntoView({ behavior: engine.reducedMotion ? "auto" : "smooth", block: "center" });
     });
-    stickersGridEl.appendChild(tile);
+    gridEl.appendChild(tile);
   }
 }
 
 if (clearStickerBtn) {
   clearStickerBtn.addEventListener("click", () => {
     state.activeSticker = null;
-    stickersGridEl?.querySelectorAll(".specimen-tile").forEach((t) => {
-      t.classList.remove("is-active");
-      t.setAttribute("aria-pressed", "false");
-    });
+    syncStickerTiles();
     renderPhrase(phraseInput.value, { entrance: false });
   });
-}
-
-function renderEmoji() {
-  if (!emojiGridEl) return;
-  emojiGridEl.innerHTML = "";
-  for (const em of EMOJI_ITEMS) {
-    const tile = document.createElement("button");
-    tile.type = "button";
-    tile.className = "specimen-tile";
-
-    const preview = document.createElement("div");
-    preview.className = "tile-preview";
-    preview.dataset.tileTheme = state.theme;
-    const span = document.createElement("span");
-    span.className = "emoji-tile-glyph";
-    span.textContent = em.char;
-    preview.appendChild(span);
-
-    const label = document.createElement("span");
-    label.className = "tile-label";
-    label.textContent = em.label;
-
-    tile.append(preview, label);
-    tile.addEventListener("click", () => {
-      const nextPhrase = `${em.char} ${phraseInput.value.replace(/^[\p{Emoji}\s]+/u, "").trim() || "Typefling"}`.slice(0, MAX_CHARS);
-      phraseInput.value = nextPhrase;
-      updateCharCount(nextPhrase.length);
-      renderPhrase(nextPhrase, { entrance: true });
-      stageEl.scrollIntoView({ behavior: engine.reducedMotion ? "auto" : "smooth", block: "center" });
-    });
-    emojiGridEl.appendChild(tile);
-  }
 }
 
 function renderAnimations() {
@@ -627,13 +587,7 @@ function renderAnimations() {
 function applyPrompt(rawPrompt) {
   const scene = parsePromptToScene(rawPrompt);
   state.activeSticker = scene.sticker;
-  if (stickersGridEl) {
-    stickersGridEl.querySelectorAll(".specimen-tile").forEach((t) => {
-      const active = scene.sticker && t.dataset.stickerId === scene.sticker.id;
-      t.classList.toggle("is-active", Boolean(active));
-      t.setAttribute("aria-pressed", String(Boolean(active)));
-    });
-  }
+  syncStickerTiles();
   phraseInput.value = scene.phrase;
   updateCharCount(scene.phrase.length);
   setMode(scene.mode);
@@ -650,99 +604,60 @@ function applyPrompt(rawPrompt) {
   }
 }
 
-if (promptForm) {
-  const submitHeroPrompt = (e) => {
-    if (e) e.preventDefault();
-    applyPrompt(promptInput.value);
-    setRoute("library");
-  };
-  promptForm.addEventListener("submit", submitHeroPrompt);
-  const promptSubmitBtn = document.getElementById("prompt-submit-btn");
-  if (promptSubmitBtn) {
-    promptSubmitBtn.addEventListener("click", submitHeroPrompt);
-  }
-}
+promptForm.addEventListener("submit", (e) => {
+  e.preventDefault();
+  applyPrompt(promptInput.value);
+  stageEl.scrollIntoView({ behavior: engine.reducedMotion ? "auto" : "smooth", block: "center" });
+});
 
-// View Routing (Home vs Library / Shortcuts)
-function setRoute(route) {
-  const isLib = route === "library" || route === "shortcuts";
+// Pages live at #home, #library, #docs, #pricing and #sponsor. "#docs/docs-react" also scrolls to that section.
+const VIEWS = Object.fromEntries(
+  ["home", "library", "docs", "pricing", "sponsor"].map((r) => [r, document.getElementById(`view-${r}`)])
+);
+const TITLES = { home: "Typefling: type people can grab", library: "Library · Typefling", docs: "Docs · Typefling", pricing: "Pricing · Typefling", sponsor: "Sponsor · Typefling" };
+const hero = initHero({ sound });
+
+function setRoute(hash, { initial = false } = {}) {
+  const [name, section] = hash.replace(/^#/, "").split("/");
+  const route = name === "shortcuts" ? "library" : VIEWS[name] ? name : "home";
+  const target = document.getElementById(name === "shortcuts" ? "shortcuts" : section || "");
+  const changed = initial || state.route !== route;
   state.route = route;
-  document.documentElement.dataset.route = isLib ? "library" : "home";
-  if (window.location.hash !== `#${route}`) {
-    history.replaceState(null, "", `#${route}`);
-  }
-  viewHome.hidden = isLib;
-  viewLibrary.hidden = !isLib;
-
-  if (libraryStageSlot && playgroundSection && playgroundSection.parentElement !== libraryStageSlot) {
-    libraryStageSlot.appendChild(playgroundSection);
-  }
-
-  document.querySelectorAll("[data-route]").forEach((el) => {
-    if (el.classList.contains("nav-link")) {
-      el.classList.toggle("is-active", el.dataset.route === route);
-    }
+  document.documentElement.dataset.route = route;
+  document.title = TITLES[route];
+  for (const [r, el] of Object.entries(VIEWS)) el.hidden = r !== route;
+  document.querySelectorAll("[data-nav]").forEach((el) => {
+    const active = el.dataset.nav === route;
+    el.classList.toggle("is-active", active);
+    if (active) el.setAttribute("aria-current", "page");
+    else el.removeAttribute("aria-current");
   });
-
+  route === "home" ? hero.show() : hero.hide();
   requestAnimationFrame(() => {
     engine.resizeCanvas();
-    engine.measureAnchors();
+    if (target) target.scrollIntoView({ behavior: changed || engine.reducedMotion ? "auto" : "smooth" });
+    else if (changed) window.scrollTo({ top: 0, behavior: "instant" });
   });
-
-  if (isLib) {
-    if (route === "shortcuts") {
-      document.getElementById("shortcuts")?.scrollIntoView({ behavior: "smooth" });
-    } else {
-      window.scrollTo({ top: 0, behavior: "auto" });
-    }
-  } else {
-    window.scrollTo({ top: 0, behavior: "auto" });
-  }
 }
-
-document.addEventListener("click", (e) => {
-  const routeBtn = e.target.closest("[data-route]");
-  if (!routeBtn) return;
-  const route = routeBtn.dataset.route;
-  if (route) {
-    e.preventDefault();
-    setRoute(route);
-    history.replaceState(null, "", `#${route}`);
-  }
-});
+window.addEventListener("hashchange", () => setRoute(location.hash));
 
 // Sticky "On this page" Section Index Observer
 function initSectionObserver() {
-  const sections = [
-    "playground",
-    ...SPECIMEN_COLLECTIONS.map((g) => g.id),
-    "stickers-section",
-    "emoji-section",
-    "animations-section",
-    "shortcuts",
-  ]
-    .map((id) => document.getElementById(id))
-    .filter(Boolean);
-
+  const links = [...document.querySelectorAll(".index-link")];
   const observer = new IntersectionObserver(
     (entries) => {
       for (const entry of entries) {
-        if (entry.isIntersecting) {
-          const id = entry.target.id;
-          indexNavEl.querySelectorAll(".index-link").forEach((link) => {
-            if (link.dataset.section === id) {
-              link.setAttribute("aria-current", "location");
-            } else {
-              link.removeAttribute("aria-current");
-            }
-          });
-        }
+        if (!entry.isIntersecting) continue;
+        const nav = links.find((l) => l.dataset.section === entry.target.id)?.closest("nav");
+        nav?.querySelectorAll(".index-link").forEach((l) => {
+          if (l.dataset.section === entry.target.id) l.setAttribute("aria-current", "location");
+          else l.removeAttribute("aria-current");
+        });
       }
     },
-    { rootMargin: "-20% 0px -60% 0px", threshold: 0.05 }
+    { rootMargin: "-15% 0px -65% 0px" }
   );
-
-  sections.forEach((sec) => observer.observe(sec));
+  links.forEach((l) => { const el = document.getElementById(l.dataset.section); if (el) observer.observe(el); });
 }
 
 // Tune Popover
@@ -846,20 +761,52 @@ shareBtn.addEventListener("click", async () => {
   window.history.replaceState(null, "", shareUrl);
   try {
     await navigator.clipboard.writeText(shareUrl);
-    flashLabel(shareLabel, "link copied!", "share link");
+    flashLabel(shareLabel, "link copied", "share link");
   } catch {
-    flashLabel(shareLabel, "URL updated", "share link");
+    flashLabel(shareLabel, "link is in the address bar", "share link");
   }
 });
 
 shareXBtn.addEventListener("click", () => {
   const shareUrl = encodeSceneUrl(state);
-  const text = `Made "${state.phrase || "kinetic type"}" in Typefling — grab, fling & bend letters with spring physics`;
+  const text = `I made "${state.phrase || "this"}" in Typefling. Grab the letters:`;
   const intentUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(shareUrl)}`;
   window.open(intentUrl, "_blank", "noopener,noreferrer");
 });
 
 let activeCodeTab = "html";
+
+const proModal = document.getElementById("pro-modal");
+let afterTrial = null;
+
+function closePro() {
+  proModal.hidden = true;
+  afterTrial = null;
+}
+
+/** Runs the export if Pro is on, otherwise explains Pro and offers the trial. */
+function withPro(feature, run) {
+  const a = access();
+  if (a.pro) return run();
+  afterTrial = run;
+  document.getElementById("pro-title").textContent = `${feature} is part of Pro`;
+  document.getElementById("pro-copy").textContent = a.canTrial
+    ? `Try everything in Pro free for ${TRIAL_DAYS} days. No card and no account.`
+    : "Your free trial has ended. Pick a plan to keep exporting.";
+  const trialBtn = document.getElementById("pro-trial");
+  trialBtn.hidden = !a.canTrial;
+  trialBtn.textContent = "Start free trial";
+  setCodeModalOpen(false);
+  proModal.hidden = false;
+  (a.canTrial ? trialBtn : document.getElementById("pro-plans")).focus();
+}
+document.getElementById("pro-trial").addEventListener("click", () => {
+  const run = afterTrial;
+  if (startTrial()) { closePro(); run?.(); }
+});
+document.getElementById("pro-close").addEventListener("click", closePro);
+document.getElementById("pro-plans").addEventListener("click", closePro);
+proModal.addEventListener("click", (e) => { if (e.target === proModal) closePro(); });
 
 function renderCodePreview() {
   const themeStyle = THEME_PALETTES[state.theme] || THEME_PALETTES.paper;
@@ -895,22 +842,25 @@ codeModal.addEventListener("click", (e) => {
 codeTabGroup.addEventListener("click", (e) => {
   const btn = e.target.closest("[data-code-tab]");
   if (!btn) return;
-  activeCodeTab = btn.dataset.codeTab;
-  codeTabGroup.querySelectorAll(".seg-btn").forEach((b) => {
-    const active = b === btn;
-    b.classList.toggle("is-active", active);
-    b.setAttribute("aria-selected", String(active));
-  });
-  renderCodePreview();
+  const show = () => {
+    activeCodeTab = btn.dataset.codeTab;
+    codeTabGroup.querySelectorAll(".seg-btn").forEach((b) => {
+      b.classList.toggle("is-active", b === btn);
+      b.setAttribute("aria-selected", String(b === btn));
+    });
+    setCodeModalOpen(true);
+  };
+  if (btn.dataset.codeTab === "react") withPro("The React component", show);
+  else show();
 });
 
 copyCodeBtn.addEventListener("click", async () => {
   const text = codePreview.textContent || "";
   try {
     await navigator.clipboard.writeText(text);
-    flashLabel(copyCodeLabel, "Copied!", "Copy Code");
+    flashLabel(copyCodeLabel, "Copied", "Copy code");
   } catch {
-    flashLabel(copyCodeLabel, "Ready", "Copy Code");
+    flashLabel(copyCodeLabel, "Copy is blocked", "Copy code");
   }
 });
 
@@ -928,7 +878,7 @@ function handleExportPng() {
 exportPngBtn.addEventListener("click", handleExportPng);
 introPngBtn.addEventListener("click", handleExportPng);
 
-exportSvgBtn.addEventListener("click", () => {
+exportSvgBtn.addEventListener("click", () => withPro("SVG export", () => {
   const snapshot = engine.getSnapshotData();
   const themeStyle = THEME_PALETTES[state.theme] || THEME_PALETTES.paper;
   exportPosterSvg({
@@ -937,9 +887,9 @@ exportSvgBtn.addEventListener("click", () => {
     themeStyle,
     uppercase: state.uppercase,
   });
-});
+}));
 
-recordClipBtn.addEventListener("click", async () => {
+recordClipBtn.addEventListener("click", () => withPro("Video export", async () => {
   if (recordClipBtn.disabled) return;
   recordClipBtn.disabled = true;
   const themeStyle = THEME_PALETTES[state.theme] || THEME_PALETTES.paper;
@@ -955,11 +905,11 @@ recordClipBtn.addEventListener("click", async () => {
   });
   recordClipBtn.disabled = false;
   if (result.ok) {
-    flashLabel(recordLabel, "Clip saved!", "Record 5s clip");
+    flashLabel(recordLabel, "Saved", "5s video");
   } else {
-    flashLabel(recordLabel, "Unsupported", "Record 5s clip");
+    flashLabel(recordLabel, "Not supported here", "5s video");
   }
-});
+}));
 
 // Stage pointer & touch interactions
 stageEl.addEventListener("pointerdown", (e) => {
@@ -1017,6 +967,7 @@ window.addEventListener("keydown", (e) => {
   const isTyping = activeTag === "INPUT" || activeTag === "TEXTAREA";
 
   if (e.key === "Escape") {
+    if (!proModal.hidden) return closePro();
     if (!codeModal.hidden) {
       setCodeModalOpen(false);
       return;
@@ -1029,6 +980,8 @@ window.addEventListener("keydown", (e) => {
     engine.reset();
     return;
   }
+
+  if (state.route !== "library" || !codeModal.hidden || !proModal.hidden) return;
 
   if (!isTyping && e.code === "Space" && !e.target.closest("button")) {
     e.preventDefault();
@@ -1172,19 +1125,16 @@ document.addEventListener("visibilitychange", () => {
 
 // Initialize
 renderGallery();
-renderStickers();
-renderEmoji();
+renderStickers(stickersGridEl, STICKER_ITEMS);
+renderStickers(emojiGridEl, EMOJI_ITEMS);
 renderAnimations();
 initSectionObserver();
 
 const urlState = decodeSceneUrl();
 const hasCustomUrlScene = Boolean(urlState.phrase || urlState.mode || urlState.font || urlState.theme);
-const hashRoute = window.location.hash.replace("#", "");
-if (hasCustomUrlScene || hashRoute === "library" || hashRoute === "shortcuts") {
-  setRoute(hashRoute === "shortcuts" ? "shortcuts" : "library");
-} else {
-  setRoute("home");
-}
+initPages();
+refreshLicense();
+setRoute(location.hash || (hasCustomUrlScene ? "#library" : "#home"), { initial: true });
 if (urlState.phrase) {
   phraseInput.value = urlState.phrase.slice(0, MAX_CHARS);
   state.phrase = phraseInput.value;
@@ -1239,7 +1189,7 @@ function stopAutoDemo() {
 }
 
 function stepAutoDemo() {
-  if (!autoDemoActive || engine.reducedMotion || document.visibilityState !== "visible") {
+  if (!autoDemoActive || state.route !== "library" || engine.reducedMotion || document.visibilityState !== "visible") {
     return;
   }
   demoIndex = (demoIndex + 1) % DEMO_MODES.length;
@@ -1257,18 +1207,7 @@ if (autoDemoActive) {
   window.addEventListener(evt, stopAutoDemo, { once: true, capture: true, passive: true });
 });
 
-// Winkfold-style Hero Inline Badge & 3D Randomize Die
-const heroBadgeBtn = document.getElementById("hero-badge-btn");
-if (heroBadgeBtn) {
-  const badges = ["T", "F", "✦", "⚡", "🚀", "🪩"];
-  let badgeIdx = 0;
-  heroBadgeBtn.addEventListener("click", () => {
-    badgeIdx = (badgeIdx + 1) % badges.length;
-    heroBadgeBtn.textContent = badges[badgeIdx];
-    engine.triggerPulse();
-  });
-}
-
+// Random style die
 const randomDieBtn = document.getElementById("random-die-btn");
 const wfDieEl = document.getElementById("wf-die");
 if (randomDieBtn) {
@@ -1285,139 +1224,4 @@ if (randomDieBtn) {
     const pick = candidates[Math.floor(Math.random() * candidates.length)] || allSpecimens[0];
     if (pick) applySpecimen(pick);
   });
-}
-
-// Winkfold-style Hero Physics Floor (draggable, flingable kinetic pieces on #home)
-const heroFloorEl = document.getElementById("hero-physics-floor");
-if (heroFloorEl) {
-  const floorSpecs = [
-    { char: "T", tone: "gold", rot: -8 },
-    { char: "y", tone: "", rot: 6 },
-    { char: "p", tone: "cobalt", rot: -5 },
-    { char: "e", tone: "", rot: 9 },
-    { char: "⚡", tone: "", rot: -10 },
-    { char: "🚀", tone: "matcha", rot: 7 },
-    { char: "✦", tone: "gold", rot: -4 },
-  ];
-
-  const pieces = [];
-  let grabbedPiece = null;
-  let grabDx = 0;
-  let grabDy = 0;
-  let lastPtrX = 0;
-  let lastPtrY = 0;
-  let lastPtrT = 0;
-
-  function initFloorPieces() {
-    const fw = heroFloorEl.clientWidth || window.innerWidth;
-    const fh = heroFloorEl.clientHeight || window.innerHeight - 58;
-    const size = 64;
-    const gap = Math.min(28, Math.max(10, (fw - floorSpecs.length * size) / (floorSpecs.length + 1)));
-    const totalW = floorSpecs.length * size + (floorSpecs.length - 1) * gap;
-    const startX = Math.max(12, (fw - totalW) / 2);
-
-    floorSpecs.forEach((spec, idx) => {
-      const el = document.createElement("div");
-      el.className = "wf-floor-piece";
-      if (spec.tone) el.dataset.tone = spec.tone;
-      el.textContent = spec.char;
-      heroFloorEl.appendChild(el);
-
-      const piece = {
-        el,
-        x: startX + idx * (size + gap),
-        y: Math.max(0, fh - size - 14 - (idx % 2) * 18),
-        vx: 0,
-        vy: 0,
-        rot: spec.rot,
-        vr: 0,
-        size,
-      };
-      pieces.push(piece);
-
-      el.addEventListener("pointerdown", (e) => {
-        e.preventDefault();
-        el.setPointerCapture(e.pointerId);
-        grabbedPiece = piece;
-        const rect = heroFloorEl.getBoundingClientRect();
-        grabDx = e.clientX - rect.left - piece.x;
-        grabDy = e.clientY - rect.top - piece.y;
-        lastPtrX = e.clientX;
-        lastPtrY = e.clientY;
-        lastPtrT = performance.now();
-        piece.vx = 0;
-        piece.vy = 0;
-        sound.playGrab();
-      });
-
-      el.addEventListener("pointermove", (e) => {
-        if (grabbedPiece !== piece) return;
-        const rect = heroFloorEl.getBoundingClientRect();
-        const now = performance.now();
-        const dt = Math.max(8, now - lastPtrT) / 1000;
-        piece.vx = ((e.clientX - lastPtrX) / dt) * 0.45;
-        piece.vy = ((e.clientY - lastPtrY) / dt) * 0.45;
-        piece.x = e.clientX - rect.left - grabDx;
-        piece.y = e.clientY - rect.top - grabDy;
-        lastPtrX = e.clientX;
-        lastPtrY = e.clientY;
-        lastPtrT = now;
-      });
-
-      const release = () => {
-        if (grabbedPiece !== piece) return;
-        grabbedPiece = null;
-        piece.vr = Math.max(-180, Math.min(180, piece.vx * 0.15));
-        sound.playRelease(Math.hypot(piece.vx, piece.vy));
-      };
-      el.addEventListener("pointerup", release);
-      el.addEventListener("pointercancel", release);
-    });
-  }
-
-  initFloorPieces();
-
-  let lastFloorFrame = performance.now();
-  function stepFloor(now) {
-    const dt = Math.min(0.032, (now - lastFloorFrame) / 1000);
-    lastFloorFrame = now;
-
-    if (state.route === "home" || !state.route) {
-      const fw = heroFloorEl.clientWidth || window.innerWidth;
-      const fh = heroFloorEl.clientHeight || window.innerHeight - 58;
-      const gravity = engine.reducedMotion ? 0 : 1250;
-
-      for (const p of pieces) {
-        if (p !== grabbedPiece && !engine.reducedMotion) {
-          p.vy += gravity * dt;
-          p.x += p.vx * dt;
-          p.y += p.vy * dt;
-          p.rot += p.vr * dt;
-          p.vr *= 0.96;
-
-          const floorY = fh - p.size - 12;
-          if (p.y > floorY) {
-            p.y = floorY;
-            p.vy = -p.vy * 0.48;
-            p.vx *= 0.86;
-            if (Math.abs(p.vy) < 18) p.vy = 0;
-          }
-          if (p.y < 8) {
-            p.y = 8;
-            p.vy = -p.vy * 0.5;
-          }
-          if (p.x < 8) {
-            p.x = 8;
-            p.vx = -p.vx * 0.6;
-          } else if (p.x > fw - p.size - 8) {
-            p.x = fw - p.size - 8;
-            p.vx = -p.vx * 0.6;
-          }
-        }
-        p.el.style.transform = `translate3d(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px, 0) rotate(${p.rot.toFixed(1)}deg)`;
-      }
-    }
-    requestAnimationFrame(stepFloor);
-  }
-  requestAnimationFrame(stepFloor);
 }

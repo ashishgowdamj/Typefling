@@ -1,28 +1,39 @@
 # Typefling
 
-An interactive kinetic typography library and playground built with vanilla HTML, CSS, ES Modules, and a composite-only spring physics engine.
+Type people can grab. Play in the library, then add it to any page with one tag.
 
-## Features
-
-- **Live Kinetic Stage**: Type any phrase (up to 40 characters), grab and fling individual letters with a live elastic tether and pixel-displacement readout, or trigger radial shockwaves.
-- **5 Motion Modes**: Switch between **Elastic** (repel + grab & fling), **Magnet**, **Wave**, **Gravity** (floor bounce and wall collisions), and **Orbit**.
-- **16 Curated Specimens**: Organized across 4 collections (*Spring & Bounce*, *Editorial & Serif*, *Magnetic & Wave*, *Gravity & Orbit*) with a sticky section index; clicking any specimen loads its phrase, motion mode, typeface, scale, tracking, spring constants, and ink palette.
-- **Typography & Spring Customization**: Switch between **Bricolage Grotesque**, **Bodoni Moda**, **Instrument Serif**, and **JetBrains Mono**; adjust size (`S / M / L`), tracking (`Tight / Norm / Wide`), uppercase (`AA`), and spring `Tension` / `Friction` (`Snappy`, `Bouncy`, `Floaty`).
-- **Light & Dark UI + 4 Ink Palettes**: Toggle between Light and Dark UI modes and customize the artboard with **Paper**, **Cobalt**, **Matcha**, or **Obsidian** palettes.
-- **Accessibility**: Full keyboard navigation (`Space` to pulse, `Esc` to reset, `Tab` + `Enter`/`Space` on individual letters), `touch-action: none` on the stage, and `prefers-reduced-motion` support with a manual **Motion: Full / Reduced** toggle.
-
-## Running Locally
-
-No build step or dependencies are required. Serve the `Typefling` directory with any static HTTP server, for example:
-
-```bash
-python3 -m http.server 4173
+```html
+<script src="https://typefling.vercel.app/typefling.js" defer></script>
+<type-fling text="Hello there" mode="elastic"></type-fling>
 ```
 
-Then open `http://localhost:4173` in your browser.
+Plain HTML, CSS and JavaScript. No build step.
 
-## Share & Export
+## Run it
 
-- **Share scene link**: Encodes the current phrase, motion mode, typography settings, palette, UI mode, and spring constants into URL query parameters and copies the link to the clipboard.
-- **Copy JSON specs**: Copies the current scene configuration as formatted JSON.
-- **Save PNG poster**: Renders a 2× HiDPI PNG (`typefling-poster.png`) of the current live artboard frame. *Note: PNG export captures a still frame of the live kinetic state rather than an animated video or GIF.*
+```bash
+python3 -m http.server 5193
+```
+
+## Start selling
+
+Everything is in `config.js`. Payments use [Dodo Payments](https://dodopayments.com).
+
+1. Create a Pro subscription and a Lifetime one-time product. Turn on licence keys for both.
+2. Paste each product's payment link into `PLANS`. Set the same prices there.
+3. Put your business id in `PAYMENTS.businessId`.
+4. Try it with `mode: "test"` and a test key, then switch to `"live"` with live links.
+5. For sponsors, create one product per spot and paste its link into `SPONSOR_SPOTS`. When someone books, fill in that spot's `sponsor`.
+
+Until a link is set, the site says the plan isn't on sale yet.
+
+The trial and the Pro check run in the browser, so a determined developer can get round them. Never put a secret API key in this project.
+
+## Files
+
+- `typefling.js`: the `<type-fling>` tag
+- `hero.js`, `art.js`: the home page pile, and all characters, stickers and emoji
+- `pages.js`, `pro.js`: docs, pricing and sponsors; trial and licence keys
+- `app.js`, `physics.js`, `export.js`, `specimens.js`: the library
+
+Layout adapted from [Winkfold](https://github.com/AdityaKodez/winkfold) (MIT). See `NOTICE`.

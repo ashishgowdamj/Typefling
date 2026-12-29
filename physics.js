@@ -84,6 +84,8 @@ export class SpringEngine {
         el: rec.el,
         slotEl: rec.slotEl,
         char: rec.char,
+        svg: rec.svg,
+        img: rec.img,
         index: idx,
         homeX: 0,
         homeY: 0,
@@ -244,6 +246,8 @@ export class SpringEngine {
       height: this.stageRect.height,
       glyphs: this.glyphs.map((g) => ({
         char: g.char,
+        svg: g.svg,
+        img: g.img,
         homeX: g.homeX,
         homeY: g.homeY,
         x: g.x,

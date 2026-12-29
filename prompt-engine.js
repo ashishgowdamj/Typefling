@@ -16,11 +16,10 @@ const EMOJI_KEYWORDS = [
   { re: /\b(fire|hot|lit)\b/i, char: "🔥" },
   { re: /\b(disco|party|midnight)\b/i, char: "🪩" },
   { re: /\b(boom|explode|burst)\b/i, char: "💥" },
-  { re: /\b(zap|lightning|fast)\b/i, char: "⚡" },
 ];
 
 const STOP_WORDS_RE =
-  /\b(make|create|generate|show|build|with|in|on|and|a|an|the|bouncy|bounce|elastic|snap|snappy|magnet|magnetic|pull|wave|ripple|gravity|drop|fall|orbit|float|floating|drift|cobalt|blue|matcha|green|obsidian|dark|night|midnight|paper|light|cream|serif|editorial|bodoni|instrument|mono|monospace|code|bricolage|bold|uppercase|caps|large|big|huge|small|tiny|tight|wide|sticker|emoji|mode|pulse|burst)\b/gi;
+  /\b(make|create|generate|show|build|with|in|on|and|a|an|the|bouncy|bounce|elastic|snap|snappy|magnet|magnetic|pull|wave|ripple|gravity|drop|fall|orbit|float|floating|drift|cobalt|blue|matcha|green|obsidian|dark|night|midnight|paper|light|cream|serif|editorial|bodoni|instrument|mono|monospace|code|bricolage|bold|uppercase|caps|large|big|huge|small|tiny|tight|wide|rocket|fire|disco|sticker|emoji|mode|pulse|burst)\b/gi;
 
 export function parsePromptToScene(rawPrompt) {
   const prompt = (rawPrompt || "").trim();
@@ -122,20 +121,11 @@ export function parsePromptToScene(rawPrompt) {
     phrase = cleaned || "Typefling";
   }
 
-  // Append explicit emoji from prompt or keyword if not already in phrase
-  const explicitEmoji = prompt.match(/\p{Extended_Pictographic}/gu);
-  if (explicitEmoji && explicitEmoji.length > 0) {
-    const em = explicitEmoji[0];
-    if (!phrase.includes(em)) {
-      phrase = `${em} ${phrase}`;
-    }
-  } else {
-    for (const ek of EMOJI_KEYWORDS) {
-      if (ek.re.test(prompt) && !phrase.includes(ek.char)) {
-        phrase = `${ek.char} ${phrase}`;
-        break;
-      }
-    }
+  // A drawn emoji joins the stage when the prompt names one (or includes it).
+  if (!sticker) {
+    const named = EMOJI_KEYWORDS.find((ek) => ek.re.test(styleText))?.char;
+    sticker = EMOJI_ITEMS.find((em) => prompt.includes(em.char) || em.char === named) || null;
+    if (sticker) phrase = phrase.replace(sticker.char, "").trim() || "Typefling";
   }
 
   return {

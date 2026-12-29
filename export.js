@@ -7,6 +7,8 @@
  * - In-browser 5s animated WebM clip recorder (MediaRecorder + Canvas)
  */
 
+import { SITE_URL } from "./config.js";
+
 export function encodeSceneUrl(state) {
   const url = new URL(window.location.href);
   const params = new URLSearchParams();
@@ -72,55 +74,52 @@ function escapeHtml(str) {
     .replace(/"/g, "&quot;");
 }
 
+const FONT_STACKS = {
+  bricolage: "700 72px 'Bricolage Grotesque', sans-serif",
+  bodoni: "600 72px 'Bodoni Moda', serif",
+  instrument: "400 72px 'Instrument Serif', serif",
+  mono: "600 64px 'JetBrains Mono', monospace",
+};
+
+function scene(state) {
+  const text = state.uppercase ? (state.phrase || "").toUpperCase() : state.phrase || "";
+  return { text, font: FONT_STACKS[state.font] || FONT_STACKS.bricolage };
+}
+
 export function buildHtmlCode(state, themeStyle) {
-  const safePhrase = escapeHtml(state.phrase || "Pull & Fling");
-  return `<div id="tf" style="background:${themeStyle.board};color:${themeStyle.face};padding:48px;font:700 3rem/1 sans-serif;text-align:center;user-select:none">${safePhrase}</div>
-<script>
-  const el = document.getElementById("tf"), k = ${state.stiffness}, c = ${state.damping};
-  const g = [...el.textContent].map(t => {
-    const s = Object.assign(document.createElement("span"), { textContent: t === " " ? "\\u00A0" : t });
-    s.style.cssText = "display:inline-block;text-shadow:.04em .05em 0 ${themeStyle.shadow}";
-    return { s, x: 0, y: 0, vx: 0, vy: 0 };
-  });
-  el.replaceChildren(...g.map(i => i.s));
-  el.onpointermove = e => g.forEach(i => {
-    const r = i.s.getBoundingClientRect(), dx = r.left + r.width/2 - e.clientX, dy = r.top + r.height/2 - e.clientY, d = Math.hypot(dx, dy);
-    if (d < 140 && d > 1) { const f = (1 - d/140) * 14; i.vx += dx/d * f; i.vy += dy/d * f; }
-  });
-  (function loop() {
-    g.forEach(i => { i.vx += (-k*i.x - c*i.vx) * .016; i.vy += (-k*i.y - c*i.vy) * .016; i.x += i.vx * .016; i.y += i.vy * .016; i.s.style.transform = \`translate3d(\${i.x}px,\${i.y}px,0)\`; });
-    requestAnimationFrame(loop);
-  })();
-</script>`;
+  const { text, font } = scene(state);
+  return `<script src="${SITE_URL}/typefling.js" defer></script>
+
+<type-fling
+  text="${escapeHtml(text)}"
+  mode="${state.mode}" k="${state.stiffness}" c="${state.damping}"
+  shadow="${themeStyle.shadow}"
+  style="padding: 48px; background: ${themeStyle.board}; color: ${themeStyle.face}; font: ${font}"
+></type-fling>`;
 }
 
 export function buildReactCode(state, themeStyle) {
-  const safePhrase = JSON.stringify(state.phrase || "Pull & Fling");
-  return `import { useEffect, useRef } from "react";
+  const { text, font } = scene(state);
+  return `import { useEffect } from "react";
 
-export function Typefling({ text = ${safePhrase}, k = ${state.stiffness}, c = ${state.damping} }) {
-  const ref = useRef(null);
+// Needs React 19 or later.
+export function FlingTitle({ text = ${JSON.stringify(text)} }) {
   useEffect(() => {
-    const el = ref.current;
-    const nodes = [...el.children].map(node => ({ node, x: 0, y: 0, vx: 0, vy: 0 }));
-    const onMove = e => nodes.forEach(n => {
-      const r = n.node.getBoundingClientRect(), dx = r.left + r.width/2 - e.clientX, dy = r.top + r.height/2 - e.clientY, d = Math.hypot(dx, dy);
-      if (d < 140 && d > 1) { const f = (1 - d/140) * 14; n.vx += dx/d * f; n.vy += dy/d * f; }
-    });
-    el.addEventListener("pointermove", onMove);
-    let raf;
-    const tick = () => {
-      nodes.forEach(n => { n.vx += (-k*n.x - c*n.vx) * .016; n.vy += (-k*n.y - c*n.vy) * .016; n.x += n.vx * .016; n.y += n.vy * .016; n.node.style.transform = \`translate3d(\${n.x}px,\${n.y}px,0)\`; });
-      raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-    return () => { cancelAnimationFrame(raf); el.removeEventListener("pointermove", onMove); };
-  }, [text, k, c]);
+    if (customElements.get("type-fling")) return;
+    const script = document.createElement("script");
+    script.src = "${SITE_URL}/typefling.js";
+    document.head.append(script);
+  }, []);
 
   return (
-    <div ref={ref} style={{ background: "${themeStyle.board}", color: "${themeStyle.face}", padding: 48, font: "700 3rem/1 sans-serif", textAlign: "center" }}>
-      {[...text].map((ch, i) => <span key={i} style={{ display: "inline-block", textShadow: ".04em .05em 0 ${themeStyle.shadow}" }}>{ch === " " ? "\\u00A0" : ch}</span>)}
-    </div>
+    <type-fling
+      text={text}
+      mode="${state.mode}"
+      k="${state.stiffness}"
+      c="${state.damping}"
+      shadow="${themeStyle.shadow}"
+      style={{ padding: 48, background: "${themeStyle.board}", color: "${themeStyle.face}", font: ${JSON.stringify(font)} }}
+    />
   );
 }`;
 }
@@ -189,6 +188,7 @@ function drawPosterFrame(ctx, w, h, snapshot, typeLayerEl, themeStyle, uppercase
 
   ctx.fillStyle = themeStyle.echo;
   for (const g of snapshot.glyphs) {
+    if (g.svg) continue;
     const ch = uppercase ? g.char.toUpperCase() : g.char;
     ctx.fillText(ch, g.homeX, g.homeY);
   }
@@ -202,6 +202,13 @@ function drawPosterFrame(ctx, w, h, snapshot, typeLayerEl, themeStyle, uppercase
     ctx.translate(g.homeX + g.x, g.homeY + g.y);
     ctx.rotate((g.rot * Math.PI) / 180);
     ctx.scale(g.sx, g.sy);
+
+    if (g.svg) {
+      const size = fontSize * 0.92;
+      if (g.img?.complete) ctx.drawImage(g.img, -size / 2, -size / 2, size, size);
+      ctx.restore();
+      continue;
+    }
 
     ctx.fillStyle = themeStyle.shadow;
     ctx.fillText(ch, shadowOffX, shadowOffY);
@@ -226,6 +233,7 @@ export function exportPosterSvg({ snapshot, typeLayerEl, themeStyle, uppercase }
     s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
   const ghostNodes = snapshot.glyphs
+    .filter((g) => !g.svg)
     .map((g) => {
       const ch = escapeXml(uppercase ? g.char.toUpperCase() : g.char);
       return `<text x="${g.homeX.toFixed(1)}" y="${g.homeY.toFixed(1)}" fill="${themeStyle.echo}">${ch}</text>`;
@@ -240,6 +248,11 @@ export function exportPosterSvg({ snapshot, typeLayerEl, themeStyle, uppercase }
       const rot = g.rot.toFixed(2);
       const sx = g.sx.toFixed(3);
       const sy = g.sy.toFixed(3);
+      if (g.svg) {
+        const size = fontSize * 0.92;
+        const art = g.svg.replace(/width="64" height="64"/, `x="${-size / 2}" y="${-size / 2}" width="${size}" height="${size}"`);
+        return `<g transform="translate(${tx}, ${ty}) rotate(${rot}) scale(${sx}, ${sy})">${art}</g>`;
+      }
       return `<g transform="translate(${tx}, ${ty}) rotate(${rot}) scale(${sx}, ${sy})">
       <text x="${shadowOffX}" y="${shadowOffY}" fill="${themeStyle.shadow}">${ch}</text>
       <text x="0" y="0" fill="${themeStyle.face}">${ch}</text>

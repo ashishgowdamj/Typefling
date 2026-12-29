@@ -788,7 +788,7 @@ html[data-ui-mode="dark"] .wf-hero {
   top: 14px;
   left: 16px;
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.6875rem;
   color: var(--chrome-muted);
   pointer-events: none;
 }
@@ -974,7 +974,7 @@ html[data-ui-mode="dark"] .wf-hero {
 
 .specimen-code {
   font-family: var(--font-mono);
-  font-size: 0.65rem;
+  font-size: 0.6875rem;
   font-weight: 600;
   letter-spacing: 0.08em;
   color: var(--letter-face);
@@ -983,7 +983,7 @@ html[data-ui-mode="dark"] .wf-hero {
 
 .live-readout {
   font-family: var(--font-mono);
-  font-size: 0.65rem;
+  font-size: 0.6875rem;
   font-weight: 500;
   color: var(--letter-face);
   opacity: 0.68;
@@ -1165,7 +1165,7 @@ html[data-ui-mode="dark"] .wf-hero {
 
 .char-count {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.6875rem;
   color: var(--chrome-muted);
   font-variant-numeric: tabular-nums;
 }
@@ -1941,7 +1941,7 @@ html[data-ui-mode="dark"] .wf-hero {
 }
 
 .popover-label {
-  font-size: 0.68rem;
+  font-size: 0.6875rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -2010,7 +2010,7 @@ html[data-ui-mode="dark"] .wf-hero {
   background: transparent;
   color: var(--chrome-muted);
   font-family: var(--font-ui);
-  font-size: 0.66rem;
+  font-size: 0.6875rem;
   font-weight: 600;
   padding: 2px 7px;
   border-radius: 999px;

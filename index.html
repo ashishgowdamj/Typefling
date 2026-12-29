@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Typefling — Kinetic Typography Library</title>
-  <meta name="description" content="Interactive kinetic typography library: type any phrase, grab and fling letters, switch physics presets, and export code, SVG, PNG, or video." />
+  <title>Typefling: type people can grab</title>
+  <meta name="description" content="Type that springs, waves and falls when you touch it. Play in the library, then add it to any page with one tag." />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Typefling — Kinetic Typography Library" />
-  <meta property="og:description" content="Type any phrase, grab and fling letters with spring physics, and export working HTML/React code, SVG, PNG, or 5s video." />
+  <meta property="og:title" content="Typefling: type people can grab" />
+  <meta property="og:description" content="Type that springs, waves and falls when you touch it. Play in the library, then add it to any page with one tag." />
   <meta property="og:url" content="https://typefling.vercel.app" />
   <meta property="og:image" content="https://typefling.vercel.app/og-image.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Typefling — Kinetic Typography Library" />
-  <meta name="twitter:description" content="Interactive kinetic typography playground with real-time spring physics and code/asset export." />
+  <meta name="twitter:title" content="Typefling: type people can grab" />
+  <meta name="twitter:description" content="Type that springs, waves and falls when you touch it. Play in the library, then add it to any page with one tag." />
   <meta name="twitter:image" content="https://typefling.vercel.app/og-image.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -22,6 +22,7 @@
     rel="stylesheet"
   />
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="site.css" />
   <script>
     (function () {
       try {
@@ -42,29 +43,16 @@
   <!-- Sticky Top Navigation Bar (Clean 3-column layout) -->
   <header class="site-header" aria-label="Primary navigation">
     <div class="header-inner">
-      <a href="#home" class="brand-link" data-route="home" aria-label="Typefling home">
-        <span class="brand-wordmark">Typefling</span>
+      <a href="#home" class="brand-link" aria-label="Typefling home">
+        <svg class="brand-mark" viewBox="0 0 64 64" width="28" height="28" aria-hidden="true"><path d="M12 5h40a8 8 0 018 8v9a8 8 0 01-8 8h-7v22a8 8 0 01-8 8H27a8 8 0 01-8-8V30h-7a8 8 0 01-8-8v-9a8 8 0 018-8z" fill="#ffcf42"/><circle cx="23.5" cy="17.5" r="4" fill="#1b1a1c"/><path d="M36 18q4.5-4.5 9 0M26 28q6 6 12 0" stroke="#1b1a1c" stroke-width="3.4" stroke-linecap="round" fill="none"/></svg>
+        <span class="brand-wordmark">typefling</span>
       </a>
 
-      <nav class="primary-nav" aria-label="Sections">
-        <a href="#home" class="nav-link is-active" data-route="home">
-          <span>Home</span>
-          <svg class="nav-underline" width="44" height="6" viewBox="0 0 44 6" fill="none" aria-hidden="true">
-            <path d="M2 4.5C14 1.5 30 1.5 42 4.5" stroke="var(--nav-gold)" stroke-width="2" stroke-linecap="round" />
-          </svg>
-        </a>
-        <a href="#library" class="nav-link" data-route="library">
-          <span>Library</span>
-          <svg class="nav-underline" width="44" height="6" viewBox="0 0 44 6" fill="none" aria-hidden="true">
-            <path d="M2 4.5C14 1.5 30 1.5 42 4.5" stroke="var(--nav-gold)" stroke-width="2" stroke-linecap="round" />
-          </svg>
-        </a>
-        <a href="#shortcuts" class="nav-link" data-route="shortcuts">
-          <span>Shortcuts</span>
-          <svg class="nav-underline" width="44" height="6" viewBox="0 0 44 6" fill="none" aria-hidden="true">
-            <path d="M2 4.5C14 1.5 30 1.5 42 4.5" stroke="var(--nav-gold)" stroke-width="2" stroke-linecap="round" />
-          </svg>
-        </a>
+      <nav class="primary-nav" aria-label="Main">
+        <a href="#library" class="nav-link" data-nav="library"><span>Library</span><svg class="nav-underline" width="44" height="6" viewBox="0 0 44 6" fill="none" aria-hidden="true"><path d="M2 2C14 5 30 5 42 2" stroke="var(--nav-gold)" stroke-width="2.4" stroke-linecap="round" /></svg></a>
+        <a href="#docs" class="nav-link" data-nav="docs"><span>Docs</span><svg class="nav-underline" width="44" height="6" viewBox="0 0 44 6" fill="none" aria-hidden="true"><path d="M2 2C14 5 30 5 42 2" stroke="var(--nav-gold)" stroke-width="2.4" stroke-linecap="round" /></svg></a>
+        <a href="#pricing" class="nav-link" data-nav="pricing"><span>Pricing</span><svg class="nav-underline" width="44" height="6" viewBox="0 0 44 6" fill="none" aria-hidden="true"><path d="M2 2C14 5 30 5 42 2" stroke="var(--nav-gold)" stroke-width="2.4" stroke-linecap="round" /></svg></a>
+        <a href="#sponsor" class="nav-link" data-nav="sponsor"><span>Sponsor</span><svg class="nav-underline" width="44" height="6" viewBox="0 0 44 6" fill="none" aria-hidden="true"><path d="M2 2C14 5 30 5 42 2" stroke="var(--nav-gold)" stroke-width="2.4" stroke-linecap="round" /></svg></a>
       </nav>
 
       <div class="header-actions">
@@ -81,9 +69,7 @@
             <path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z" />
           </svg>
           <span class="github-divider" aria-hidden="true"></span>
-          <svg class="github-star-icon" width="12" height="12" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-            <path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z" />
-          </svg>
+          <svg class="github-star-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.9l1.88 3.82 4.21.61-3.05 2.97.72 4.2L8 11.52 4.24 13.5l.72-4.2L1.91 6.33l4.21-.61z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" /></svg>
           <span class="github-stars" id="github-stars">GitHub</span>
         </a>
 
@@ -125,98 +111,72 @@
     </div>
   </header>
 
-  <!-- VIEW 1: WINKFOLD-STYLE FULL-VIEWPORT HERO + AI PROMPT + LIVE STAGE -->
-  <main class="home-shell wf-hero" id="view-home">
-    <div class="wf-surface" aria-hidden="true">
-      <div class="wf-dot-grid"></div>
-    </div>
+  <!-- Home -->
+  <main class="wf-hero" id="view-home">
+    <div class="wf-surface" aria-hidden="true"><div class="wf-dot-grid"></div></div>
+    <div class="tf-field" id="hero-field" aria-hidden="true"></div>
 
-    <section class="home-hero wf-center">
-      <h1 class="home-title wf-headline wf-reveal">
-        <span class="wf-headline-line">Kinetic type</span>
-        <span class="wf-headline-line">
-          <span class="wf-inline-wrap">
-            <button type="button" class="wf-inline-face" id="hero-badge-btn" aria-label="Bounce and cycle hero badge" title="Click to bounce">T</button>
-          </span>
-          that springs to life
-        </span>
+    <section class="wf-center">
+      <p class="tf-supported wf-reveal" data-sponsor="title"><span>Supported by</span></p>
+      <h1 class="wf-headline wf-reveal">
+        <span class="wf-headline-line">Words with a little</span>
+        <span class="wf-headline-line">more <button type="button" class="tf-face" id="hero-face" aria-label="Toss this letter into the pile"></button> bounce.</span>
       </h1>
-      <p class="home-sub wf-description wf-reveal">
-        Prompt kinetic phrases, grab &amp; fling letters, or browse interactive presets &amp; stickers.
-      </p>
+      <p class="wf-description wf-reveal">Type that springs, waves and falls when you touch it.</p>
 
-      <!-- Winkfold Gooey Dual-Pill Action Bar: Browse Library + AI Prompt Pill -->
       <div class="wf-actions-wrap wf-reveal">
         <div class="wf-actions" id="wf-actions">
-          <button type="button" class="wf-library-link" data-route="library">
+          <a class="wf-library-link" href="#library">
             <span class="wf-pill-content">
-              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                <rect x="2" y="2" width="5" height="5" rx="1.2" />
-                <rect x="9" y="2" width="5" height="5" rx="1.2" />
-                <rect x="2" y="9" width="5" height="5" rx="1.2" />
-                <rect x="9" y="9" width="5" height="5" rx="1.2" />
-              </svg>
-              <span>Browse Library</span>
+              <svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><rect x="2.75" y="2.75" width="4.5" height="4.5" rx="1" /><rect x="10.75" y="2.75" width="4.5" height="4.5" rx="1" /><rect x="2.75" y="10.75" width="4.5" height="4.5" rx="1" /><rect x="10.75" y="10.75" width="4.5" height="4.5" rx="1" /></svg>
+              <span>Open library</span>
             </span>
-          </button>
-
+          </a>
           <span class="wf-goo-bridge" aria-hidden="true">
-            <svg class="wf-goo-svg wf-goo-svg-h" viewBox="0 0 32 44" fill="none">
-              <defs>
-                <linearGradient id="wf-goo-grad-h" x1="0" y1="0" x2="32" y2="0" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" class="wf-goo-stop-left" />
-                  <stop offset="100%" class="wf-goo-stop-right" />
-                </linearGradient>
-              </defs>
-              <path d="M0 0C10 0 10 10 16 10C22 10 22 0 32 0V44C22 44 22 34 16 34C10 34 10 44 0 44Z" fill="url(#wf-goo-grad-h)" />
+            <svg class="wf-goo-svg-h" viewBox="0 0 32 44" width="32" height="44">
+              <defs><linearGradient id="tf-goo" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="28%" class="wf-goo-stop-left" /><stop offset="72%" class="wf-goo-stop-right" /></linearGradient></defs>
+              <path d="M 2.98 5.88 A 19.14 19.14 0 0 0 29.02 5.88 L 29.02 38.12 A 19.14 19.14 0 0 0 2.98 38.12 Z" fill="url(#tf-goo)" />
             </svg>
           </span>
-
-          <form class="prompt-form wf-command" id="prompt-form">
-            <label class="sr-only" for="prompt-input">Describe your kinetic scene</label>
-            <span class="prompt-spark" aria-hidden="true">✦</span>
-            <input
-              id="prompt-input"
-              class="prompt-input"
-              type="text"
-              maxlength="120"
-              placeholder='Prompt: Bouncy "Launch Day" in Cobalt ⚡'
-              autocomplete="off"
-            />
-            <button type="submit" class="prompt-submit-btn" id="prompt-submit-btn">Generate</button>
-          </form>
+          <button type="button" class="wf-command" id="hero-command" aria-label="Copy the embed code">
+            <code><b>&lt;type-fling</b><i> text="Hello"</i><b>&gt;</b></code>
+            <span class="wf-copy-badge"><span class="tf-copy-icon"><svg class="tf-sheets" viewBox="0 0 18 18" fill="none"><rect x="6" y="6" width="9" height="9" rx="1.75"/><path d="M11.5 3.750A1.75 1.75 0 009.75 2H4a2 2 0 00-2 2v5.750a1.75 1.75 0 001.75 1.75"/></svg><svg class="tf-tick" viewBox="0 0 18 18" fill="none"><path d="M4 9.250l3.25 3.250L14 5.75"/></svg></span></span>
+          </button>
         </div>
+        <p class="tf-command-status" id="hero-command-status" role="status"></p>
       </div>
     </section>
-
-    <!-- Winkfold-style Physics Floor Pieces (drag & fling directly on home) -->
-    <div class="wf-physics-floor" id="hero-physics-floor" aria-hidden="true"></div>
   </main>
 
   <!-- VIEW 2: LIBRARY & STUDIO (Centered 660px Column + Floating Right TOC) -->
   <div class="library-shell" id="view-library" hidden>
     <div class="main-column">
-      <!-- Concise Intro -->
       <section class="library-intro" id="library-intro">
         <div class="intro-title-group">
           <h1 class="intro-title">Library</h1>
-          <p class="intro-meta">16 type specimens · 8 stickers · 8 emoji · 6 animations</p>
+          <p class="intro-meta">16 type styles <i>·</i> 10 stickers <i>·</i> 10 emoji <i>·</i> 6 motions</p>
         </div>
         <p class="intro-copy">
-          Type any phrase, grab and fling individual letters, or pick a specimen below. Export as
-          <button type="button" class="inline-action" id="specs-btn"><span id="specs-label">HTML / React code</span></button>,
-          <button type="button" class="inline-action" id="export-svg-btn">SVG</button>,
+          Type a phrase, then grab the letters. Take it with you as
+          <button type="button" class="inline-action" id="specs-btn"><span id="specs-label">code</span></button>,
           <button type="button" class="inline-action" id="intro-png-btn">PNG</button>,
-          <button type="button" class="inline-action" id="record-clip-btn"><span id="record-label">5s clip</span></button>,
-          <button type="button" class="inline-action" id="share-btn"><span id="share-label">share link</span></button>, or
-          <button type="button" class="inline-action" id="share-x-btn">post on X</button>.
+          <button type="button" class="inline-action" id="export-svg-btn">SVG</button><span class="tf-pro">Pro</span>, a
+          <button type="button" class="inline-action" id="record-clip-btn"><span id="record-label">5s video</span></button><span class="tf-pro">Pro</span>, or a
+          <button type="button" class="inline-action" id="share-btn"><span id="share-label">share link</span></button>. You can also
+          <button type="button" class="inline-action" id="share-x-btn">post it on X</button>.
         </p>
+        <div class="tf-sponsor-row" data-sponsor="title"><span>Sponsor</span></div>
+        <form class="tf-describe" id="prompt-form">
+          <label for="prompt-input">Describe it</label>
+          <input id="prompt-input" type="text" maxlength="120" placeholder='Bouncy "Launch day" in cobalt with a rocket' autocomplete="off" />
+          <button type="submit" class="collection-action">Make it</button>
+        </form>
       </section>
 
       <div id="library-stage-slot">
         <!-- Live Interactive Playground Stage (moves between Home & Library) -->
         <section class="playground-section" id="playground" aria-label="Interactive kinetic typography stage">
-        <main class="stage" id="stage" tabindex="-1">
+        <div class="stage" id="stage" tabindex="-1">
           <canvas class="stage-canvas" id="stage-canvas" aria-hidden="true"></canvas>
 
           <div class="artboard-chrome" aria-hidden="true">
@@ -227,7 +187,7 @@
                   <path id="osc-path" d="M2 10 L74 10" stroke="var(--accent)" stroke-width="1.6" stroke-linecap="round" />
                 </svg>
               </div>
-              <div class="live-readout" id="telemetry">ELASTIC · k260 · c16 · 60fps</div>
+              <div class="live-readout" id="telemetry">Elastic</div>
             </div>
             <div class="artboard-horizon"></div>
           </div>
@@ -242,7 +202,7 @@
             role="region"
             aria-label="Live kinetic letters"
           ></div>
-        </main>
+        </div>
 
         <!-- Clean Stage Input & Pulse Bar -->
         <div class="stage-command-bar">
@@ -271,7 +231,7 @@
             <button type="button" class="cmd-btn cmd-primary" id="pulse-btn" title="Send shockwave pulse (Space)">
               <span>Pulse</span>
             </button>
-            <button type="button" class="cmd-btn" id="reset-btn" title="Reset letters to baseline (Esc)">
+            <button type="button" class="cmd-btn" id="reset-btn" title="Settle the letters (Esc)">
               <span>Reset</span>
             </button>
             <button type="button" class="cmd-btn" id="export-png-btn" title="Save PNG poster">
@@ -289,8 +249,8 @@
       <section class="collection-section" id="stickers-section">
         <div class="collection-header">
           <div class="collection-title-wrap">
-            <h2 class="collection-title">Vector Stickers</h2>
-            <span class="collection-meta">8 SVG stickers · fling on stage</span>
+            <h2 class="collection-title">Stickers</h2>
+            <span class="collection-meta">10 to throw on the stage</span>
           </div>
           <button type="button" class="collection-action" id="clear-sticker-btn">Clear sticker</button>
         </div>
@@ -301,8 +261,8 @@
       <section class="collection-section" id="emoji-section">
         <div class="collection-header">
           <div class="collection-title-wrap">
-            <h2 class="collection-title">Expressive Emoji</h2>
-            <span class="collection-meta">8 emoji · click to fling on stage</span>
+            <h2 class="collection-title">Emoji</h2>
+            <span class="collection-meta">10 drawn to match</span>
           </div>
         </div>
         <div class="specimen-grid" id="emoji-grid"></div>
@@ -312,8 +272,8 @@
       <section class="collection-section" id="animations-section">
         <div class="collection-header">
           <div class="collection-title-wrap">
-            <h2 class="collection-title">Animations</h2>
-            <span class="collection-meta">6 motion presets · 1-click apply</span>
+            <h2 class="collection-title">Motions</h2>
+            <span class="collection-meta">6 presets</span>
           </div>
         </div>
         <div class="anim-grid" id="animations-grid"></div>
@@ -322,7 +282,7 @@
       <!-- Compact Keyboard & Accessibility Strip -->
       <section class="shortcuts-section" id="shortcuts" aria-label="Keyboard and accessibility controls">
         <div class="shortcuts-head">
-          <h2 class="section-heading">Controls &amp; Accessibility</h2>
+          <h2 class="section-heading">Shortcuts</h2>
           <button
             type="button"
             class="motion-pill"
@@ -336,9 +296,9 @@
         </div>
         <div class="shortcut-list">
           <div class="shortcut-item"><kbd>Drag</kbd><span>Grab &amp; fling any letter</span></div>
-          <div class="shortcut-item"><kbd>Space</kbd><span>Trigger radial pulse</span></div>
-          <div class="shortcut-item"><kbd>Esc</kbd><span>Reset letters to baseline</span></div>
-          <div class="shortcut-item"><kbd>Tab</kbd><span>Focus &amp; bounce individual letters</span></div>
+          <div class="shortcut-item"><kbd>Space</kbd><span>Send a pulse</span></div>
+          <div class="shortcut-item"><kbd>Esc</kbd><span>Settle the letters</span></div>
+          <div class="shortcut-item"><kbd>Tab</kbd><span>Move between letters</span></div>
         </div>
       </section>
     </div>
@@ -348,19 +308,74 @@
       <div class="page-index-sticky">
         <h2 class="index-title">On this page</h2>
         <nav class="index-nav" id="index-nav">
-          <a href="#playground" class="index-link" data-section="playground" aria-current="location">Playground</a>
-          <a href="#spring-bounce" class="index-link" data-section="spring-bounce">Spring &amp; Bounce</a>
-          <a href="#editorial-serif" class="index-link" data-section="editorial-serif">Editorial &amp; Serif</a>
-          <a href="#magnetic-wave" class="index-link" data-section="magnetic-wave">Magnetic &amp; Wave</a>
-          <a href="#gravity-orbit" class="index-link" data-section="gravity-orbit">Gravity &amp; Orbit</a>
-          <a href="#stickers-section" class="index-link" data-section="stickers-section">Vector Stickers</a>
-          <a href="#emoji-section" class="index-link" data-section="emoji-section">Expressive Emoji</a>
-          <a href="#animations-section" class="index-link" data-section="animations-section">Animations</a>
-          <a href="#shortcuts" class="index-link" data-section="shortcuts">Shortcuts</a>
+          <a href="#library/playground" class="index-link" data-section="playground" aria-current="location">Playground</a>
+          <a href="#library/spring-bounce" class="index-link" data-section="spring-bounce">Spring &amp; Bounce</a>
+          <a href="#library/editorial-serif" class="index-link" data-section="editorial-serif">Editorial &amp; Serif</a>
+          <a href="#library/magnetic-wave" class="index-link" data-section="magnetic-wave">Magnetic &amp; Wave</a>
+          <a href="#library/gravity-orbit" class="index-link" data-section="gravity-orbit">Gravity &amp; Orbit</a>
+          <a href="#library/stickers-section" class="index-link" data-section="stickers-section">Stickers</a>
+          <a href="#library/emoji-section" class="index-link" data-section="emoji-section">Emoji</a>
+          <a href="#library/animations-section" class="index-link" data-section="animations-section">Motions</a>
+          <a href="#library/shortcuts" class="index-link" data-section="shortcuts">Shortcuts</a>
         </nav>
       </div>
     </aside>
   </div>
+
+  <!-- Docs -->
+  <main class="library-shell tf-page" id="view-docs" hidden>
+    <div class="library-intro">
+      <div class="intro-title-group"><h1 class="intro-title">Docs</h1><p class="intro-meta"><code>&lt;type-fling&gt;</code> <i>·</i> one file <i>·</i> no dependencies</p></div>
+      <p class="intro-copy">Add type people can grab to any page. Load one script, write one tag, and style it with the CSS you already know.</p>
+      <div class="tf-sponsor-row" data-sponsor="title"><span>Sponsor</span></div>
+    </div>
+    <div class="tf-try">
+      <div class="tf-lineup" id="try-lineup" aria-hidden="true"></div>
+      <div class="tf-try-field"><label for="try-input">Try a word</label><input id="try-input" type="text" maxlength="24" value="Typefling" autocomplete="off" spellcheck="false" /></div>
+      <div class="tf-live"><type-fling id="try-live" text="Typefling"></type-fling></div>
+      <div class="tf-chips" id="mode-pick" role="group" aria-label="Motion"><button type="button" data-mode="elastic" aria-pressed="true">Elastic</button><button type="button" data-mode="magnet" aria-pressed="false">Magnet</button><button type="button" data-mode="wave" aria-pressed="false">Wave</button><button type="button" data-mode="gravity" aria-pressed="false">Gravity</button><button type="button" data-mode="orbit" aria-pressed="false">Orbit</button></div>
+      <div id="try-code"></div>
+    </div>
+    <div class="tf-sections">
+      <section class="tf-section" id="docs-install"><div><h2>Install</h2><p>Paste this into any HTML page.</p></div><div data-snippet="install"></div><p>Would you rather host it yourself? <a class="inline-action" href="typefling.js" download>Download typefling.js</a> and point the script at your copy.</p><div data-snippet="selfhost"></div></section>
+      <section class="tf-section" id="docs-attributes"><div><h2>Attributes</h2></div><dl class="tf-rows"><div><dt><code>text</code></dt><dd>The words to show.</dd></div><div><dt><code>mode</code></dt><dd><code>elastic</code>, <code>magnet</code>, <code>wave</code>, <code>gravity</code> or <code>orbit</code>. Starts as <code>elastic</code>.</dd></div><div><dt><code>k</code></dt><dd>How hard letters pull back, from 40 to 800. Starts at 260.</dd></div><div><dt><code>c</code></dt><dd>How fast they settle, from 2 to 60. Lower is bouncier. Starts at 16.</dd></div><div><dt><code>shadow</code></dt><dd>A colour for the hard drop shadow. Leave it out for none.</dd></div></dl></section>
+      <section class="tf-section" id="docs-motion"><div><h2>Motion</h2><p>Every mode lets people drag single letters.</p></div><dl class="tf-rows"><div><dt><code>elastic</code></dt><dd>Letters dodge the pointer and spring home.</dd></div><div><dt><code>magnet</code></dt><dd>Letters lean towards the pointer.</dd></div><div><dt><code>wave</code></dt><dd>A ripple follows the pointer.</dd></div><div><dt><code>gravity</code></dt><dd>Letters sag while the pointer is near.</dd></div><div><dt><code>orbit</code></dt><dd>Letters drift in small loops all the time.</dd></div></dl><div data-snippet="pulse"></div></section>
+      <section class="tf-section" id="docs-style"><div><h2>Fonts and colour</h2><p>The tag takes its font, size and colour from your CSS, like any other text.</p></div><div data-snippet="style"></div></section>
+      <section class="tf-section" id="docs-react"><div><h2>React</h2><p>Wrap the tag once and use it anywhere. This needs React 19 or later.</p></div><div data-snippet="react"></div></section>
+      <section class="tf-section" id="docs-links"><div><h2>Share links</h2><p>A link can open the library with your scene already set.</p></div><div data-snippet="share"></div><p>Use <code>font</code> (<code>bricolage</code>, <code>bodoni</code>, <code>instrument</code>, <code>mono</code>) and <code>theme</code> (<code>paper</code>, <code>cobalt</code>, <code>matcha</code>, <code>obsidian</code>).</p></section>
+      <section class="tf-section" id="docs-exports"><div><h2>Exports</h2><p>Everything is made on your device. Nothing you type is uploaded.</p></div><dl class="tf-rows"><div><dt><code>HTML</code></dt><dd>The tag, with your text, motion and colours. Free.</dd></div><div><dt><code>PNG</code></dt><dd>A still at twice the size. Free.</dd></div><div><dt><code>SVG</code></dt><dd>A still you can edit in a design tool. Pro.</dd></div><div><dt><code>React</code></dt><dd>A component for your scene. Pro.</dd></div><div><dt><code>WebM</code></dt><dd>A five-second video, recorded in your browser. Pro.</dd></div></dl></section>
+      <section class="tf-section" id="docs-access"><div><h2>Accessibility</h2></div><p>Screen readers get the phrase as one piece of text, not letter by letter. If someone has asked their device for less motion, the letters stay still.</p></section>
+      <section class="tf-section" id="docs-faq"><div><h2>Questions</h2></div><div class="tf-faq"><details><summary>Does it work with any framework?<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary><p>Yes. It is a standard custom element, so it works wherever HTML does.</p></details><details><summary>Will it slow my page down?<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary><p>It only runs while it is on screen and something is moving, then it stops.</p></details><details><summary>Can I use my own font?<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary><p>Yes. Load the font as usual and set <code>font-family</code> on the tag.</p></details></div></section>
+    </div>
+    <aside class="page-index" aria-label="On this page"><div class="page-index-sticky"><h2 class="index-title">On this page</h2><nav class="index-nav"><a href="#docs/docs-install" class="index-link" data-section="docs-install">Install</a><a href="#docs/docs-attributes" class="index-link" data-section="docs-attributes">Attributes</a><a href="#docs/docs-motion" class="index-link" data-section="docs-motion">Motion</a><a href="#docs/docs-style" class="index-link" data-section="docs-style">Fonts and colour</a><a href="#docs/docs-react" class="index-link" data-section="docs-react">React</a><a href="#docs/docs-links" class="index-link" data-section="docs-links">Share links</a><a href="#docs/docs-exports" class="index-link" data-section="docs-exports">Exports</a><a href="#docs/docs-access" class="index-link" data-section="docs-access">Accessibility</a><a href="#docs/docs-faq" class="index-link" data-section="docs-faq">Questions</a></nav></div></aside>
+  </main>
+
+  <!-- Pricing -->
+  <main class="library-shell tf-page" id="view-pricing" hidden>
+    <div class="library-intro">
+      <div class="intro-title-group"><h1 class="intro-title">Pricing</h1><p class="intro-meta" id="plan-status" role="status"></p></div>
+      <p class="intro-copy">Playing, embedding and PNG are free. Pro adds the files you hand to a client, a design tool or a video editor.</p>
+    </div>
+    <ul class="tf-plans" id="plans"></ul>
+    <div class="tf-sections">
+      <section class="tf-section" id="pricing-compare"><div><h2>What you get</h2></div><table class="tf-table"><thead><tr><th scope="col">Feature</th><th scope="col">Free</th><th scope="col">Pro</th></tr></thead><tbody><tr><th scope="row">All motions, stickers and emoji</th><td>Yes</td><td>Yes</td></tr><tr><th scope="row">The &lt;type-fling&gt; tag</th><td>Yes</td><td>Yes</td></tr><tr><th scope="row">PNG and share links</th><td>Yes</td><td>Yes</td></tr><tr><th scope="row">SVG</th><td>–</td><td>Yes</td></tr><tr><th scope="row">Five-second video</th><td>–</td><td>Yes</td></tr><tr><th scope="row">React component</th><td>–</td><td>Yes</td></tr></tbody></table></section>
+      <section class="tf-section" id="pricing-key"><div><h2>Have a key?</h2></div><form class="tf-describe" id="key-form"><label for="key-input">Licence key</label><input id="key-input" type="text" autocomplete="off" spellcheck="false" placeholder="Paste it from your receipt" /><button type="submit" class="collection-action">Activate</button></form><button type="button" class="collection-action" id="key-remove" hidden>Remove key from this browser</button><p id="key-message" role="status"></p></section>
+      <section class="tf-section" id="pricing-faq"><div><h2>Questions</h2></div><div class="tf-faq"><details><summary>Do I need a card for the trial?<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary><p>No. It starts straight away in this browser and simply ends. You are never charged by the trial.</p></details><details><summary>How do I pay?<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary><p>Checkout is handled by Dodo Payments. Your card details never touch this site. Your key arrives with the receipt.</p></details><details><summary>What happens if I cancel?<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary><p>Pro exports lock when the paid period ends. Everything you already exported is yours to keep.</p></details></div></section>
+    </div>
+  </main>
+
+  <!-- Sponsor -->
+  <main class="library-shell tf-page" id="view-sponsor" hidden>
+    <div class="library-intro">
+      <h1 class="intro-title">Sponsor</h1>
+      <p class="intro-copy">Typefling is free to use and embed. Sponsors help keep it that way, and get seen by the designers and developers who use it.</p>
+    </div>
+    <div class="tf-sections">
+      <section class="tf-section" id="sponsor-title"><div><h2>Title sponsor <span class="tf-price-pill" id="title-price"></span></h2><p>One spot. A single payment that does not renew.</p></div><ul class="tf-perks"><li>Your name above the headline on the home page</li><li>Your logo, link and one line on Docs and Library</li></ul><ul class="tf-slots is-single" id="title-slot"></ul></section>
+      <section class="tf-section" id="sponsor-pack"><div><h2>Collection sponsor <span class="tf-price-pill" id="pack-price"></span></h2><p>Your name at the top of one library collection.</p></div><ul class="tf-slots" id="pack-slots"></ul></section>
+      <section class="tf-section" id="sponsor-faq"><div><h2>Questions</h2></div><div class="tf-faq"><details><summary>What do you need from me?<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary><p>A name, a link, one short line and a square logo. <a class="inline-action" data-contact href="#sponsor" target="_blank" rel="noopener">Send them here</a> after you pay.</p></details><details><summary>Can any product sponsor?<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary><p>It should be something designers or developers would be glad to find. If it is not a fit, you get your money back.</p></details></div></section>
+    </div>
+  </main>
 
   <!-- Tactile Bottom-Center Floating Control Dock + 3D Randomize Die (Winkfold-exact) -->
   <div class="floating-dock-wrap" data-random="true" aria-label="Persistent physics and style controls">
@@ -515,7 +530,7 @@
     </div>
 
     <!-- Winkfold-style 3D Yellow Randomize Die -->
-    <button type="button" class="wf-lib-roll" id="random-die-btn" aria-label="Randomize kinetic preset" title="Roll for a random kinetic preset">
+    <button type="button" class="wf-lib-roll" id="random-die-btn" aria-label="Pick a random style" title="Pick a random style">
       <span class="wf-die" id="wf-die" aria-hidden="true">
         <span class="wf-die-face"><span></span></span>
         <span class="wf-die-face"><span></span><span></span></span>
@@ -532,8 +547,8 @@
     <div class="code-dialog" role="dialog" aria-modal="true" aria-labelledby="code-dialog-title">
       <div class="dialog-head">
         <div>
-          <h2 class="dialog-title" id="code-dialog-title">Export Code &amp; Specs</h2>
-          <p class="dialog-sub">Compact spring typography snippet with your active phrase and feel.</p>
+          <h2 class="dialog-title" id="code-dialog-title">Get the code</h2>
+          <p class="dialog-sub">Your phrase, motion and colours, ready to paste.</p>
         </div>
         <button type="button" class="icon-btn" id="close-code-modal" aria-label="Close code export">
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -544,13 +559,13 @@
 
       <div class="dialog-toolbar">
         <div class="segmented" id="code-tab-group" role="tablist" aria-label="Code format">
-          <button type="button" class="seg-btn is-active" role="tab" data-code-tab="html" aria-selected="true">HTML / JS</button>
-          <button type="button" class="seg-btn" role="tab" data-code-tab="react" aria-selected="false">React</button>
+          <button type="button" class="seg-btn is-active" role="tab" data-code-tab="html" aria-selected="true">HTML</button>
+          <button type="button" class="seg-btn" role="tab" data-code-tab="react" aria-selected="false">React <span class="tf-pro">Pro</span></button>
           <button type="button" class="seg-btn" role="tab" data-code-tab="json" aria-selected="false">JSON</button>
         </div>
 
         <button type="button" class="cmd-btn cmd-primary dialog-copy-btn" id="copy-code-btn">
-          <span id="copy-code-label">Copy Code</span>
+          <span id="copy-code-label">Copy code</span>
         </button>
       </div>
 
@@ -558,6 +573,15 @@
     </div>
   </div>
 
+  <div class="modal-backdrop" id="pro-modal" hidden>
+    <div class="code-dialog tf-pro-dialog" role="dialog" aria-modal="true" aria-labelledby="pro-title">
+      <h2 class="dialog-title" id="pro-title"></h2>
+      <p class="dialog-sub" id="pro-copy"></p>
+      <div class="tf-dialog-actions"><button type="button" class="tf-btn is-primary" id="pro-trial"></button><a class="tf-btn" id="pro-plans" href="#pricing">See plans</a><button type="button" class="tf-btn is-quiet" id="pro-close">Not now</button></div>
+    </div>
+  </div>
+
+  <script src="typefling.js"></script>
   <script type="module" src="app.js"></script>
 </body>
 </html>

@@ -1,0 +1,157 @@
+/** Docs, Pricing and Sponsor pages. */
+import { CONTACT_URL, PLANS, SITE_URL, SPONSOR_SPOTS, TRIAL_DAYS } from "./config.js";
+import { letterCharacter } from "./art.js";
+import { access, activate, checkoutLink, onAccessChange, removeLicense, startTrial } from "./pro.js";
+
+const $ = (s, root = document) => root.querySelector(s);
+const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const ARROW = '<svg class="tf-arrow" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3.500 8.500l5-5M4.250 3.500H8.500v4.250" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+export const COPY_ICON = '<span class="tf-copy-icon"><svg class="tf-sheets" viewBox="0 0 18 18" fill="none"><rect x="6" y="6" width="9" height="9" rx="1.750"/><path d="M11.500 3.750A1.750 1.750 0 009.750 2H4a2 2 0 00-2 2v5.750a1.750 1.750 0 001.750 1.750"/></svg><svg class="tf-tick" viewBox="0 0 18 18" fill="none"><path d="M4 9.250l3.250 3.250L14 5.750"/></svg></span>';
+
+export async function copyText(button, text) {
+  try { await navigator.clipboard.writeText(text); } catch { return false; }
+  button.dataset.copied = "true";
+  clearTimeout(button._t);
+  button._t = setTimeout(() => delete button.dataset.copied, 1500);
+  return true;
+}
+
+const TOKENS = /(<!--[\s\S]*?-->|\/\/[^\n]*)|("[^"\n]*"|`[^`]*`)|(<\/?[\w-]+|\/?>)|\b(import|export|from|const|return|function|if|await)\b|([\w-]+)(?==)|\b(\d+)\b/g;
+const NAMES = ["comment", "string", "tag", "keyword", "attr", "number"];
+export function highlight(code) {
+  let out = "", at = 0;
+  for (const m of code.matchAll(TOKENS)) {
+    const i = m.slice(1).findIndex((g) => g !== undefined);
+    out += esc(code.slice(at, m.index)) + `<span class="tok-${NAMES[i]}">${esc(m[0])}</span>`;
+    at = m.index + m[0].length;
+  }
+  return out + esc(code.slice(at));
+}
+
+function tray(el, code, lang) {
+  el.classList.add("tf-tray");
+  el.innerHTML = `${lang ? `<div class="tf-tray-head"><span>${lang}</span></div>` : ""}<div class="tf-tray-card"><pre tabindex="0"><code>${highlight(code)}</code></pre></div><button type="button" class="tf-tray-copy" aria-label="Copy code">${COPY_ICON}</button>`;
+  const btn = $(".tf-tray-copy", el);
+  btn.onclick = () => copyText(btn, code);
+}
+
+export const EMBED_SCRIPT = `<script src="${SITE_URL}/typefling.js" defer></script>`;
+const SNIPPETS = {
+  install: ["HTML", `${EMBED_SCRIPT}\n\n<type-fling text="Hello there"></type-fling>`],
+  selfhost: ["HTML", `<!-- Save typefling.js next to your page -->\n<script src="/typefling.js" defer></script>`],
+  style: ["HTML", `<type-fling\n  text="Launch day"\n  shadow="#f0412e"\n  style="font: 700 72px Georgia; color: #2f6bff"\n></type-fling>`],
+  pulse: ["JavaScript", `const title = document.querySelector("type-fling");\n\ntitle.pulse();                       // knock the letters outwards\ntitle.setAttribute("mode", "wave");  // change motion at any time`],
+  react: ["React", `import { useEffect } from "react";\n\nexport function Fling(props) {\n  useEffect(() => {\n    if (customElements.get("type-fling")) return;\n    const script = document.createElement("script");\n    script.src = "${SITE_URL}/typefling.js";\n    document.head.append(script);\n  }, []);\n\n  return <type-fling {...props} />;\n}\n\n// <Fling text="Hello" mode="magnet" k="300" c="12" />`],
+  share: ["URL", `${SITE_URL}/?text=Hello&mode=wave&font=bodoni&theme=cobalt&k=240&c=14`],
+};
+
+function initDocs() {
+  document.querySelectorAll("[data-snippet]").forEach((el) => {
+    const [lang, code] = SNIPPETS[el.dataset.snippet];
+    tray(el, code, lang);
+  });
+
+  const input = $("#try-input"), row = $("#try-lineup"), out = $("#try-code"), live = $("#try-live");
+  const render = () => {
+    const text = input.value.trim() || "Typefling";
+    row.innerHTML = Array.from(text.replace(/\s+/g, "")).slice(0, 10).map((ch, i) => `<span style="--i:${i}">${letterCharacter(ch, i)}</span>`).join("");
+    live.setAttribute("text", text);
+    const mode = $("#mode-pick [aria-pressed=true]").dataset.mode;
+    live.setAttribute("mode", mode);
+    tray(out, `<type-fling text="${text.replace(/"/g, "&quot;")}" mode="${mode}"></type-fling>`);
+  };
+  input.addEventListener("input", render);
+  $("#mode-pick").addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-mode]");
+    if (!btn) return;
+    document.querySelectorAll("#mode-pick button").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+    render();
+    live.pulse?.();
+  });
+  render();
+}
+
+/* Pricing */
+function buyButton(planId, primary) {
+  const plan = PLANS[planId], url = checkoutLink(plan.checkoutUrl);
+  return url
+    ? `<a class="tf-btn ${primary ? "is-primary" : ""}" href="${esc(url)}" target="_blank" rel="noopener">Get ${plan.name}${ARROW}</a>`
+    : `<button class="tf-btn" type="button" disabled>Not on sale yet</button>`;
+}
+
+function renderPlans() {
+  const a = access();
+  const pro = PLANS.pro, life = PLANS.lifetime;
+  const trial = a.canTrial ? `<button class="tf-btn is-primary" type="button" data-start-trial>Try free for ${TRIAL_DAYS} days</button>` : "";
+  $("#plan-status").textContent =
+    a.kind === "license" ? "Pro is active on this browser"
+    : a.kind === "trial" ? `Pro trial: ${a.daysLeft} ${a.daysLeft === 1 ? "day" : "days"} left`
+    : a.used ? "Your trial has ended" : "You're on Free";
+  $("#plans").innerHTML = `
+    <li class="tf-plan"><h2>Free</h2><p class="tf-price"><strong>$0</strong></p><p>Make and embed moving type.</p>
+      <a class="tf-btn" href="#library">Open the library</a></li>
+    <li class="tf-plan is-featured"><h2>${pro.name}</h2><p class="tf-price"><strong>${pro.price}</strong> / ${pro.per}</p><p>Every export, for work you ship.</p>
+      ${a.kind === "license" ? '<button class="tf-btn" type="button" disabled>Active</button>' : trial || buyButton("pro", true)}
+      ${trial && checkoutLink(pro.checkoutUrl) ? buyButton("pro") : ""}</li>
+    <li class="tf-plan"><h2>${life.name}</h2><p class="tf-price"><strong>${life.price}</strong> ${life.per}</p><p>Pro, paid once and kept.</p>${buyButton("lifetime")}</li>`;
+  $("#key-form").hidden = a.kind === "license";
+  $("#key-remove").hidden = a.kind !== "license";
+}
+
+function initPricing() {
+  renderPlans();
+  onAccessChange(renderPlans);
+  document.addEventListener("click", (e) => {
+    if (e.target.closest("[data-start-trial]")) startTrial();
+  });
+  const form = $("#key-form"), msg = $("#key-message");
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const btn = $("button", form);
+    btn.disabled = true;
+    msg.textContent = "Checking your key…";
+    const result = await activate($("input", form).value);
+    btn.disabled = false;
+    msg.textContent = result.message;
+  });
+  $("#key-remove").addEventListener("click", async () => {
+    await removeLicense();
+    msg.textContent = "Key removed. You can use it on another browser.";
+  });
+}
+
+/* Sponsors */
+const safeUrl = (u) => (/^https?:\/\//.test(u || "") ? u : "#sponsor");
+export function sponsorLine(id) {
+  const spot = SPONSOR_SPOTS.find((s) => s.id === id);
+  const s = spot?.sponsor;
+  if (!s) return `<a class="tf-sponsor-open" href="#sponsor">Your brand here</a>`;
+  return `<a class="tf-sponsor-link" href="${esc(safeUrl(s.url))}" target="_blank" rel="noopener sponsored">${s.logo ? `<img src="${esc(s.logo)}" alt="" width="18" height="18">` : ""}<strong>${esc(s.name)}</strong>${s.tagline ? `<span>${esc(s.tagline)}</span>` : ""}${ARROW}</a>`;
+}
+
+function initSponsor() {
+  document.querySelectorAll("[data-sponsor]").forEach((el) => { el.insertAdjacentHTML("beforeend", sponsorLine(el.dataset.sponsor)); });
+  const slot = (s) => {
+    const url = checkoutLink(s.checkoutUrl);
+    const label = s.sponsor ? `<strong>${esc(s.sponsor.name)}</strong><small>Booked</small>` : `<strong>${esc(s.label)}</strong><small>${url ? `Book for ${s.price} / ${s.per}` : `${s.price} / ${s.per} · ask about this spot`}</small>`;
+    const href = s.sponsor ? safeUrl(s.sponsor.url) : url || `${CONTACT_URL}?title=${encodeURIComponent(`Sponsor: ${s.label}`)}`;
+    return `<li><a class="tf-slot ${s.sponsor ? "is-booked" : ""}" href="${esc(href)}" target="_blank" rel="noopener">${label}</a></li>`;
+  };
+  const [title, ...rest] = SPONSOR_SPOTS;
+  $("#title-price").innerHTML = `<strong>${title.price}</strong> / ${title.per}`;
+  $("#pack-price").innerHTML = `<strong>${rest[0].price}</strong> / ${rest[0].per}`;
+  $("#title-slot").innerHTML = slot(title);
+  $("#pack-slots").innerHTML = rest.map(slot).join("");
+  document.querySelectorAll("[data-contact]").forEach((a) => { a.href = CONTACT_URL; });
+}
+
+export function initPages() {
+  initDocs();
+  initPricing();
+  initSponsor();
+  const command = $("#hero-command");
+  command.addEventListener("click", async () => {
+    const ok = await copyText(command, SNIPPETS.install[1]);
+    $("#hero-command-status").textContent = ok ? "Copied. Paste it into any page." : "Copying is blocked in this browser.";
+  });
+}
