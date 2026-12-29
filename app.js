@@ -12,7 +12,7 @@ import {
   recordKineticClip,
 } from "./export.js";
 import { SPECIMEN_COLLECTIONS, STICKER_ITEMS, EMOJI_ITEMS, ANIMATION_PRESETS } from "./specimens.js";
-import { initHero } from "./hero.js";
+import { initHome } from "./home.js";
 import { initPages, sponsorLine } from "./pages.js";
 import { TRIAL_DAYS } from "./config.js";
 import { access, refreshLicense, startTrial } from "./pro.js";
@@ -615,7 +615,6 @@ const VIEWS = Object.fromEntries(
   ["home", "library", "docs", "pricing", "sponsor"].map((r) => [r, document.getElementById(`view-${r}`)])
 );
 const TITLES = { home: "Typefling: type people can grab", library: "Library · Typefling", docs: "Docs · Typefling", pricing: "Pricing · Typefling", sponsor: "Sponsor · Typefling" };
-const hero = initHero({ sound });
 
 function setRoute(hash, { initial = false } = {}) {
   const [name, section] = hash.replace(/^#/, "").split("/");
@@ -632,7 +631,6 @@ function setRoute(hash, { initial = false } = {}) {
     if (active) el.setAttribute("aria-current", "page");
     else el.removeAttribute("aria-current");
   });
-  route === "home" ? hero.show() : hero.hide();
   requestAnimationFrame(() => {
     engine.resizeCanvas();
     if (target) target.scrollIntoView({ behavior: changed || engine.reducedMotion ? "auto" : "smooth" });
@@ -1133,6 +1131,7 @@ initSectionObserver();
 const urlState = decodeSceneUrl();
 const hasCustomUrlScene = Boolean(urlState.phrase || urlState.mode || urlState.font || urlState.theme);
 initPages();
+initHome();
 refreshLicense();
 setRoute(location.hash || (hasCustomUrlScene ? "#library" : "#home"), { initial: true });
 if (urlState.phrase) {

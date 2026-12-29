@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500..800;1,6..96,500..700&family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Quicksand:wght@500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500..800;1,6..96,500..700&family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="styles.css" />
@@ -44,15 +44,14 @@
   <header class="site-header" aria-label="Primary navigation">
     <div class="header-inner">
       <a href="#home" class="brand-link" aria-label="Typefling home">
-        <svg class="brand-mark" viewBox="0 0 64 64" width="28" height="28" aria-hidden="true"><path d="M12 5h40a8 8 0 018 8v9a8 8 0 01-8 8h-7v22a8 8 0 01-8 8H27a8 8 0 01-8-8V30h-7a8 8 0 01-8-8v-9a8 8 0 018-8z" fill="#ffcf42"/><circle cx="23.5" cy="17.5" r="4" fill="#1b1a1c"/><path d="M36 18q4.5-4.5 9 0M26 28q6 6 12 0" stroke="#1b1a1c" stroke-width="3.4" stroke-linecap="round" fill="none"/></svg>
-        <span class="brand-wordmark">typefling</span>
+        <span class="brand-wordmark">typeflin<i>g</i></span>
       </a>
 
       <nav class="primary-nav" aria-label="Main">
-        <a href="#library" class="nav-link" data-nav="library"><span>Library</span><svg class="nav-underline" width="44" height="6" viewBox="0 0 44 6" fill="none" aria-hidden="true"><path d="M2 2C14 5 30 5 42 2" stroke="var(--nav-gold)" stroke-width="2.4" stroke-linecap="round" /></svg></a>
-        <a href="#docs" class="nav-link" data-nav="docs"><span>Docs</span><svg class="nav-underline" width="44" height="6" viewBox="0 0 44 6" fill="none" aria-hidden="true"><path d="M2 2C14 5 30 5 42 2" stroke="var(--nav-gold)" stroke-width="2.4" stroke-linecap="round" /></svg></a>
-        <a href="#pricing" class="nav-link" data-nav="pricing"><span>Pricing</span><svg class="nav-underline" width="44" height="6" viewBox="0 0 44 6" fill="none" aria-hidden="true"><path d="M2 2C14 5 30 5 42 2" stroke="var(--nav-gold)" stroke-width="2.4" stroke-linecap="round" /></svg></a>
-        <a href="#sponsor" class="nav-link" data-nav="sponsor"><span>Sponsor</span><svg class="nav-underline" width="44" height="6" viewBox="0 0 44 6" fill="none" aria-hidden="true"><path d="M2 2C14 5 30 5 42 2" stroke="var(--nav-gold)" stroke-width="2.4" stroke-linecap="round" /></svg></a>
+        <a href="#library" class="nav-link" data-nav="library"><span>Library</span></a>
+        <a href="#docs" class="nav-link" data-nav="docs"><span>Docs</span></a>
+        <a href="#pricing" class="nav-link" data-nav="pricing"><span>Pricing</span></a>
+        <a href="#sponsor" class="nav-link" data-nav="sponsor"><span>Sponsor</span></a>
       </nav>
 
       <div class="header-actions">
@@ -68,8 +67,7 @@
           <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
             <path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z" />
           </svg>
-          <span class="github-divider" aria-hidden="true"></span>
-          <svg class="github-star-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.9l1.88 3.82 4.21.61-3.05 2.97.72 4.2L8 11.52 4.24 13.5l.72-4.2L1.91 6.33l4.21-.61z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" /></svg>
+          
           <span class="github-stars" id="github-stars">GitHub</span>
         </a>
 
@@ -112,40 +110,55 @@
   </header>
 
   <!-- Home -->
-  <main class="wf-hero" id="view-home">
-    <div class="wf-surface" aria-hidden="true"><div class="wf-dot-grid"></div></div>
-    <div class="tf-field" id="hero-field" aria-hidden="true"></div>
-
-    <section class="wf-center">
-      <p class="tf-supported wf-reveal" data-sponsor="title"><span>Supported by</span></p>
-      <h1 class="wf-headline wf-reveal">
-        <span class="wf-headline-line">Words with a little</span>
-        <span class="wf-headline-line">more <button type="button" class="tf-face" id="hero-face" aria-label="Toss this letter into the pile"></button> bounce.</span>
-      </h1>
-      <p class="wf-description wf-reveal">Type that springs, waves and falls when you touch it.</p>
-
-      <div class="wf-actions-wrap wf-reveal">
-        <div class="wf-actions" id="wf-actions">
-          <a class="wf-library-link" href="#library">
-            <span class="wf-pill-content">
-              <svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><rect x="2.75" y="2.75" width="4.5" height="4.5" rx="1" /><rect x="10.75" y="2.75" width="4.5" height="4.5" rx="1" /><rect x="2.75" y="10.75" width="4.5" height="4.5" rx="1" /><rect x="10.75" y="10.75" width="4.5" height="4.5" rx="1" /></svg>
-              <span>Open library</span>
-            </span>
-          </a>
-          <span class="wf-goo-bridge" aria-hidden="true">
-            <svg class="wf-goo-svg-h" viewBox="0 0 32 44" width="32" height="44">
-              <defs><linearGradient id="tf-goo" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="28%" class="wf-goo-stop-left" /><stop offset="72%" class="wf-goo-stop-right" /></linearGradient></defs>
-              <path d="M 2.98 5.88 A 19.14 19.14 0 0 0 29.02 5.88 L 29.02 38.12 A 19.14 19.14 0 0 0 2.98 38.12 Z" fill="url(#tf-goo)" />
-            </svg>
-          </span>
-          <button type="button" class="wf-command" id="hero-command" aria-label="Copy the embed code">
-            <code><b>&lt;type-fling</b><i> text="Hello"</i><b>&gt;</b></code>
-            <span class="wf-copy-badge"><span class="tf-copy-icon"><svg class="tf-sheets" viewBox="0 0 18 18" fill="none"><rect x="6" y="6" width="9" height="9" rx="1.75"/><path d="M11.5 3.750A1.75 1.75 0 009.75 2H4a2 2 0 00-2 2v5.750a1.75 1.75 0 001.75 1.75"/></svg><svg class="tf-tick" viewBox="0 0 18 18" fill="none"><path d="M4 9.250l3.25 3.250L14 5.75"/></svg></span></span>
-          </button>
-        </div>
-        <p class="tf-command-status" id="hero-command-status" role="status"></p>
+  <main class="tf-home" id="view-home">
+    <section class="tf-poster">
+      <div class="tf-poster-top">
+        <h1>Type you can grab.</h1>
+        <p>Pull a letter and let go. It springs back, on this page and on yours.</p>
+      </div>
+      <div class="tf-big" id="big-word"><type-fling text="fling" k="190" c="9"></type-fling></div>
+      <div class="tf-poster-foot">
+        <form id="big-form">
+          <label for="big-input">Type your own</label>
+          <input id="big-input" type="text" maxlength="14" placeholder="fling" autocomplete="off" autocapitalize="off" spellcheck="false" />
+        </form>
+        <p class="tf-supported" data-sponsor="title"><span>Supported by</span></p>
+        <a class="tf-go" href="#library">Open the library</a>
       </div>
     </section>
+
+    <div class="tf-bands">
+      <section class="tf-band is-magnet">
+        <type-fling text="closer" mode="magnet"></type-fling>
+        <p><b>Magnet</b> Letters lean in to your pointer.</p>
+      </section>
+      <section class="tf-band is-wave">
+        <type-fling text="ripple" mode="wave"></type-fling>
+        <p><b>Wave</b> A swell follows you along the word.</p>
+      </section>
+      <section class="tf-band is-gravity">
+        <type-fling text="heavy" mode="gravity"></type-fling>
+        <p><b>Gravity</b> Letters sag when you come near.</p>
+      </section>
+      <section class="tf-band is-orbit">
+        <type-fling text="drift" mode="orbit"></type-fling>
+        <p><b>Orbit</b> Letters never quite sit still.</p>
+      </section>
+    </div>
+
+    <section class="tf-own">
+      <div>
+        <h2>Two lines, and it's on your site.</h2>
+        <p>It takes the font, size and colour your page already uses. There is nothing to install.</p>
+        <p class="tf-own-links"><a class="inline-action" href="#docs">Read the docs</a> <a class="inline-action" href="#pricing">See pricing</a></p>
+      </div>
+      <div data-snippet="install"></div>
+    </section>
+
+    <footer class="tf-foot">
+      <p>Supported by <a href="https://www.vortexlane.in/" target="_blank" rel="noopener">Vortex Lane</a></p>
+      <p><a href="#sponsor">Sponsor a collection</a> <a href="https://github.com/ashishgowdamj/Typefling" target="_blank" rel="noopener">GitHub</a></p>
+    </footer>
   </main>
 
   <!-- VIEW 2: LIBRARY & STUDIO (Centered 660px Column + Floating Right TOC) -->
@@ -330,7 +343,6 @@
       <div class="tf-sponsor-row" data-sponsor="title"><span>Sponsor</span></div>
     </div>
     <div class="tf-try">
-      <div class="tf-lineup" id="try-lineup" aria-hidden="true"></div>
       <div class="tf-try-field"><label for="try-input">Try a word</label><input id="try-input" type="text" maxlength="24" value="Typefling" autocomplete="off" spellcheck="false" /></div>
       <div class="tf-live"><type-fling id="try-live" text="Typefling"></type-fling></div>
       <div class="tf-chips" id="mode-pick" role="group" aria-label="Motion"><button type="button" data-mode="elastic" aria-pressed="true">Elastic</button><button type="button" data-mode="magnet" aria-pressed="false">Magnet</button><button type="button" data-mode="wave" aria-pressed="false">Wave</button><button type="button" data-mode="gravity" aria-pressed="false">Gravity</button><button type="button" data-mode="orbit" aria-pressed="false">Orbit</button></div>
@@ -371,7 +383,7 @@
       <p class="intro-copy">Typefling is free to use and embed. Sponsors help keep it that way, and get seen by the designers and developers who use it.</p>
     </div>
     <div class="tf-sections">
-      <section class="tf-section" id="sponsor-title"><div><h2>Title sponsor <span class="tf-price-pill" id="title-price"></span></h2><p>One spot. A single payment that does not renew.</p></div><ul class="tf-perks"><li>Your name above the headline on the home page</li><li>Your logo, link and one line on Docs and Library</li></ul><ul class="tf-slots is-single" id="title-slot"></ul></section>
+      <section class="tf-section" id="sponsor-title"><div><h2>Title sponsor <span class="tf-price-pill" id="title-price"></span></h2><p>One spot. A single payment that does not renew.</p></div><ul class="tf-perks"><li>Your name and link on the home page</li><li>Your logo, link and one line on Docs and Library</li></ul><ul class="tf-slots is-single" id="title-slot"></ul></section>
       <section class="tf-section" id="sponsor-pack"><div><h2>Collection sponsor <span class="tf-price-pill" id="pack-price"></span></h2><p>Your name at the top of one library collection.</p></div><ul class="tf-slots" id="pack-slots"></ul></section>
       <section class="tf-section" id="sponsor-faq"><div><h2>Questions</h2></div><div class="tf-faq"><details><summary>What do you need from me?<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary><p>A name, a link, one short line and a square logo. <a class="inline-action" data-contact href="#sponsor" target="_blank" rel="noopener">Send them here</a> after you pay.</p></details><details><summary>Can any product sponsor?<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary><p>It should be something designers or developers would be glad to find. If it is not a fit, you get your money back.</p></details></div></section>
     </div>

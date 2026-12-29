@@ -25,7 +25,7 @@ export const PLANS = {
  * `logo` is an optional image path. Leave `sponsor` as null while the spot is open.
  */
 export const SPONSOR_SPOTS = [
-  { id: "title", label: "Title sponsor", where: "Home page, Docs and Library", price: "$49", per: "3 months", checkoutUrl: "", sponsor: null },
+  { id: "title", label: "Title sponsor", where: "Home page, Docs and Library", price: "$49", per: "3 months", checkoutUrl: "", sponsor: { name: "Vortex Lane", tagline: "Full-stack engineering and AI development", url: "https://www.vortexlane.in/" } },
   { id: "spring-bounce", label: "Spring & Bounce", where: "Library collection", price: "$15", per: "month", checkoutUrl: "", sponsor: null },
   { id: "editorial-serif", label: "Editorial & Serif", where: "Library collection", price: "$15", per: "month", checkoutUrl: "", sponsor: null },
   { id: "magnetic-wave", label: "Magnetic & Wave", where: "Library collection", price: "$15", per: "month", checkoutUrl: "", sponsor: null },

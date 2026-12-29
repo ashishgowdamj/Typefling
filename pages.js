@@ -1,6 +1,5 @@
 /** Docs, Pricing and Sponsor pages. */
 import { CONTACT_URL, PLANS, SITE_URL, SPONSOR_SPOTS, TRIAL_DAYS } from "./config.js";
-import { letterCharacter } from "./art.js";
 import { access, activate, checkoutLink, onAccessChange, removeLicense, startTrial } from "./pro.js";
 
 const $ = (s, root = document) => root.querySelector(s);
@@ -51,10 +50,9 @@ function initDocs() {
     tray(el, code, lang);
   });
 
-  const input = $("#try-input"), row = $("#try-lineup"), out = $("#try-code"), live = $("#try-live");
+  const input = $("#try-input"), out = $("#try-code"), live = $("#try-live");
   const render = () => {
     const text = input.value.trim() || "Typefling";
-    row.innerHTML = Array.from(text.replace(/\s+/g, "")).slice(0, 10).map((ch, i) => `<span style="--i:${i}">${letterCharacter(ch, i)}</span>`).join("");
     live.setAttribute("text", text);
     const mode = $("#mode-pick [aria-pressed=true]").dataset.mode;
     live.setAttribute("mode", mode);
@@ -149,9 +147,4 @@ export function initPages() {
   initDocs();
   initPricing();
   initSponsor();
-  const command = $("#hero-command");
-  command.addEventListener("click", async () => {
-    const ok = await copyText(command, SNIPPETS.install[1]);
-    $("#hero-command-status").textContent = ok ? "Copied. Paste it into any page." : "Copying is blocked in this browser.";
-  });
 }

@@ -88,7 +88,7 @@
     /** Knock every letter outwards from the middle. */
     pulse() {
       const mid = (this.glyphs.length - 1) / 2;
-      this.glyphs.forEach((g) => { g.vx += (g.i - mid) * 90; g.vy -= 420; g.vr += (g.i - mid) * 40; });
+      this.glyphs.forEach((g) => { g.vx += (g.i - mid) * 90; g.vy -= 420 + Math.random() * 260; g.vr += (g.i - mid) * 40; });
       this.wake();
     }
 
@@ -104,7 +104,7 @@
       this.last = now;
       const mode = this.mode, k = this.num("k", 260, 40, 800), c = this.num("c", 16, 2, 60);
       const box = this.getBoundingClientRect(), size = parseFloat(getComputedStyle(this).fontSize) || 48;
-      const reach = size * 2.6, p = this.pointer;
+      const reach = Math.min(size * 2.6, 340), p = this.pointer;
       const near = p && p.x > box.left - reach && p.x < box.right + reach && p.y > box.top - reach && p.y < box.bottom + reach;
       // Read every position first, then write, so the page lays out once per frame.
       const homes = this.glyphs.map(({ el }) => [box.left + el.offsetLeft + el.offsetWidth / 2, box.top + el.offsetTop + el.offsetHeight / 2]);
