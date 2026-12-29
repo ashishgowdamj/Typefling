@@ -16,8 +16,8 @@ export const PAYMENTS = {
 export const TRIAL_DAYS = 7;
 
 export const PLANS = {
-  pro: { name: "Pro", price: "$9", per: "month", checkoutUrl: "" },
-  lifetime: { name: "Lifetime", price: "$49", per: "one-time", checkoutUrl: "" },
+  pro: { name: "Pro", price: "$1.99", per: "month", checkoutUrl: "" },
+  lifetime: { name: "Lifetime", price: "$29.99", per: "one-time", checkoutUrl: "" },
 };
 
 /**
