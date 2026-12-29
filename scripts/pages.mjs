@@ -4,7 +4,8 @@ import { copyFileSync, mkdirSync, readFileSync, renameSync, writeFileSync } from
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { CHARS, PACKS, PALETTES, SHAPES, TOTAL, charName, letterSvg } from "../packs.js";
-import { SITE_URL, SPONSOR_SPOTS } from "../config.js";
+import { LEGAL, SITE_URL, SPONSOR_SPOTS } from "../config.js";
+import { POLICIES } from "./policies.mjs";
 import { CHANGES, POSTS } from "./posts.mjs";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
@@ -68,7 +69,7 @@ for (const p of PACKS) {
   page(`/packs/${p.id}/`, { title: `${p.name} letters, animated SVG`, about: `${p.about} ${CHARS.length} characters as animated and still SVG files.`, main: `${intro(["/#library", "Library"], p.name, `${CHARS.length} characters <i>·</i> animated &amp; still <i>·</i> ${p.pro ? "Pro" : "Free"}`, p.about)}
     <div class="tf-maker-actions" style="margin-top:20px"><a class="tf-btn is-primary" href="/#library/pack-${p.id}">Download from the library</a></div>
     <div class="tf-sections">
-      <section class="tf-section"><div><h2>Characters</h2></div>${sponsor ? `<div class="tf-sponsor-row"><span>Sponsor</span><a class="tf-sponsor-link" href="${esc(sponsor.url)}" target="_blank" rel="noopener sponsored"><strong>${esc(sponsor.name)}</strong><span>${esc(sponsor.tagline || "")}</span></a></div>` : ""}<div class="tf-static">${CHARS.map((c) => `<figure><img loading="lazy" width="68" height="68" alt="${p.name} ${charName(c)}" src="${uri(letterSvg(p.id, c))}"><figcaption>${esc(c)}</figcaption></figure>`).join("")}</div></section>
+      <section class="tf-section"><div><h2>Characters</h2></div>${sponsor ? `<div class="tf-sponsor-row"><span>Sponsor</span><a class="tf-sponsor-link" href="${esc(sponsor.url)}" target="_blank" rel="noopener sponsored">${sponsor.logo ? `<img src="${esc(sponsor.logo)}" alt="" width="22" height="22">` : ""}<strong>${esc(sponsor.name)}</strong><span>${esc(sponsor.tagline || "")}</span></a></div>` : ""}<div class="tf-static">${CHARS.map((c) => `<figure><img loading="lazy" width="68" height="68" alt="${p.name} ${charName(c)}" src="${uri(letterSvg(p.id, c))}"><figcaption>${esc(c)}</figcaption></figure>`).join("")}</div></section>
       <section class="tf-section"><div><h2>Use ${p.name}</h2></div>${snippets}</section>
       <section class="tf-section"><div><h2>Other packs</h2></div><div class="tf-show-row" style="margin:6px 0;width:100%">${PACKS.filter((o) => o !== p).map((o, i) => `<a href="/packs/${o.id}/"><img loading="lazy" alt="" width="64" height="64" src="${uri(letterSvg(o.id, CHARS[i], { animated: false }))}"><span>${o.name}</span></a>`).join("")}</div></section>
     </div>` });
@@ -83,6 +84,9 @@ for (const o of POSTS) page(`/blog/${o.slug}/`, { title: o.title, about: o.about
   main: `${intro(["/blog/", "Blog"], o.title, `${day(o.date)} <i>·</i> ${o.minutes} min read`, o.about)}\n    <article class="tf-post" style="margin-top:36px">${o.body.map(block).join("\n")}</article>` });
 page("/changelog/", { title: "Changelog", about: "What is new in Typefling.", main: `${intro(null, "Changelog", "", "What is new in Typefling.")}
     <article class="tf-post" style="margin-top:20px">${CHANGES.map((c) => `<h2>${esc(c.title)}</h2><p>${day(c.date)}</p><ul>${c.items.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>`).join("\n")}</article>` });
+/* Terms, refunds and privacy */
+for (const o of POLICIES) page(o.path, { title: o.title, about: o.about, main: `${intro(null, o.title, `Last updated ${day(LEGAL.updated)}`, o.about)}
+    <article class="tf-post" style="margin-top:20px">${o.sections.map((s) => `<h2>${esc(s.h)}</h2>${(s.p || []).map((t) => `<p>${t}</p>`).join("")}${s.ul ? `<ul>${s.ul.map((t) => `<li>${t}</li>`).join("")}</ul>` : ""}`).join("\n")}</article>` });
 page("/404.html", { list: false, title: "Page not found", about: "This page has flung itself somewhere else.", main: `${intro(null, "Page not found", "", "There is nothing at this address. It may have moved.")}
     <p style="margin-top:28px;display:flex">${[..."404"].map((c, i) => `<img alt="" width="120" height="120" src="${uri(letterSvg("googly", c, { color: ["#ff6a36", "#2f6bff", "#17b978"][i] }))}">`).join("")}</p>
     <div class="tf-maker-actions" style="margin-top:24px"><a class="tf-btn is-primary" href="/">Go home</a><a class="tf-btn" href="/#library">Open the library</a></div>` });
@@ -98,6 +102,7 @@ const llms = `# Typefling
 - Library: ${SITE_URL}/#library
 - Docs: ${SITE_URL}/#docs
 - Pricing: ${SITE_URL}/#pricing
+${POLICIES.map((o) => `- ${o.title}: ${SITE_URL}${o.path}`).join("\n")}
 - Full reference: ${SITE_URL}/llms-full.txt
 - Source: https://github.com/ashishgowdamj/Typefling
 

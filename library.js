@@ -52,7 +52,7 @@ export function zip(files) {
   const size = index.reduce((n, p) => n + p.length, 0);
   return new Blob([...parts, ...index, head(0x06054b50, 22, (v) => { v.setUint16(8, files.length, true); v.setUint16(10, files.length, true); v.setUint32(12, size, true); v.setUint32(16, offset, true); })], { type: "application/zip" });
 }
-const licenceNote = (packs) => `Typefling letter packs: ${packs.map((p) => p.name).join(", ")}\n${SITE_URL}\n\nEach character comes twice: "animated" moves on its own, "still" does not.\nThe animated files need no JavaScript and stop for people who ask for less motion. (Race track keeps moving; use its still files instead.)\nUse them with <img src="a.svg" alt="A"> or paste the SVG into your page.\n`;
+const licenceNote = (packs) => `Typefling letter packs: ${packs.map((p) => p.name).join(", ")}\n${SITE_URL}\n\nEach character comes twice: "animated" moves on its own, "still" does not.\nThe animated files need no JavaScript and stop for people who ask for less motion. (Race track keeps moving; use its still files instead.)\nUse them with <img src="a.svg" alt="A"> or paste the SVG into your page.\nWhat you can do with them: ${SITE_URL}/terms/\n`;
 const packFiles = (p, root = "") => ["animated", "still"].flatMap((kind) => CHARS.map((c) => [`${root}${p.id}/${kind}/${charName(c)}.svg`, letterSvg(p.id, c, { ...look, animated: kind === "animated" })]));
 
 const DOWN = '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2.500v7.500M4.750 7L8 10.250 11.250 7M2.750 13.250h10.500" stroke="currentColor" stroke-width="1.600" stroke-linecap="round" stroke-linejoin="round"/></svg>';

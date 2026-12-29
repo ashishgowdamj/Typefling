@@ -25,7 +25,7 @@ export const PLANS = {
  * `logo` is an optional image path. Leave `sponsor` as null while the spot is open.
  */
 export const SPONSOR_SPOTS = [
-  { id: "title", label: "Title sponsor", where: "Home page, Docs and Library", price: "$49", per: "3 months", checkoutUrl: "", sponsor: { name: "Vortex Lane", tagline: "Full-stack engineering and AI development", url: "https://www.vortexlane.in/" } },
+  { id: "title", label: "Title sponsor", where: "Home page, Docs and Library", price: "$49", per: "3 months", checkoutUrl: "", sponsor: { name: "Vortex Lane", tagline: "Full-stack engineering and AI development", url: "https://www.vortexlane.in/", logo: "/sponsors/vortex-lane.png" } },
   { id: "navbar", label: "Header", where: "Header of every page", price: "$29", per: "month", checkoutUrl: "", sponsor: null },
   ...["Googly", "Marker", "Pixel", "Toy blocks", "Neon", "Candy cane", "Retro stack", "Race track", "Sticker", "Marquee", "Monster", "Jelly"].map((label, i) => ({
     id: ["googly", "marker", "pixel", "blocks", "neon", "candy", "stack", "track", "sticker", "marquee", "monster", "jelly"][i],
@@ -48,6 +48,18 @@ export const LINKS = {
 /** Real quotes and real projects only. Both sections appear once you add the first one. */
 export const QUOTES = []; // { name: "Sam", handle: "@sam", text: "What they said", url: "https://x.com/..." }
 export const USED_BY = []; // { name: "Acme", url: "https://acme.com" }
+
+/** Shown on the terms, refund and privacy pages. Run `npm run pages` after changing these. */
+export const LEGAL = {
+  /** The name you sell under. It must match your Dodo Payments account. */
+  seller: "Vortex Lane",
+  place: "Bengaluru, India",
+  city: "Bengaluru",
+  /** A public inbox you check. */
+  email: "contact.vortexlane@gmail.com",
+  refundDays: 14,
+  updated: "2026-12-29",
+};
 
 /** Where sponsors and buyers can reach you. */
 export const CONTACT_URL = `${REPO_URL}/issues/new`;

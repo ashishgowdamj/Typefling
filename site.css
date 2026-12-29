@@ -80,7 +80,7 @@ html[data-festive="newyear"][data-ui-mode] .tf-desk { background: linear-gradien
 .tf-own-links { display: flex; gap: 20px; padding-top: 18px; }
 .tf-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 32px; padding: 24px clamp(16px, 3.2vw, 44px) 32px; border-top: 1px solid var(--chrome-rule); color: var(--chrome-muted); font-size: 0.9375rem; }
 .tf-foot p { display: flex; flex-wrap: wrap; gap: 4px 0.3em; margin: 0; }
-.tf-foot p + p { gap: 22px; }
+.tf-foot p + p { gap: 6px 22px; }
 .tf-foot a { color: var(--chrome-ink); font-weight: 600; text-underline-offset: 4px; }
 
 /* Copy icon: two sheets that turn into a tick */
@@ -177,7 +177,10 @@ html[data-ui-mode="dark"] .tf-tray { --k: #d8a6ff; --s: #7ee787; --t: #79c0ff; -
 .tf-sponsor-row > span:first-child { color: var(--chrome-muted); font: 600 0.8125rem var(--font-heading); }
 .tf-sponsor-link { display: inline-flex; align-items: center; gap: 7px; color: var(--chrome-ink); text-decoration: none; }
 .tf-sponsor-link span { color: var(--chrome-muted); }
-.tf-sponsor-link img { border-radius: 5px; }
+.tf-sponsor-link img { border-radius: 6px; }
+.tf-supported .tf-sponsor-link img { margin: 0 3px 0 2px; }
+.tf-slot img { justify-self: center; margin-bottom: 4px; border-radius: 9px; }
+.tf-sponsor-link img, .tf-slot img { box-shadow: 0 0 0 1px rgb(255 255 255 / 0.14); }
 .tf-sponsor-open { color: var(--chrome-ink); font: 660 0.8125rem var(--font-heading); text-decoration: underline dashed var(--docs-underline); text-underline-offset: 4px; }
 .tf-sponsor-open:hover { text-decoration: underline solid; }
 .tf-price-pill { padding: 3px 10px 3px 3px; border-radius: 99px; background: var(--docs-surface); color: var(--chrome-muted); font: 600 0.75rem/1.5 var(--font-heading); letter-spacing: 0; }
@@ -274,7 +277,7 @@ html[data-route="studio"] .tf-foot { display: none; }
 .tf-post h2 { margin: 22px 0 0; font: 700 1.25rem/1.3 var(--font-heading); letter-spacing: -0.035em; }
 .tf-page .tf-post :is(p, li) { color: color-mix(in srgb, var(--chrome-ink) 82%, transparent); font-size: 1rem; line-height: 1.7; }
 .tf-post :is(ul, ol) { display: grid; gap: 6px; margin: 0; padding-left: 22px; }
-.tf-post p a { color: var(--chrome-ink); text-underline-offset: 3px; }
+.tf-post :is(p, li) a { color: var(--chrome-ink); text-underline-offset: 3px; }
 .tf-posts { display: grid; gap: 34px; margin: 44px 0 0; padding: 0; list-style: none; }
 .tf-posts a { color: var(--chrome-ink); font: 700 1.125rem/1.35 var(--font-heading); letter-spacing: -0.03em; text-decoration: none; }
 .tf-posts a:hover { text-decoration: underline; text-underline-offset: 4px; }

@@ -6,6 +6,9 @@
 - Library: https://typefling.vortexlane.in/#library
 - Docs: https://typefling.vortexlane.in/#docs
 - Pricing: https://typefling.vortexlane.in/#pricing
+- Terms of service: https://typefling.vortexlane.in/terms/
+- Refunds and cancellation: https://typefling.vortexlane.in/refunds/
+- Privacy policy: https://typefling.vortexlane.in/privacy/
 - Full reference: https://typefling.vortexlane.in/llms-full.txt
 - Source: https://github.com/ashishgowdamj/Typefling
 

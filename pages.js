@@ -137,14 +137,14 @@ export function sponsorLine(id) {
   const spot = SPONSOR_SPOTS.find((s) => s.id === id);
   const s = spot?.sponsor;
   if (!s) return `<a class="tf-sponsor-open" href="#sponsor">Your brand here</a>`;
-  return `<a class="tf-sponsor-link" href="${esc(safeUrl(s.url))}" target="_blank" rel="noopener sponsored">${s.logo ? `<img src="${esc(s.logo)}" alt="" width="18" height="18">` : ""}<strong>${esc(s.name)}</strong>${s.tagline ? `<span>${esc(s.tagline)}</span>` : ""}${ARROW}</a>`;
+  return `<a class="tf-sponsor-link" href="${esc(safeUrl(s.url))}" target="_blank" rel="noopener sponsored">${s.logo ? `<img src="${esc(s.logo)}" alt="" width="22" height="22">` : ""}<strong>${esc(s.name)}</strong>${s.tagline ? `<span>${esc(s.tagline)}</span>` : ""}${ARROW}</a>`;
 }
 
 function initSponsor() {
   document.querySelectorAll("[data-sponsor]").forEach((el) => { el.insertAdjacentHTML("beforeend", sponsorLine(el.dataset.sponsor)); });
   const slot = (s) => {
     const url = checkoutLink(s.checkoutUrl);
-    const label = s.sponsor ? `<strong>${esc(s.sponsor.name)}</strong><small>Booked</small>` : `<strong>${esc(s.label)}</strong><small>${url ? `Book for ${s.price} / ${s.per}` : `${s.price} / ${s.per} · ask`}</small>`;
+    const label = s.sponsor ? `${s.sponsor.logo ? `<img src="${esc(s.sponsor.logo)}" alt="" width="36" height="36">` : ""}<strong>${esc(s.sponsor.name)}</strong><small>Booked</small>` : `<strong>${esc(s.label)}</strong><small>${url ? `Book for ${s.price} / ${s.per}` : `${s.price} / ${s.per} · ask`}</small>`;
     const href = s.sponsor ? safeUrl(s.sponsor.url) : url || `${CONTACT_URL}?title=${encodeURIComponent(`Sponsor: ${s.label}`)}`;
     return `<li><a class="tf-slot ${s.sponsor ? "is-booked" : ""}" href="${esc(href)}" target="_blank" rel="noopener">${label}</a></li>`;
   };
