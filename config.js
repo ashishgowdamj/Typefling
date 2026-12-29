@@ -26,10 +26,10 @@ export const PLANS = {
  */
 export const SPONSOR_SPOTS = [
   { id: "title", label: "Title sponsor", where: "Home page, Docs and Library", price: "$49", per: "3 months", checkoutUrl: "", sponsor: { name: "Vortex Lane", tagline: "Full-stack engineering and AI development", url: "https://www.vortexlane.in/" } },
-  { id: "spring-bounce", label: "Spring & Bounce", where: "Library collection", price: "$15", per: "month", checkoutUrl: "", sponsor: null },
-  { id: "editorial-serif", label: "Editorial & Serif", where: "Library collection", price: "$15", per: "month", checkoutUrl: "", sponsor: null },
-  { id: "magnetic-wave", label: "Magnetic & Wave", where: "Library collection", price: "$15", per: "month", checkoutUrl: "", sponsor: null },
-  { id: "gravity-orbit", label: "Gravity & Orbit", where: "Library collection", price: "$15", per: "month", checkoutUrl: "", sponsor: null },
+  { id: "googly", label: "Googly", where: "Letter pack", price: "$15", per: "month", checkoutUrl: "", sponsor: null },
+  { id: "neon", label: "Neon", where: "Letter pack", price: "$15", per: "month", checkoutUrl: "", sponsor: null },
+  { id: "monster", label: "Monster", where: "Letter pack", price: "$15", per: "month", checkoutUrl: "", sponsor: null },
+  { id: "track", label: "Race track", where: "Letter pack", price: "$15", per: "month", checkoutUrl: "", sponsor: null },
 ];
 
 /** Where sponsors and buyers can reach you. */

@@ -13,7 +13,8 @@ import {
 } from "./export.js";
 import { SPECIMEN_COLLECTIONS, STICKER_ITEMS, EMOJI_ITEMS, ANIMATION_PRESETS } from "./specimens.js";
 import { initHome } from "./home.js";
-import { initPages, sponsorLine } from "./pages.js";
+import { initLibrary, initShowcase } from "./library.js";
+import { initPages } from "./pages.js";
 import { TRIAL_DAYS } from "./config.js";
 import { access, refreshLicense, startTrial } from "./pro.js";
 
@@ -509,10 +510,7 @@ function renderGallery() {
       grid.appendChild(card);
     }
 
-    const sponsor = document.createElement("div");
-    sponsor.className = "tf-sponsor-row";
-    sponsor.innerHTML = `<span>Sponsor</span>${sponsorLine(group.id)}`;
-    section.append(header, sponsor, grid);
+    section.append(header, grid);
     galleryGroupsEl.appendChild(section);
   }
 }
@@ -610,15 +608,17 @@ promptForm.addEventListener("submit", (e) => {
   stageEl.scrollIntoView({ behavior: engine.reducedMotion ? "auto" : "smooth", block: "center" });
 });
 
-// Pages live at #home, #library, #docs, #pricing and #sponsor. "#docs/docs-react" also scrolls to that section.
+// Pages live at #home, #library, #studio, #docs, #pricing and #sponsor. "#docs/docs-react" also scrolls to that section.
 const VIEWS = Object.fromEntries(
-  ["home", "library", "docs", "pricing", "sponsor"].map((r) => [r, document.getElementById(`view-${r}`)])
+  ["home", "library", "studio", "docs", "pricing", "sponsor"].map((r) => [r, document.getElementById(`view-${r}`)])
 );
-const TITLES = { home: "Typefling: type people can grab", library: "Library · Typefling", docs: "Docs · Typefling", pricing: "Pricing · Typefling", sponsor: "Sponsor · Typefling" };
+const TITLES = { home: "Typefling: type people can grab", library: "Library · Typefling", studio: "Studio · Typefling", docs: "Docs · Typefling", pricing: "Pricing · Typefling", sponsor: "Sponsor · Typefling" };
 
 function setRoute(hash, { initial = false } = {}) {
   const [name, section] = hash.replace(/^#/, "").split("/");
-  const route = name === "shortcuts" ? "library" : VIEWS[name] ? name : "home";
+  // The studio used to live at #library, so older links to its sections still land there.
+  const inStudio = name === "shortcuts" || (name === "library" && section && VIEWS.studio.querySelector(`#${CSS.escape(section)}`));
+  const route = inStudio ? "studio" : VIEWS[name] ? name : "home";
   const target = document.getElementById(name === "shortcuts" ? "shortcuts" : section || "");
   const changed = initial || state.route !== route;
   state.route = route;
@@ -979,7 +979,7 @@ window.addEventListener("keydown", (e) => {
     return;
   }
 
-  if (state.route !== "library" || !codeModal.hidden || !proModal.hidden) return;
+  if (state.route !== "studio" || !codeModal.hidden || !proModal.hidden) return;
 
   if (!isTyping && e.code === "Space" && !e.target.closest("button")) {
     e.preventDefault();
@@ -1126,14 +1126,16 @@ renderGallery();
 renderStickers(stickersGridEl, STICKER_ITEMS);
 renderStickers(emojiGridEl, EMOJI_ITEMS);
 renderAnimations();
-initSectionObserver();
 
 const urlState = decodeSceneUrl();
 const hasCustomUrlScene = Boolean(urlState.phrase || urlState.mode || urlState.font || urlState.theme);
 initPages();
 initHome();
+initShowcase();
+initLibrary({ withPro });
+initSectionObserver();
 refreshLicense();
-setRoute(location.hash || (hasCustomUrlScene ? "#library" : "#home"), { initial: true });
+setRoute(hasCustomUrlScene && /^#?(library)?$/.test(location.hash) ? "#studio" : location.hash || "#home", { initial: true });
 if (urlState.phrase) {
   phraseInput.value = urlState.phrase.slice(0, MAX_CHARS);
   state.phrase = phraseInput.value;
@@ -1188,7 +1190,7 @@ function stopAutoDemo() {
 }
 
 function stepAutoDemo() {
-  if (!autoDemoActive || state.route !== "library" || engine.reducedMotion || document.visibilityState !== "visible") {
+  if (!autoDemoActive || state.route !== "studio" || engine.reducedMotion || document.visibilityState !== "visible") {
     return;
   }
   demoIndex = (demoIndex + 1) % DEMO_MODES.length;

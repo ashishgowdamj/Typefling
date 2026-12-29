@@ -36,6 +36,7 @@ function tray(el, code, lang) {
 
 export const EMBED_SCRIPT = `<script src="${SITE_URL}/typefling.js" defer></script>`;
 const SNIPPETS = {
+  packs: ["HTML", `<img src="googly/animated/a.svg" alt="A" width="96" height="96">`],
   install: ["HTML", `${EMBED_SCRIPT}\n\n<type-fling text="Hello there"></type-fling>`],
   selfhost: ["HTML", `<!-- Save typefling.js next to your page -->\n<script src="/typefling.js" defer></script>`],
   style: ["HTML", `<type-fling\n  text="Launch day"\n  shadow="#f0412e"\n  style="font: 700 72px Georgia; color: #2f6bff"\n></type-fling>`],
@@ -86,9 +87,9 @@ function renderPlans() {
     : a.kind === "trial" ? `Pro trial: ${a.daysLeft} ${a.daysLeft === 1 ? "day" : "days"} left`
     : a.used ? "Your trial has ended" : "You're on Free";
   $("#plans").innerHTML = `
-    <li class="tf-plan"><h2>Free</h2><p class="tf-price"><strong>$0</strong></p><p>Make and embed moving type.</p>
+    <li class="tf-plan"><h2>Free</h2><p class="tf-price"><strong>$0</strong></p><p>Four letter packs, the tag and the studio.</p>
       <a class="tf-btn" href="#library">Open the library</a></li>
-    <li class="tf-plan is-featured"><h2>${pro.name}</h2><p class="tf-price"><strong>${pro.price}</strong> / ${pro.per}</p><p>Every export, for work you ship.</p>
+    <li class="tf-plan is-featured"><h2>${pro.name}</h2><p class="tf-price"><strong>${pro.price}</strong> / ${pro.per}</p><p>All 12 packs, moving words and every export.</p>
       ${a.kind === "license" ? '<button class="tf-btn" type="button" disabled>Active</button>' : trial || buyButton("pro", true)}
       ${trial && checkoutLink(pro.checkoutUrl) ? buyButton("pro") : ""}</li>
     <li class="tf-plan"><h2>${life.name}</h2><p class="tf-price"><strong>${life.price}</strong> ${life.per}</p><p>Pro, paid once and kept.</p>${buyButton("lifetime")}</li>`;

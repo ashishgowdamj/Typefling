@@ -52,6 +52,7 @@
 
       <nav class="primary-nav" aria-label="Main">
         <a href="#library" class="nav-link" data-nav="library"><span>Library</span></a>
+        <a href="#studio" class="nav-link" data-nav="studio"><span>Studio</span></a>
         <a href="#docs" class="nav-link" data-nav="docs"><span>Docs</span></a>
         <a href="#pricing" class="nav-link" data-nav="pricing"><span>Pricing</span></a>
         <a href="#sponsor" class="nav-link" data-nav="sponsor"><span>Sponsor</span></a>
@@ -147,6 +148,13 @@
       </section>
     </div>
 
+    <section class="tf-show">
+      <h2><span data-total></span> letters that move by themselves.</h2>
+      <p>Twelve packs, A to Z and 0 to 9. Each one is a small SVG file, animated or still.</p>
+      <div class="tf-show-row" id="home-letters"></div>
+      <a class="tf-go" href="#library">See every pack</a>
+    </section>
+
     <section class="tf-own">
       <div>
         <h2>Two lines, and it's on your site.</h2>
@@ -158,16 +166,54 @@
 
     <footer class="tf-foot">
       <p>Supported by <a href="https://www.vortexlane.in/" target="_blank" rel="noopener">Vortex Lane</a></p>
-      <p><a href="#sponsor">Sponsor a collection</a> <a href="https://github.com/ashishgowdamj/Typefling" target="_blank" rel="noopener">GitHub</a></p>
+      <p><a href="#sponsor">Sponsor a pack</a> <a href="https://github.com/ashishgowdamj/Typefling" target="_blank" rel="noopener">GitHub</a></p>
     </footer>
   </main>
 
+  <!-- Library: letter packs -->
+  <main class="library-shell tf-page" id="view-library" hidden>
+    <div class="library-intro">
+      <div class="intro-title-group"><h1 class="intro-title">Library</h1><p class="intro-meta"><span id="lib-count"></span> <i>·</i> <span id="lib-packs"></span> <i>·</i> animated &amp; still <i>·</i> <a class="inline-action" href="#sponsor">Sponsor a pack</a></p></div>
+      <p class="intro-copy">Letters that move by themselves, with no JavaScript. Take one, a whole pack, or <button type="button" class="inline-action" id="lib-all"></button><span class="tf-pro">Pro</span>, or jump to the <a class="inline-action" href="#docs/docs-packs">docs</a>.</p>
+      <p class="intro-copy">Which pack fits my project? <a class="inline-action" id="lib-ask" target="_blank" rel="noopener">Ask ChatGPT</a></p>
+      <div class="tf-sponsor-row" data-sponsor="title"><span>Sponsor</span></div>
+    </div>
+
+    <section class="tf-maker" id="word-maker" aria-label="Word maker">
+      <div class="tf-maker-top"><label for="word-input">Write a word</label><div class="tf-seg" id="lib-motion" role="group" aria-label="Motion"><button type="button" value="animated" aria-pressed="true">Animated</button><button type="button" value="still" aria-pressed="false">Still</button></div></div>
+      <input id="word-input" type="text" maxlength="16" value="Hello!" autocomplete="off" spellcheck="false" />
+      <div class="tf-maker-stage" id="word-stage"></div>
+      <div class="tf-chips tf-maker-packs" id="word-packs" role="group" aria-label="Pack"></div>
+      <div class="tf-maker-actions" id="word-actions">
+        <button type="button" class="tf-btn is-primary" value="svg">Download SVG</button>
+        <button type="button" class="tf-btn" value="copy">Copy SVG <span class="tf-copy-icon"><svg class="tf-sheets" viewBox="0 0 18 18" fill="none"><rect x="6" y="6" width="9" height="9" rx="1.750"/><path d="M11.500 3.750A1.750 1.750 0 009.750 2H4a2 2 0 00-2 2v5.750a1.750 1.750 0 001.750 1.750"/></svg><svg class="tf-tick" viewBox="0 0 18 18" fill="none"><path d="M4 9.250l3.250 3.250L14 5.750"/></svg></span></button>
+        <button type="button" class="tf-btn" value="png">PNG</button>
+      </div>
+      <p class="tf-note" id="word-note" role="status"></p>
+    </section>
+
+    <div class="tf-packs" id="pack-list"></div>
+    <aside class="page-index" aria-label="On this page"><div class="page-index-sticky"><h2 class="index-title">On this page</h2><nav class="index-nav" id="pack-index"></nav></div></aside>
+  </main>
+
+  <dialog class="tf-dialog" id="letter-dialog" aria-labelledby="letter-title">
+    <div class="tf-dialog-head"><h2 id="letter-title"></h2><button type="button" class="icon-btn" data-close aria-label="Close"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4L12 12M12 4L4 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /></svg></button></div>
+    <div class="tf-dialog-stage" id="letter-stage"></div>
+    <div class="tf-dialog-row"><div class="tf-swatches" id="letter-colors"></div><div class="tf-seg" id="letter-motion" role="group" aria-label="Motion"><button type="button" value="animated" aria-pressed="true">Animated</button><button type="button" value="still" aria-pressed="false">Still</button></div></div>
+    <div class="tf-maker-actions" id="letter-actions">
+      <button type="button" class="tf-btn is-primary" value="svg">Download SVG</button>
+      <button type="button" class="tf-btn" value="copy">Copy SVG <span class="tf-copy-icon"><svg class="tf-sheets" viewBox="0 0 18 18" fill="none"><rect x="6" y="6" width="9" height="9" rx="1.750"/><path d="M11.500 3.750A1.750 1.750 0 009.750 2H4a2 2 0 00-2 2v5.750a1.750 1.750 0 001.750 1.750"/></svg><svg class="tf-tick" viewBox="0 0 18 18" fill="none"><path d="M4 9.250l3.250 3.250L14 5.750"/></svg></span></button>
+      <button type="button" class="tf-btn" value="png">PNG</button>
+    </div>
+    <p class="tf-note" id="letter-note" role="status"></p>
+  </dialog>
+
   <!-- VIEW 2: LIBRARY & STUDIO (Centered 660px Column + Floating Right TOC) -->
-  <div class="library-shell" id="view-library" hidden>
+  <div class="library-shell" id="view-studio" hidden>
     <div class="main-column">
       <section class="library-intro" id="library-intro">
         <div class="intro-title-group">
-          <h1 class="intro-title">Library</h1>
+          <h1 class="intro-title">Studio</h1>
           <p class="intro-meta">16 type styles <i>·</i> 10 stickers <i>·</i> 10 emoji <i>·</i> 6 motions</p>
         </div>
         <p class="intro-copy">
@@ -322,15 +368,15 @@
       <div class="page-index-sticky">
         <h2 class="index-title">On this page</h2>
         <nav class="index-nav" id="index-nav">
-          <a href="#library/playground" class="index-link" data-section="playground" aria-current="location">Playground</a>
-          <a href="#library/spring-bounce" class="index-link" data-section="spring-bounce">Spring &amp; Bounce</a>
-          <a href="#library/editorial-serif" class="index-link" data-section="editorial-serif">Editorial &amp; Serif</a>
-          <a href="#library/magnetic-wave" class="index-link" data-section="magnetic-wave">Magnetic &amp; Wave</a>
-          <a href="#library/gravity-orbit" class="index-link" data-section="gravity-orbit">Gravity &amp; Orbit</a>
-          <a href="#library/stickers-section" class="index-link" data-section="stickers-section">Stickers</a>
-          <a href="#library/emoji-section" class="index-link" data-section="emoji-section">Emoji</a>
-          <a href="#library/animations-section" class="index-link" data-section="animations-section">Motions</a>
-          <a href="#library/shortcuts" class="index-link" data-section="shortcuts">Shortcuts</a>
+          <a href="#studio/playground" class="index-link" data-section="playground" aria-current="location">Playground</a>
+          <a href="#studio/spring-bounce" class="index-link" data-section="spring-bounce">Spring &amp; Bounce</a>
+          <a href="#studio/editorial-serif" class="index-link" data-section="editorial-serif">Editorial &amp; Serif</a>
+          <a href="#studio/magnetic-wave" class="index-link" data-section="magnetic-wave">Magnetic &amp; Wave</a>
+          <a href="#studio/gravity-orbit" class="index-link" data-section="gravity-orbit">Gravity &amp; Orbit</a>
+          <a href="#studio/stickers-section" class="index-link" data-section="stickers-section">Stickers</a>
+          <a href="#studio/emoji-section" class="index-link" data-section="emoji-section">Emoji</a>
+          <a href="#studio/animations-section" class="index-link" data-section="animations-section">Motions</a>
+          <a href="#studio/shortcuts" class="index-link" data-section="shortcuts">Shortcuts</a>
         </nav>
       </div>
     </aside>
@@ -355,23 +401,24 @@
       <section class="tf-section" id="docs-motion"><div><h2>Motion</h2><p>Every mode lets people drag single letters.</p></div><dl class="tf-rows"><div><dt><code>elastic</code></dt><dd>Letters dodge the pointer and spring home.</dd></div><div><dt><code>magnet</code></dt><dd>Letters lean towards the pointer.</dd></div><div><dt><code>wave</code></dt><dd>A ripple follows the pointer.</dd></div><div><dt><code>gravity</code></dt><dd>Letters sag while the pointer is near.</dd></div><div><dt><code>orbit</code></dt><dd>Letters drift in small loops all the time.</dd></div></dl><div data-snippet="pulse"></div></section>
       <section class="tf-section" id="docs-style"><div><h2>Fonts and colour</h2><p>The tag takes its font, size and colour from your CSS, like any other text.</p></div><div data-snippet="style"></div></section>
       <section class="tf-section" id="docs-react"><div><h2>React</h2><p>Wrap the tag once and use it anywhere. This needs React 19 or later.</p></div><div data-snippet="react"></div></section>
-      <section class="tf-section" id="docs-links"><div><h2>Share links</h2><p>A link can open the library with your scene already set.</p></div><div data-snippet="share"></div><p>Use <code>font</code> (<code>bricolage</code>, <code>bodoni</code>, <code>instrument</code>, <code>mono</code>) and <code>theme</code> (<code>paper</code>, <code>cobalt</code>, <code>matcha</code>, <code>obsidian</code>).</p></section>
-      <section class="tf-section" id="docs-exports"><div><h2>Exports</h2><p>Everything is made on your device. Nothing you type is uploaded.</p></div><dl class="tf-rows"><div><dt><code>HTML</code></dt><dd>The tag, with your text, motion and colours. Free.</dd></div><div><dt><code>PNG</code></dt><dd>A still at twice the size. Free.</dd></div><div><dt><code>SVG</code></dt><dd>A still you can edit in a design tool. Pro.</dd></div><div><dt><code>React</code></dt><dd>A component for your scene. Pro.</dd></div><div><dt><code>WebM</code></dt><dd>A five-second video, recorded in your browser. Pro.</dd></div></dl></section>
+      <section class="tf-section" id="docs-links"><div><h2>Share links</h2><p>A link can open the studio with your scene already set.</p></div><div data-snippet="share"></div><p>Use <code>font</code> (<code>bricolage</code>, <code>bodoni</code>, <code>instrument</code>, <code>mono</code>) and <code>theme</code> (<code>paper</code>, <code>cobalt</code>, <code>matcha</code>, <code>obsidian</code>).</p></section>
+      <section class="tf-section" id="docs-packs"><div><h2>Letter packs</h2><p>Every file in the <a class="inline-action" href="#library">library</a> is a plain SVG that moves by itself. Use it like any image.</p></div><div data-snippet="packs"></div><p>Animated files stop moving for people who ask their device for less motion. Each ZIP has an <code>animated</code> folder and a <code>still</code> folder.</p></section>
+      <section class="tf-section" id="docs-exports"><div><h2>Exports</h2><p>Everything is made on your device. Nothing you type is uploaded.</p></div><dl class="tf-rows"><div><dt><code>HTML</code></dt><dd>The tag, with your text, motion and colours. Free.</dd></div><div><dt><code>PNG</code></dt><dd>A still at twice the size. Free.</dd></div><div><dt><code>SVG</code></dt><dd>A still you can edit in a design tool. Pro.</dd></div><div><dt><code>React</code></dt><dd>A component for your scene. Pro.</dd></div><div><dt><code>MP4</code></dt><dd>A five-second video, recorded in your browser and sized for X and LinkedIn. Browsers that can't write MP4 save WebM. Pro.</dd></div></dl></section>
       <section class="tf-section" id="docs-access"><div><h2>Accessibility</h2></div><p>Screen readers get the phrase as one piece of text, not letter by letter. If someone has asked their device for less motion, the letters stay still.</p></section>
       <section class="tf-section" id="docs-faq"><div><h2>Questions</h2></div><div class="tf-faq"><details><summary>Does it work with any framework?<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary><p>Yes. It is a standard custom element, so it works wherever HTML does.</p></details><details><summary>Will it slow my page down?<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary><p>It only runs while it is on screen and something is moving, then it stops.</p></details><details><summary>Can I use my own font?<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary><p>Yes. Load the font as usual and set <code>font-family</code> on the tag.</p></details></div></section>
     </div>
-    <aside class="page-index" aria-label="On this page"><div class="page-index-sticky"><h2 class="index-title">On this page</h2><nav class="index-nav"><a href="#docs/docs-install" class="index-link" data-section="docs-install">Install</a><a href="#docs/docs-attributes" class="index-link" data-section="docs-attributes">Attributes</a><a href="#docs/docs-motion" class="index-link" data-section="docs-motion">Motion</a><a href="#docs/docs-style" class="index-link" data-section="docs-style">Fonts and colour</a><a href="#docs/docs-react" class="index-link" data-section="docs-react">React</a><a href="#docs/docs-links" class="index-link" data-section="docs-links">Share links</a><a href="#docs/docs-exports" class="index-link" data-section="docs-exports">Exports</a><a href="#docs/docs-access" class="index-link" data-section="docs-access">Accessibility</a><a href="#docs/docs-faq" class="index-link" data-section="docs-faq">Questions</a></nav></div></aside>
+    <aside class="page-index" aria-label="On this page"><div class="page-index-sticky"><h2 class="index-title">On this page</h2><nav class="index-nav"><a href="#docs/docs-install" class="index-link" data-section="docs-install">Install</a><a href="#docs/docs-attributes" class="index-link" data-section="docs-attributes">Attributes</a><a href="#docs/docs-motion" class="index-link" data-section="docs-motion">Motion</a><a href="#docs/docs-style" class="index-link" data-section="docs-style">Fonts and colour</a><a href="#docs/docs-react" class="index-link" data-section="docs-react">React</a><a href="#docs/docs-links" class="index-link" data-section="docs-links">Share links</a><a href="#docs/docs-packs" class="index-link" data-section="docs-packs">Letter packs</a><a href="#docs/docs-exports" class="index-link" data-section="docs-exports">Exports</a><a href="#docs/docs-access" class="index-link" data-section="docs-access">Accessibility</a><a href="#docs/docs-faq" class="index-link" data-section="docs-faq">Questions</a></nav></div></aside>
   </main>
 
   <!-- Pricing -->
   <main class="library-shell tf-page" id="view-pricing" hidden>
     <div class="library-intro">
       <div class="intro-title-group"><h1 class="intro-title">Pricing</h1><p class="intro-meta" id="plan-status" role="status"></p></div>
-      <p class="intro-copy">Playing, embedding and PNG are free. Pro adds the files you hand to a client, a design tool or a video editor.</p>
+      <p class="intro-copy">Four letter packs, the tag and the studio are free. Pro adds eight more packs, moving words and the exports you hand to a client.</p>
     </div>
     <ul class="tf-plans" id="plans"></ul>
     <div class="tf-sections">
-      <section class="tf-section" id="pricing-compare"><div><h2>What you get</h2></div><table class="tf-table"><thead><tr><th scope="col">Feature</th><th scope="col">Free</th><th scope="col">Pro</th></tr></thead><tbody><tr><th scope="row">All motions, stickers and emoji</th><td>Yes</td><td>Yes</td></tr><tr><th scope="row">The &lt;type-fling&gt; tag</th><td>Yes</td><td>Yes</td></tr><tr><th scope="row">PNG and share links</th><td>Yes</td><td>Yes</td></tr><tr><th scope="row">SVG</th><td>–</td><td>Yes</td></tr><tr><th scope="row">Five-second video</th><td>–</td><td>Yes</td></tr><tr><th scope="row">React component</th><td>–</td><td>Yes</td></tr></tbody></table></section>
+      <section class="tf-section" id="pricing-compare"><div><h2>What you get</h2></div><table class="tf-table"><thead><tr><th scope="col">Feature</th><th scope="col">Free</th><th scope="col">Pro</th></tr></thead><tbody><tr><th scope="row">The &lt;type-fling&gt; tag</th><td>Yes</td><td>Yes</td></tr><tr><th scope="row">Googly, Marker, Pixel and Toy blocks packs</th><td>Yes</td><td>Yes</td></tr><tr><th scope="row">Eight more packs: Neon, Race track, Monster and others</th><td>–</td><td>Yes</td></tr><tr><th scope="row">Single letters as SVG and PNG</th><td>4 packs</td><td>12 packs</td></tr><tr><th scope="row">Words you write, as a still</th><td>4 packs</td><td>12 packs</td></tr><tr><th scope="row">Words you write, moving, in one SVG</th><td>–</td><td>Yes</td></tr><tr><th scope="row">The whole library in one ZIP</th><td>–</td><td>Yes</td></tr><tr><th scope="row">Studio: PNG, HTML and share links</th><td>Yes</td><td>Yes</td></tr><tr><th scope="row">Studio: SVG, React and five-second MP4</th><td>–</td><td>Yes</td></tr></tbody></table></section>
       <section class="tf-section" id="pricing-key"><div><h2>Have a key?</h2></div><form class="tf-describe" id="key-form"><label for="key-input">Licence key</label><input id="key-input" type="text" autocomplete="off" spellcheck="false" placeholder="Paste it from your receipt" /><button type="submit" class="collection-action">Activate</button></form><button type="button" class="collection-action" id="key-remove" hidden>Remove key from this browser</button><p id="key-message" role="status"></p></section>
       <section class="tf-section" id="pricing-faq"><div><h2>Questions</h2></div><div class="tf-faq"><details><summary>Do I need a card for the trial?<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary><p>No. It starts straight away in this browser and simply ends. You are never charged by the trial.</p></details><details><summary>How do I pay?<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary><p>Checkout is handled by Dodo Payments. Your card details never touch this site. Your key arrives with the receipt.</p></details><details><summary>What happens if I cancel?<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary><p>Pro exports lock when the paid period ends. Everything you already exported is yours to keep.</p></details></div></section>
     </div>
@@ -385,7 +432,7 @@
     </div>
     <div class="tf-sections">
       <section class="tf-section" id="sponsor-title"><div><h2>Title sponsor <span class="tf-price-pill" id="title-price"></span></h2><p>One spot. A single payment that does not renew.</p></div><ul class="tf-perks"><li>Your name and link on the home page</li><li>Your logo, link and one line on Docs and Library</li></ul><ul class="tf-slots is-single" id="title-slot"></ul></section>
-      <section class="tf-section" id="sponsor-pack"><div><h2>Collection sponsor <span class="tf-price-pill" id="pack-price"></span></h2><p>Your name at the top of one library collection.</p></div><ul class="tf-slots" id="pack-slots"></ul></section>
+      <section class="tf-section" id="sponsor-pack"><div><h2>Pack sponsor <span class="tf-price-pill" id="pack-price"></span></h2><p>Your name at the top of one letter pack.</p></div><ul class="tf-slots" id="pack-slots"></ul></section>
       <section class="tf-section" id="sponsor-faq"><div><h2>Questions</h2></div><div class="tf-faq"><details><summary>What do you need from me?<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary><p>A name, a link, one short line and a square logo. <a class="inline-action" data-contact href="#sponsor" target="_blank" rel="noopener">Send them here</a> after you pay.</p></details><details><summary>Can any product sponsor?<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary><p>It should be something designers or developers would be glad to find. If it is not a fit, you get your money back.</p></details></div></section>
     </div>
   </main>

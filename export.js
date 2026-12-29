@@ -305,15 +305,21 @@ export function recordKineticClip({
     }
 
     const snap0 = engine.getSnapshotData();
-    const w = Math.max(640, Math.round(snap0.width * 2));
-    const h = Math.max(360, Math.round(snap0.height * 2));
+    // 1280 wide and at least 16:9, which X and LinkedIn both accept. H.264 needs even sizes.
+    const w = 1280;
+    const scale = w / snap0.width;
+    const h = Math.max(720, Math.round((snap0.height * scale) / 2) * 2);
 
     const recCanvas = document.createElement("canvas");
     recCanvas.width = w;
     recCanvas.height = h;
     const ctx = recCanvas.getContext("2d");
 
+    // MP4 first: it plays everywhere and can be posted. WebM is for browsers that can't write MP4.
     const mimeTypes = [
+      "video/mp4;codecs=avc1.64002A",
+      "video/mp4;codecs=avc1.640028",
+      "video/mp4;codecs=avc1",
       "video/webm;codecs=vp9",
       "video/webm;codecs=vp8",
       "video/webm",
@@ -324,7 +330,7 @@ export function recordKineticClip({
     let recorder;
     try {
       recorder = mimeType
-        ? new MediaRecorder(stream, { mimeType, videoBitsPerSecond: 4_000_000 })
+        ? new MediaRecorder(stream, { mimeType, videoBitsPerSecond: 8_000_000 })
         : new MediaRecorder(stream);
     } catch {
       resolve({ ok: false, reason: "Unable to initialize video recorder" });
@@ -337,10 +343,15 @@ export function recordKineticClip({
     };
 
     recorder.onstop = () => {
-      const blob = new Blob(chunks, { type: mimeType || "video/webm" });
+      const type = (recorder.mimeType || mimeType || "video/webm").split(";")[0];
+      if (!chunks.length) {
+        resolve({ ok: false, reason: "The recorder returned no video" });
+        return;
+      }
+      const blob = new Blob(chunks, { type });
       const url = URL.createObjectURL(blob);
       const link = document.createElement("a");
-      link.download = "typefling-clip.webm";
+      link.download = `typefling-clip.${type === "video/mp4" ? "mp4" : "webm"}`;
       link.href = url;
       document.body.appendChild(link);
       link.click();
@@ -348,6 +359,12 @@ export function recordKineticClip({
       setTimeout(() => URL.revokeObjectURL(url), 15000);
       resolve({ ok: true, size: blob.size });
     };
+
+    const finish = () => {
+      if (recorder.state !== "inactive") recorder.stop();
+    };
+    // Animation frames pause in a hidden tab, so make sure the recording still ends.
+    setTimeout(finish, durationMs + 1000);
 
     recorder.start(100);
     const startAt = performance.now();
@@ -367,23 +384,22 @@ export function recordKineticClip({
 
       const snap = engine.getSnapshotData();
       ctx.save();
-      ctx.scale(2, 2);
+      ctx.scale(scale, scale);
+      const height = h / scale;
+      const padY = (height - snap.height) / 2;
       drawPosterFrame(
         ctx,
         snap.width,
-        snap.height,
-        snap,
+        height,
+        { ...snap, glyphs: snap.glyphs.map((g) => ({ ...g, homeY: g.homeY + padY })) },
         typeLayerEl,
         themeStyle,
         uppercase
       );
       ctx.restore();
 
-      if (elapsed < durationMs) {
-        requestAnimationFrame(frameLoop);
-      } else {
-        recorder.stop();
-      }
+      if (elapsed < durationMs) requestAnimationFrame(frameLoop);
+      else finish();
     }
 
     requestAnimationFrame(frameLoop);
