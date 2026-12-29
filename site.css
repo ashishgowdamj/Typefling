@@ -7,42 +7,45 @@ html { scrollbar-width: none; }
 
 /* Header */
 .site-header { height: 64px; }
-.header-inner { display: flex; max-width: none; gap: 30px; padding-inline: clamp(16px, 3.2vw, 44px); }
+.header-inner { max-width: none; gap: 20px; padding-inline: clamp(16px, 3.2vw, 44px); }
 .brand-link { font: 800 1.5rem/1 var(--font-display); letter-spacing: -0.055em; }
 .brand-wordmark i { display: inline-block; font-style: normal; transform: translate(0.05em, 0.05em) rotate(16deg); transform-origin: 20% 80%; transition: transform 380ms var(--ease-spring-soft); }
 .brand-link:hover i { transform: translate(0.16em, -0.2em) rotate(38deg); }
 .primary-nav { gap: 22px; }
 .nav-link, .nav-link:hover, .nav-link.is-active { padding: 6px 0; font: 600 0.9375rem/1.2 var(--font-display); letter-spacing: -0.015em; }
 .nav-link.is-active { box-shadow: inset 0 -3px 0 var(--nav-gold); }
-.header-actions { gap: 4px; margin-left: auto; }
+.header-actions { gap: 4px; }
 .github-pill, .github-pill:hover { height: 34px; padding: 0 8px; background: none; box-shadow: none; transform: none; color: inherit; font: 600 0.875rem var(--font-display); }
 .theme-icon-btn { border: 0; background: none; color: inherit; }
 
-/* Home: five posters, then the code */
+/* Home: a desk of stickers, four posters, then the code */
 html:not([data-route="library"]) .floating-dock-wrap { display: none !important; }
-html[data-route="home"] .site-header { position: absolute; inset: 0 0 auto; background: none; backdrop-filter: none; -webkit-backdrop-filter: none; color: #1f0800; }
-html[data-route="home"] .site-header :is(.brand-link, .nav-link, .theme-icon-btn, .github-pill) { color: #1f0800; }
-.tf-poster, .tf-band { background: var(--sheet); color: var(--mark); }
-.tf-poster { --sheet: #ff5a26; --mark: #1f0800; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; height: 100svh; min-height: 540px; padding: 92px clamp(16px, 3.2vw, 44px) 26px; overflow: hidden; }
-.tf-poster-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 40px; }
-.tf-poster h1 { margin: 0; font: 700 clamp(1.5rem, 2.5vw, 2.25rem)/1.1 var(--font-display); letter-spacing: -0.04em; }
-.tf-poster-top p { max-width: 34ch; margin: 0; font-size: 1rem; line-height: 1.45; }
-.tf-big { display: grid; place-items: center; min-height: 0; min-width: 0; }
-.tf-big type-fling { font-family: var(--font-display); font-weight: 800; font-size: 24vw; line-height: 1; letter-spacing: -0.065em; white-space: nowrap; }
-.tf-poster-foot { display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: 24px; }
-.tf-poster-foot form { display: grid; justify-self: start; gap: 2px; }
-.tf-poster-foot label { font-size: 0.875rem; font-weight: 500; }
-.tf-poster-foot input { width: min(300px, 100%); padding: 2px 0 5px; border: 0; border-bottom: 3px solid currentColor; border-radius: 0; background: none; color: inherit; font: 700 1.5rem/1.2 var(--font-display); letter-spacing: -0.035em; outline: none; }
-.tf-poster-foot input::placeholder { color: inherit; opacity: 0.5; }
-.tf-poster-foot input:focus { border-color: #fff; }
-.tf-supported { display: flex; align-items: center; gap: 6px; margin: 0; padding-bottom: 12px; font-size: 0.9375rem; }
-.tf-supported .tf-sponsor-link { gap: 4px; color: inherit; }
+:root { --desk: #cfe6ff; --desk-ink: #10203a; --desk-soft: #33486a; --desk-chip: #b7d6f8; }
+html[data-ui-mode="dark"] { --desk: #0c1322; --desk-ink: #eaf2ff; --desk-soft: #a4b4cd; --desk-chip: #1c2840; }
+html[data-route="home"] .site-header { position: absolute; inset: 0 0 auto; background: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
+html[data-route="home"] .site-header :is(.brand-link, .nav-link, .theme-icon-btn, .github-pill) { color: var(--desk-ink); }
+.tf-desk { position: relative; height: 100svh; min-height: 620px; overflow: hidden; background: var(--desk); color: var(--desk-ink); }
+.tf-desk-field { position: absolute; inset: 0; }
+.tf-piece { position: absolute; top: 0; left: 0; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+.tf-piece:active { cursor: grabbing; }
+.tf-piece svg { display: block; width: 100%; height: 100%; }
+.tf-desk-mid { position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; gap: 20px; padding: 64px 16px 20px; text-align: center; pointer-events: none; }
+.tf-desk-mid :is(a, button, type-fling) { pointer-events: auto; }
+.tf-desk h1 { display: grid; justify-items: center; margin: 0; font: 800 clamp(3.5rem, min(11.5vw, 20svh), 11rem)/0.92 var(--font-display); letter-spacing: -0.055em; white-space: nowrap; }
+.tf-desk-line { max-width: 42ch; margin: 0; color: var(--desk-soft); font-size: 1.0938rem; line-height: 1.5; text-wrap: balance; }
+.tf-desk-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; padding-top: 4px; }
+.tf-supported { display: flex; align-items: center; gap: 6px; margin: 0; color: var(--desk-soft); font-size: 0.9375rem; }
+.tf-supported .tf-sponsor-link { gap: 4px; color: var(--desk-ink); }
 .tf-supported .tf-sponsor-link strong { font: 700 1rem var(--font-display); letter-spacing: -0.02em; text-decoration: underline 2px; text-underline-offset: 4px; }
 .tf-supported .tf-sponsor-link span { display: none; }
-.tf-go { justify-self: end; padding: 14px 22px; border-radius: 12px; background: var(--mark); color: var(--sheet); font: 700 1.0625rem/1.2 var(--font-display); letter-spacing: -0.02em; text-decoration: none; transition: transform 200ms var(--ease-spring-soft); }
-.tf-go:hover { transform: rotate(-2deg) scale(1.04); }
+.tf-go, .tf-tag { display: inline-flex; align-items: center; gap: 12px; min-height: 50px; padding: 0 22px; border: 0; border-radius: 12px; font: 700 1.0625rem/1.2 var(--font-display); letter-spacing: -0.02em; text-decoration: none; cursor: pointer; transition: transform 200ms var(--ease-spring-soft); }
+.tf-go { background: var(--desk-ink); color: var(--desk); }
+.tf-tag { padding-right: 16px; background: var(--desk-chip); color: var(--desk-ink); }
+.tf-tag code { font: 600 0.9375rem var(--font-code); letter-spacing: 0; }
+:is(.tf-go, .tf-tag):hover { transform: translateY(-2px); }
 .tf-home :focus-visible { outline-color: currentColor; }
 
+.tf-band { background: var(--sheet); color: var(--mark); }
 .tf-bands { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .tf-band { display: grid; grid-template-rows: minmax(0, 1fr) auto; height: clamp(300px, 50vw, 60svh); padding: 22px clamp(16px, 3.2vw, 44px); overflow: hidden; }
 .tf-band type-fling { place-self: center; font: 800 clamp(4.5rem, 13vw, 13rem)/1 var(--font-display); letter-spacing: -0.06em; white-space: nowrap; }
@@ -191,12 +194,9 @@ html[data-ui-mode="dark"] .tf-tray { --k: #d8a6ff; --s: #7ee787; --t: #79c0ff; -
 @media (max-width: 1100px) { .page-index { display: none; } }
 @media (max-width: 640px) {
   .site-header { height: auto; }
-  .header-inner { flex-wrap: wrap; gap: 0 20px; padding: 8px 16px 6px; }
-  .primary-nav { order: 3; flex: 1 0 100%; justify-content: flex-start; gap: 20px; padding: 0; border: 0; }
-  .tf-poster { padding-top: 112px; }
-  .tf-poster-foot { grid-template-columns: minmax(0, 1fr) auto; gap: 18px 14px; }
-  .tf-poster-foot .tf-supported { grid-column: 1 / -1; grid-row: 2; padding: 0; }
-  .tf-go { padding: 13px 16px; font-size: 1rem; }
+  .header-inner { grid-template-columns: 1fr auto; gap: 0 20px; padding: 8px 16px 6px; }
+  .primary-nav { grid-row: 2; grid-column: 1 / -1; gap: 22px; padding: 0; border: 0; }
+  .tf-desk-mid { padding-top: 90px; }
   .tf-bands, .tf-own { grid-template-columns: minmax(0, 1fr); }
   .tf-band { height: 300px; }
   .tf-plans { grid-template-columns: minmax(0, 1fr); }

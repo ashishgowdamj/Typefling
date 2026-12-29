@@ -32,7 +32,7 @@ The trial and the Pro check run in the browser, so a determined developer can ge
 ## Files
 
 - `typefling.js`: the `<type-fling>` tag
-- `home.js`: the big word on the home page
+- `home.js`: the home page stickers you can throw
 - `art.js`: stickers and emoji
 - `pages.js`, `pro.js`: docs, pricing and sponsors; trial and licence keys
 - `app.js`, `physics.js`, `export.js`, `specimens.js`: the library

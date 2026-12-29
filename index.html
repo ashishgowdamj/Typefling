@@ -10,14 +10,14 @@
   <meta property="og:title" content="Typefling: type people can grab" />
   <meta property="og:description" content="Type that springs, waves and falls when you touch it. Play in the library, then add it to any page with one tag." />
   <meta property="og:url" content="https://typefling.vortexlane.in" />
-  <meta property="og:image" content="https://typefling.vortexlane.in/og-image.png?v=3" />
+  <meta property="og:image" content="https://typefling.vortexlane.in/og-image.png?v=4" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="The word fling in giant dark letters on orange-red, with the g flying off" />
+  <meta property="og:image:alt" content="Make type misbehave, in big letters surrounded by colourful stickers" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Typefling: type people can grab" />
   <meta name="twitter:description" content="Type that springs, waves and falls when you touch it. Play in the library, then add it to any page with one tag." />
-  <meta name="twitter:image" content="https://typefling.vortexlane.in/og-image.png?v=3" />
+  <meta name="twitter:image" content="https://typefling.vortexlane.in/og-image.png?v=4" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -114,19 +114,17 @@
 
   <!-- Home -->
   <main class="tf-home" id="view-home">
-    <section class="tf-poster">
-      <div class="tf-poster-top">
-        <h1>Type you can grab.</h1>
-        <p>Pull a letter and let go. It springs back, on this page and on yours.</p>
-      </div>
-      <div class="tf-big" id="big-word"><type-fling text="fling" k="190" c="9"></type-fling></div>
-      <div class="tf-poster-foot">
-        <form id="big-form">
-          <label for="big-input">Type your own</label>
-          <input id="big-input" type="text" maxlength="14" placeholder="fling" autocomplete="off" autocapitalize="off" spellcheck="false" />
-        </form>
+    <section class="tf-desk">
+      <div class="tf-desk-field" id="desk-field" aria-hidden="true"></div>
+      <div class="tf-desk-mid">
         <p class="tf-supported" data-sponsor="title"><span>Supported by</span></p>
-        <a class="tf-go" href="#library">Open the library</a>
+        <h1 aria-label="Make type misbehave"><type-fling text="Make type"></type-fling><type-fling text="misbehave"></type-fling></h1>
+        <p class="tf-desk-line">Fling the letters. Move the stickers. Then put it on your own site with one tag.</p>
+        <div class="tf-desk-row">
+          <a class="tf-go" href="#library">Open the library</a>
+          <button class="tf-tag" id="desk-copy" type="button" aria-label="Copy the embed code"><code>&lt;type-fling&gt;</code><span class="tf-copy-icon"><svg class="tf-sheets" viewBox="0 0 18 18" fill="none"><rect x="6" y="6" width="9" height="9" rx="1.750"/><path d="M11.500 3.750A1.750 1.750 0 009.750 2H4a2 2 0 00-2 2v5.750a1.750 1.750 0 001.750 1.750"/></svg><svg class="tf-tick" viewBox="0 0 18 18" fill="none"><path d="M4 9.250l3.250 3.250L14 5.750"/></svg></span></button>
+        </div>
+        <p class="sr-only" id="desk-status" role="status"></p>
       </div>
     </section>
 
