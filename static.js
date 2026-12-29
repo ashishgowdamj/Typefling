@@ -1,5 +1,7 @@
 /** Theme, stars and copy buttons for the pack, blog and changelog pages. */
 import { tray } from "./pages.js";
+import { countView } from "./count.js";
+import { showStars } from "./stars.js";
 
 const root = document.documentElement, toggle = document.getElementById("ui-mode-toggle");
 const setMode = (mode, keep) => {
@@ -12,3 +14,6 @@ const setMode = (mode, keep) => {
 setMode(root.dataset.uiMode);
 toggle.addEventListener("click", () => setMode(root.dataset.uiMode === "dark" ? "light" : "dark", true));
 document.querySelectorAll("[data-code]").forEach((el) => tray(el, el.textContent, el.dataset.lang));
+showStars();
+// The 404 page answers for any address, so it is counted as one page.
+countView(document.querySelector("link[rel=canonical]") ? location.pathname : "/404");

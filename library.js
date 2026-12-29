@@ -68,7 +68,7 @@ export function initLibrary({ withPro }) {
   $("#pack-list").innerHTML = PACKS.map((p) => `<section class="tf-pack" id="pack-${p.id}">
     <div class="tf-pack-head"><h2><a href="/packs/${p.id}/">${p.name}</a></h2><span>${CHARS.length} characters</span>${proTag(p)}<button type="button" class="collection-action" data-zip="${p.id}">${DOWN}Download ZIP</button></div>
     <div class="tf-pack-about"><p>${p.about}</p><div class="tf-pack-trio" aria-hidden="true">${["A", "B", "C"].map((c) => `<img alt="" width="46" height="46" src="${uri(letterSvg(p.id, c, { ...look, animated: false }))}">`).join("")}</div></div>
-    ${SPONSOR_SPOTS.some((s) => s.id === p.id) ? `<div class="tf-sponsor-row"><span>Sponsor</span>${sponsorLine(p.id)}</div>` : ""}
+    ${SPONSOR_SPOTS.find((s) => s.id === p.id)?.sponsor ? `<div class="tf-sponsor-row"><span>Sponsor</span>${sponsorLine(p.id)}</div>` : ""}
     <div class="tf-letters" data-pack="${p.id}">${CHARS.slice(0, FIRST).map((c) => cell(p, c)).join("")}</div>
     <button type="button" class="tf-more" data-more="${p.id}">Show all ${CHARS.length}</button>
   </section>`).join("");

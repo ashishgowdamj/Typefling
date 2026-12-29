@@ -59,8 +59,9 @@ export const POLICIES = [
     path: "/privacy/", title: "Privacy policy", about: "What Typefling collects, which is very little, and who else is involved.",
     sections: [
       { h: "The short version", ul: [
-        "No accounts, no ads, and no tracking or analytics.",
+        "No accounts, no ads, and nothing that follows you between websites.",
         "What you type and make in the library and studio stays on your device.",
+        "We count visits without cookies, so we know which pages people use.",
         "We set no cookies. We keep a few settings in your browser so the site works.",
         "We never sell your data.",
       ] },
@@ -69,10 +70,11 @@ export const POLICIES = [
         "Whether you chose light or dark mode.",
         "When you started a free trial.",
         "Your licence key, if you added one, with its activation ID and when it was last checked.",
-        "Whether you stopped the seasonal animation, until you close the tab.",
+        "Whether you stopped the seasonal animation, and the last GitHub star count, until you close the tab.",
       ] },
       { h: "What leaves your browser", ul: [
         "Visiting the site: like every website, our host receives your IP address, browser type and the page you asked for, and may keep them in logs for security and to run the service.",
+        "Visit counts: Vercel Web Analytics records which page was opened, the site you came from, and your country, browser and device type. It uses no cookies and doesn't build a profile of you. We leave out anything after the page address, so your words, share links and licence keys are never included.",
         "Using our code on another site: when a page loads the Typefling script or an image link, our host receives the same details for that page's visitors.",
         "Image links: the word or name is part of the address, so it can appear in those logs. Don't put private names in them. The tags and React package draw names in the browser or on your own server instead.",
         "Share links: your phrase and settings are part of the address, so anyone with the link can see them.",
@@ -80,7 +82,7 @@ export const POLICIES = [
       ] },
       { h: "When you buy or write to us", p: [`${dodo} collects your name, email, billing details and payment details to take the payment. We can see your name, email, country and what you bought, so we can help you and keep accounts. We can't see your full card number.`, "If you email us, we keep the conversation so we can answer you. If you write on GitHub instead, your message is public."] },
       { h: "Other companies involved", ul: [
-        "Vercel hosts the site.",
+        "Vercel hosts the site and counts visits.",
         "Google Fonts supplies the typefaces, so Google receives your IP address when they load.",
         "GitHub supplies the star count in the header and hosts our code and public messages.",
         "Dodo Payments handles payments and licence keys.",
@@ -91,7 +93,7 @@ export const POLICIES = [
       { h: "How long we keep it", p: ["Purchase records are kept for as long as tax law requires. Support emails are kept for up to 2 years. Server logs are kept by our host for a short time under its own policy."] },
       { h: "Your choices", p: [`You can ask for a copy of what we hold about you, or ask us to correct or delete it, by writing to ${mail}. We reply within 30 days. We may have to keep some purchase records by law. If you are unhappy with our answer, you can complain to the data protection authority where you live.`] },
       { h: "Children", p: ["Anyone can play with Typefling, but purchases are for adults. We don't knowingly collect children's details. If you think a child has sent us some, tell us and we will delete them."] },
-      { h: "Changes", p: ["If this policy changes, we will update the date at the top. If we ever add analytics, we will say so here first."] },
+      { h: "Changes", p: ["If this policy changes, we will update the date at the top. If we ever collect more than this page describes, we will say so here first."] },
     ],
   },
 ];

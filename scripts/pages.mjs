@@ -23,7 +23,7 @@ const HEADER = fix(cut('<header class="site-header"', "</header>")), FOOTER = fi
 const THEME = cut("<script>\n    (function ()", "</script>"), FONTS = home.match(/<link\s+href="https:\/\/fonts[\s\S]*?\/>/)[0], SHARE = home.match(/content="([^"]*og-image[^"]*)"/)[1];
 
 const urls = ["/"];
-function page(path, { title, about, main, list = true, extra = "" }) {
+function page(path, { title, about, main, list = true, extra = "", nav = "" }) {
   if (list) urls.push(path);
   write(path.endsWith("/") ? `${path.slice(1)}index.html` : path.slice(1), `<!DOCTYPE html>
 <html lang="en" data-theme="paper" data-ui-mode="light" data-route="page">
@@ -46,7 +46,7 @@ function page(path, { title, about, main, list = true, extra = "" }) {
   ${THEME}${extra}
 </head>
 <body>
-  ${HEADER}
+  ${nav ? HEADER.replace(`class="nav-link" data-nav="${nav}"`, `class="nav-link is-active" aria-current="page" data-nav="${nav}"`) : HEADER}
   <main class="library-shell tf-page">
 ${main}
   </main>
@@ -66,7 +66,7 @@ for (const p of PACKS) {
   const snippets = p.pro
     ? `<p>${p.name} is part of <a class="inline-action" href="/#pricing">Pro</a>. Download the pack from the library, then use each file like any image.</p>${tray("HTML", `<img src="${p.id}/animated/a.svg" alt="A" width="96" height="96">`)}`
     : `<p>Use it through a link, a tag or the React package.</p>${tray("HTML", `<img src="${SITE_URL}/api/letter?text=A&pack=${p.id}" alt="A" width="96" height="96">`)}${tray("HTML", `<script type="module" src="${SITE_URL}/letters.js"></script>\n<type-word text="Hello" pack="${p.id}" size="80"></type-word>`)}${tray("React", `import { Word } from "typefling";\n\n<Word text="Hello" pack="${p.id}" size={80} />`)}`;
-  page(`/packs/${p.id}/`, { title: `${p.name} letters, animated SVG`, about: `${p.about} ${CHARS.length} characters as animated and still SVG files.`, main: `${intro(["/#library", "Library"], p.name, `${CHARS.length} characters <i>·</i> animated &amp; still <i>·</i> ${p.pro ? "Pro" : "Free"}`, p.about)}
+  page(`/packs/${p.id}/`, { nav: "library", title: `${p.name} letters, animated SVG`, about: `${p.about} ${CHARS.length} characters as animated and still SVG files.`, main: `${intro(["/#library", "Library"], p.name, `${CHARS.length} characters <i>·</i> animated &amp; still <i>·</i> ${p.pro ? "Pro" : "Free"}`, p.about)}
     <div class="tf-maker-actions" style="margin-top:20px"><a class="tf-btn is-primary" href="/#library/pack-${p.id}">Download from the library</a></div>
     <div class="tf-sections">
       <section class="tf-section"><div><h2>Characters</h2></div>${sponsor ? `<div class="tf-sponsor-row"><span>Sponsor</span><a class="tf-sponsor-link" href="${esc(sponsor.url)}" target="_blank" rel="noopener sponsored">${sponsor.logo ? `<img src="${esc(sponsor.logo)}" alt="" width="22" height="22">` : ""}<strong>${esc(sponsor.name)}</strong><span>${esc(sponsor.tagline || "")}</span></a></div>` : ""}<div class="tf-static">${CHARS.map((c) => `<figure><img loading="lazy" width="68" height="68" alt="${p.name} ${charName(c)}" src="${uri(letterSvg(p.id, c))}"><figcaption>${esc(c)}</figcaption></figure>`).join("")}</div></section>
@@ -77,12 +77,12 @@ for (const p of PACKS) {
 
 /* Blog and changelog */
 const block = (b) => (b.p ? `<p>${b.p}</p>` : b.h ? `<h2>${esc(b.h)}</h2>` : b.ul ? `<ul>${b.ul.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>` : tray(b.lang, b.code));
-page("/blog/", { title: "Blog", about: "Short guides to lettering, motion and SVG.", main: `${intro(null, "Blog", "", "Short guides to lettering, motion and SVG.")}
+page("/blog/", { title: "Blog", about: "Short guides to lettering, motion and SVG.", main: `${intro(null, "Blog", `${POSTS.length} guides`, "Short guides to lettering, motion and SVG.")}
     <ul class="tf-posts">${POSTS.map((o) => `<li><a href="/blog/${o.slug}/">${esc(o.title)}</a><p>${day(o.date)} · ${o.minutes} min read</p><p>${esc(o.about)}</p></li>`).join("")}</ul>` });
 for (const o of POSTS) page(`/blog/${o.slug}/`, { title: o.title, about: o.about,
   extra: `\n  <script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "BlogPosting", headline: o.title, description: o.about, datePublished: o.date, url: `${SITE_URL}/blog/${o.slug}/` })}</script>`,
   main: `${intro(["/blog/", "Blog"], o.title, `${day(o.date)} <i>·</i> ${o.minutes} min read`, o.about)}\n    <article class="tf-post" style="margin-top:36px">${o.body.map(block).join("\n")}</article>` });
-page("/changelog/", { title: "Changelog", about: "What is new in Typefling.", main: `${intro(null, "Changelog", "", "What is new in Typefling.")}
+page("/changelog/", { title: "Changelog", about: "What is new in Typefling.", main: `${intro(null, "Changelog", `Last updated ${day(CHANGES[0].date)}`, "What is new in Typefling.")}
     <article class="tf-post" style="margin-top:20px">${CHANGES.map((c) => `<h2>${esc(c.title)}</h2><p>${day(c.date)}</p><ul>${c.items.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>`).join("\n")}</article>` });
 /* Terms, refunds and privacy */
 for (const o of POLICIES) page(o.path, { title: o.title, about: o.about, main: `${intro(null, o.title, `Last updated ${day(LEGAL.updated)}`, o.about)}

@@ -1,5 +1,7 @@
 import { SpringEngine } from "./physics.js";
 import { TactileSound } from "./sound.js";
+import { countView } from "./count.js";
+import { showStars } from "./stars.js";
 import { parsePromptToScene } from "./prompt-engine.js";
 import {
   encodeSceneUrl,
@@ -68,8 +70,6 @@ const promptForm = document.getElementById("prompt-form");
 const promptInput = document.getElementById("prompt-input");
 const tuneToggle = document.getElementById("tune-toggle");
 const tunePopover = document.getElementById("tune-popover");
-const githubLink = document.getElementById("github-link");
-const githubStarsEl = document.getElementById("github-stars");
 
 const MAX_CHARS = 40;
 
@@ -621,21 +621,29 @@ function setRoute(hash, { initial = false } = {}) {
   const route = inStudio ? "studio" : VIEWS[name] ? name : "home";
   const target = document.getElementById(name === "shortcuts" ? "shortcuts" : section || "");
   const changed = initial || state.route !== route;
-  state.route = route;
-  document.documentElement.dataset.route = route;
-  document.title = TITLES[route];
-  for (const [r, el] of Object.entries(VIEWS)) el.hidden = r !== route;
-  document.querySelectorAll("[data-nav]").forEach((el) => {
-    const active = el.dataset.nav === route;
-    el.classList.toggle("is-active", active);
-    if (active) el.setAttribute("aria-current", "page");
-    else el.removeAttribute("aria-current");
-  });
-  requestAnimationFrame(() => {
+  if (!changed) {
+    if (target) target.scrollIntoView({ behavior: engine.reducedMotion ? "instant" : "smooth" });
+    return;
+  }
+  const swap = () => {
+    state.route = route;
+    document.documentElement.dataset.route = route;
+    document.title = TITLES[route];
+    for (const [r, el] of Object.entries(VIEWS)) el.hidden = r !== route;
+    document.querySelectorAll("[data-nav]").forEach((el) => {
+      const active = el.dataset.nav === route;
+      el.classList.toggle("is-active", active);
+      if (active) el.setAttribute("aria-current", "page");
+      else el.removeAttribute("aria-current");
+    });
     engine.resizeCanvas();
-    if (target) target.scrollIntoView({ behavior: changed || engine.reducedMotion ? "instant" : "smooth" });
-    else if (changed) window.scrollTo({ top: 0, behavior: "instant" });
-  });
+    if (target) target.scrollIntoView({ behavior: "instant" });
+    else window.scrollTo({ top: 0, behavior: "instant" });
+  };
+  countView(route === "home" ? "/" : `/${route}`);
+  if (initial) { swap(); requestAnimationFrame(() => { engine.resizeCanvas(); if (target) target.scrollIntoView({ behavior: "instant" }); }); }
+  else if (document.startViewTransition && !engine.reducedMotion && !document.hidden) document.startViewTransition(swap).finished.catch(() => {});
+  else swap();
 }
 window.addEventListener("hashchange", () => setRoute(location.hash));
 
@@ -1062,64 +1070,8 @@ if (document.fonts && document.fonts.ready) {
 }
 
 // Live GitHub star count (unauthenticated public API, 5m stale window, truthful fallback)
-const GITHUB_REPO_API = "https://api.github.com/repos/ashishgowdamj/Typefling";
-const STAR_REFRESH_MS = 5 * 60 * 1000;
-let lastStarFetchAt = 0;
-let starFetchInFlight = false;
 
-function formatStarCount(count) {
-  if (count >= 1000) {
-    return `${(count / 1000).toFixed(1).replace(/\.0$/, "")}k`;
-  }
-  return String(count);
-}
-
-async function refreshGithubStars({ force = false } = {}) {
-  if (!githubStarsEl || !githubLink || starFetchInFlight) return;
-  const now = Date.now();
-  if (!force && lastStarFetchAt > 0 && now - lastStarFetchAt < STAR_REFRESH_MS) {
-    return;
-  }
-
-  starFetchInFlight = true;
-  try {
-    const res = await fetch(GITHUB_REPO_API, {
-      cache: "no-store",
-      headers: { Accept: "application/vnd.github+json" },
-    });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const data = await res.json();
-    if (typeof data.stargazers_count === "number") {
-      const formatted = formatStarCount(data.stargazers_count);
-      githubStarsEl.textContent = formatted;
-      githubLink.setAttribute(
-        "aria-label",
-        `View Typefling on GitHub (${data.stargazers_count} stars)`
-      );
-      return;
-    }
-    throw new Error("Missing stargazers_count");
-  } catch {
-    githubStarsEl.textContent = "GitHub";
-    githubLink.setAttribute("aria-label", "View Typefling on GitHub");
-  } finally {
-    lastStarFetchAt = Date.now();
-    starFetchInFlight = false;
-  }
-}
-
-refreshGithubStars({ force: true });
-setInterval(() => {
-  if (document.visibilityState === "visible") {
-    refreshGithubStars();
-  }
-}, STAR_REFRESH_MS);
-
-document.addEventListener("visibilitychange", () => {
-  if (document.visibilityState === "visible") {
-    refreshGithubStars();
-  }
-});
+showStars();
 
 // Initialize
 renderGallery();

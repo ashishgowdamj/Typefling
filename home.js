@@ -104,7 +104,12 @@ export function initHome() {
       W = w; H = h; held = null; bodies = [];
       field.replaceChildren();
       const all = [...STICKER_ITEMS, ...EMOJI_ITEMS, ...FESTIVE_ITEMS], pick = FESTIVE ? FESTIVE_PICK : PICK, size = narrow ? 29 : Math.max(38, Math.min(56, w / 25));
-      (narrow ? NARROW : WIDE).forEach(([x, y], i) => add(all.find((s) => s.id === pick[i]), x * W, y * H, size * (0.92 + (i % 3) * 0.1), i));
+      // On a phone the buttons can sit side by side, so keep the lower stickers clear of them.
+      const row = document.querySelector(".tf-desk-row").getBoundingClientRect(), clear = narrow ? row.bottom - field.getBoundingClientRect().top + 10 : 0;
+      (narrow ? NARROW : WIDE).forEach(([x, y], i) => {
+        const r = size * (0.92 + (i % 3) * 0.1);
+        add(all.find((s) => s.id === pick[i]), x * W, narrow && y > 0.5 ? Math.max(y * H, clear + r) : y * H, r, i);
+      });
     } else {
       for (const b of bodies) { b.x *= w / W; b.y *= h / H; }
       W = w; H = h;

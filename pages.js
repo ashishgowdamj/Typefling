@@ -1,11 +1,21 @@
 /** Docs, Pricing and Sponsor pages. */
-import { CONTACT_URL, LINKS, PLANS, QUOTES, REPO_URL, USED_BY, SITE_URL, SPONSOR_SPOTS, TRIAL_DAYS } from "./config.js";
+import { CONTACT_URL, LEGAL, LINKS, PAYMENTS, PLANS, QUOTES, REPO_URL, USED_BY, SITE_URL, SPONSOR_SPOTS, STATS, TRIAL_DAYS } from "./config.js";
+import { PACKS, letterSvg } from "./packs.js";
 import { access, activate, checkoutLink, onAccessChange, removeLicense, startTrial } from "./pro.js";
 
 const $ = (s, root = document) => root.querySelector(s);
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const ARROW = '<svg class="tf-arrow" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3.500 8.500l5-5M4.250 3.500H8.500v4.250" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 export const COPY_ICON = '<span class="tf-copy-icon"><svg class="tf-sheets" viewBox="0 0 18 18" fill="none"><rect x="6" y="6" width="9" height="9" rx="1.750"/><path d="M11.500 3.750A1.750 1.750 0 009.750 2H4a2 2 0 00-2 2v5.750a1.750 1.750 0 001.750 1.750"/></svg><svg class="tf-tick" viewBox="0 0 18 18" fill="none"><path d="M4 9.250l3.250 3.250L14 5.750"/></svg></span>';
+
+/** Real numbers only: the block stays hidden until STATS is filled in. */
+function renderStats() {
+  $("#sponsor-stats").hidden = !STATS;
+  if (!STATS) return;
+  const n = (x) => Number(x).toLocaleString("en-US");
+  $("#stats-dates").textContent = `${STATS.from} – ${STATS.to}`;
+  $("#stats-list").innerHTML = [[n(STATS.visitors), "Visitors"], [n(STATS.views), "Page views"], [n(STATS.countries), "Countries"]].map(([a, b]) => `<div><dt>${b}</dt><dd>${a}</dd></div>`).join("");
+}
 
 export const askLink = (prompt) => `https://chatgpt.com/?q=${encodeURIComponent(prompt)}`;
 
@@ -105,6 +115,8 @@ function renderPlans() {
       ${a.kind === "license" ? '<button class="tf-btn" type="button" disabled>Active</button>' : trial || buyButton("pro", true)}
       ${trial && checkoutLink(pro.checkoutUrl) ? buyButton("pro") : ""}</li>
     <li class="tf-plan"><h2>${life.name}</h2><p class="tf-price"><strong>${life.price}</strong> ${life.per}</p><p>Pro, paid once and kept.</p>${buyButton("lifetime")}</li>`;
+  // Keys can only be checked once a business ID is set, so the box waits until then.
+  $("#pricing-key").hidden = !PAYMENTS.businessId && a.kind !== "license";
   $("#key-form").hidden = a.kind === "license";
   $("#key-remove").hidden = a.kind !== "license";
 }
@@ -136,17 +148,21 @@ const safeUrl = (u) => (/^https?:\/\//.test(u || "") ? u : "#sponsor");
 export function sponsorLine(id) {
   const spot = SPONSOR_SPOTS.find((s) => s.id === id);
   const s = spot?.sponsor;
-  if (!s) return `<a class="tf-sponsor-open" href="#sponsor">Your brand here</a>`;
+  if (!s) return "";
   return `<a class="tf-sponsor-link" href="${esc(safeUrl(s.url))}" target="_blank" rel="noopener sponsored">${s.logo ? `<img src="${esc(s.logo)}" alt="" width="22" height="22">` : ""}<strong>${esc(s.name)}</strong>${s.tagline ? `<span>${esc(s.tagline)}</span>` : ""}${ARROW}</a>`;
 }
 
 function initSponsor() {
+  renderStats();
   document.querySelectorAll("[data-sponsor]").forEach((el) => { el.insertAdjacentHTML("beforeend", sponsorLine(el.dataset.sponsor)); });
+  const mailto = (subject) => `mailto:${LEGAL.email}?subject=${encodeURIComponent(subject)}`;
   const slot = (s) => {
-    const url = checkoutLink(s.checkoutUrl);
-    const label = s.sponsor ? `${s.sponsor.logo ? `<img src="${esc(s.sponsor.logo)}" alt="" width="36" height="36">` : ""}<strong>${esc(s.sponsor.name)}</strong><small>Booked</small>` : `<strong>${esc(s.label)}</strong><small>${url ? `Book for ${s.price} / ${s.per}` : `${s.price} / ${s.per} · ask`}</small>`;
-    const href = s.sponsor ? safeUrl(s.sponsor.url) : url || `${CONTACT_URL}?title=${encodeURIComponent(`Sponsor: ${s.label}`)}`;
-    return `<li><a class="tf-slot ${s.sponsor ? "is-booked" : ""}" href="${esc(href)}" target="_blank" rel="noopener">${label}</a></li>`;
+    if (s.sponsor) {
+      const b = s.sponsor;
+      return `<li><p class="tf-slot-note">Currently sponsored by</p><a class="tf-slot is-booked" href="${esc(safeUrl(b.url))}" target="_blank" rel="noopener sponsored">${b.logo ? `<img src="${esc(b.logo)}" alt="" width="36" height="36">` : ""}<strong>${esc(b.name)}</strong>${b.tagline ? `<small>${esc(b.tagline)}</small>` : ""}</a></li>`;
+    }
+    const url = checkoutLink(s.checkoutUrl), art = PACKS.find((p) => p.id === s.id);
+    return `<li><a class="tf-slot" href="${esc(url || mailto(`Sponsor Typefling: ${s.label}`))}"${url ? ' target="_blank" rel="noopener"' : ""}>${art ? `<img src="data:image/svg+xml,${encodeURIComponent(letterSvg(art.id, "A", { animated: false }))}" alt="" width="44" height="44">` : ""}<strong>+ Sponsor ${art ? esc(s.label) : "the header"}</strong></a></li>`;
   };
   const [title, navbar, ...rest] = SPONSOR_SPOTS;
   $("#navbar-price").innerHTML = `<strong>${navbar.price}</strong> / ${navbar.per}`;
@@ -170,7 +186,7 @@ function initSponsor() {
   $("#pack-price").innerHTML = `<strong>${rest[0].price}</strong> / ${rest[0].per}`;
   $("#title-slot").innerHTML = slot(title);
   $("#pack-slots").innerHTML = rest.map(slot).join("");
-  document.querySelectorAll("[data-contact]").forEach((a) => { a.href = CONTACT_URL; });
+  document.querySelectorAll("[data-contact]").forEach((a) => { a.href = mailto("Sponsoring Typefling"); a.removeAttribute("target"); });
 }
 
 export function initPages() {
