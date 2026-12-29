@@ -1,11 +1,15 @@
 /**
  * Holiday dressing for the home page: snow, fairy lights and seasonal stickers.
  * Runs from 1 December to 6 January, then takes itself down.
- * Add ?festive=on or ?festive=off to the address to preview either look.
+ * On 31 December and 1 January it adds fireworks and a countdown.
+ * Preview with ?festive=on, ?festive=newyear or ?festive=off in the address.
  */
 const forced = new URLSearchParams(location.search).get("festive");
 const today = new Date(), month = today.getMonth();
-export const FESTIVE = forced === "on" || (forced !== "off" && (month === 11 || (month === 0 && today.getDate() <= 6)));
+export const NEW_YEAR = forced === "newyear" || (!forced && ((month === 11 && today.getDate() === 31) || (month === 0 && today.getDate() === 1)));
+/** The year being welcomed. */
+const YEAR = today.getFullYear() + (month > 5 ? 1 : 0);
+export const FESTIVE = NEW_YEAR || forced === "on" || (forced !== "off" && (month === 11 || (month === 0 && today.getDate() <= 6)));
 
 const INK = "#1b1a1c";
 const svg = (body) => `<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none">${body}</svg>`;
@@ -25,16 +29,22 @@ export const FESTIVE_ITEMS = [
   { id: "x-ginger", svg: svg(`<path d="M32 27v18M14 32h36M32 43L20 57M32 43l12 14" stroke="#b8733a" stroke-width="13" stroke-linecap="round"/><circle cx="32" cy="17" r="14" fill="#b8733a"/><path d="M11 28v8M53 28v8M16 53l7 6M48 53l-7 6" stroke="#fff" stroke-width="2.400" stroke-linecap="round"/>${eyes(15, 27, 37, 2.2)}<path d="M26 20q6 6 12 0" stroke="#fff" stroke-width="2.400" stroke-linecap="round"/><circle cx="32" cy="33" r="2.400" fill="#f0412e"/><circle cx="32" cy="41" r="2.400" fill="#17a566"/>`) },
   { id: "x-bell", svg: svg(`<circle cx="32" cy="54" r="6" fill="#d98a00"/><path d="M32 8c13 0 17 10 17 22 0 9 3 13 7 18H8c4-5 7-9 7-18C15 18 19 8 32 8z" fill="#ffb020"/><circle cx="32" cy="7" r="4" stroke="#d98a00" stroke-width="3"/>${eyes(30)}${grin(36)}`) },
   { id: "x-flake", svg: svg('<g stroke="#7fd4f5" stroke-width="4.500" stroke-linecap="round">' + [0, 60, 120, 180, 240, 300].map((a) => `<path d="M32 32V6M32 15l-7-6M32 15l7-6" transform="rotate(${a} 32 32)"/>`).join("") + "</g>") },
+  { id: "x-party", svg: svg(`<g transform="translate(5 14) scale(.78)"><circle cx="32" cy="32" r="27" fill="#ffcf42"/>${eyes(29, 23, 41, 3.2)}<path d="M20 38c4 11 20 11 24 0z" fill="${INK}"/></g><path d="M36 1l12 25-25-4z" fill="#2f6bff" stroke="#2f6bff" stroke-width="2" stroke-linejoin="round"/><path d="M31 10l12 5M27 17l18 5" stroke="#ffcf42" stroke-width="3"/><circle cx="36" cy="3" r="4" fill="#f0412e"/>`) },
+  { id: "x-popper", svg: svg('<path d="M8 58L20 24l20 20z" fill="#ffb020" stroke="#ffb020" stroke-width="3" stroke-linejoin="round"/><path d="M17 33l14 15M13 45l7 8" stroke="#f0412e" stroke-width="4"/><path d="M30 24c-3-7 4-9 1-17M39 30c4-8 9-2 14-9M42 38c7-3 8 4 15 1" stroke-width="3.500" stroke-linecap="round" stroke="#5fb8ff"/><circle cx="44" cy="10" r="3.500" fill="#f0412e"/><circle cx="55" cy="29" r="3" fill="#35d07f"/><circle cx="21" cy="13" r="3" fill="#35d07f"/><path d="M53 8l1.500 3.500L58 13l-3.500 1.500L53 18l-1.500-3.500L48 13l3.500-1.500z" fill="#ffcf42"/><path d="M50 47l6 3-3 5-6-3z" fill="#ffcf42"/>') },
+  { id: "x-clock", svg: svg(`<path d="M16 54l-5 7M48 54l5 7" stroke="#d6332a" stroke-width="5" stroke-linecap="round"/><circle cx="14" cy="13" r="9" fill="#ffcf42"/><circle cx="50" cy="13" r="9" fill="#ffcf42"/><circle cx="32" cy="35" r="26" fill="#f0412e"/><circle cx="32" cy="35" r="20" fill="#fff"/><path d="M32 20v13M32 33l-3-11" stroke="${INK}" stroke-width="3" stroke-linecap="round"/>${eyes(37, 25, 39)}${grin(42)}`) },
+  { id: "x-balloon", svg: svg(`<path d="M32 48c-5 5 5 8 0 14" stroke="#c9b5ff" stroke-width="2.600" stroke-linecap="round"/><path d="M27 51l5-6 5 6z" fill="#17a566"/><ellipse cx="32" cy="25" rx="19" ry="23" fill="#35d07f"/><ellipse cx="24" cy="14" rx="4" ry="6" fill="#fff" opacity=".6" transform="rotate(24 24 14)"/>${eyes(27)}${grin(33)}`) },
 ];
-export const FESTIVE_PICK = ["x-flake", "x-bauble", "x-santa", "heart", "x-cool", "x-cane", "em-wow", "x-deer", "x-gift", "x-snowman", "x-tree", "em-rocket", "x-bell", "x-ginger"];
+const PICK_NEW_YEAR = ["x-flake", "x-balloon", "x-party", "heart", "x-cool", "x-popper", "em-wow", "x-gift", "em-disco", "x-snowman", "x-tree", "em-rocket", "x-clock", "starburst"];
+export const FESTIVE_PICK = NEW_YEAR ? PICK_NEW_YEAR : ["x-flake", "x-bauble", "x-santa", "heart", "x-cool", "x-cane", "em-wow", "x-deer", "x-gift", "x-snowman", "x-tree", "em-rocket", "x-bell", "x-ginger"];
 
+const FIRE = ["#ffd45c", "#ff6a4d", "#5fd0ff", "#5df0a0", "#ffffff", "#ffa23d"];
 const BULBS = ["#ff5a4a", "#ffcf42", "#35d07f", "#5fb8ff", "#ff9a3d"];
 
 export function initFestive() {
   if (!FESTIVE) return;
   const desk = document.querySelector(".tf-desk"), field = document.getElementById("desk-field");
   const quiet = matchMedia("(prefers-reduced-motion: reduce)");
-  document.documentElement.dataset.festive = "";
+  document.documentElement.dataset.festive = NEW_YEAR ? "newyear" : "";
   document.querySelector(".tf-desk-line").textContent = "Fling the letters. Throw the snowman. Then put it on your own site with one tag.";
   field.insertAdjacentHTML("beforebegin", '<svg class="tf-lights" aria-hidden="true"></svg>');
   field.insertAdjacentHTML("afterend", '<canvas class="tf-snow" aria-hidden="true"></canvas>');
@@ -42,6 +52,7 @@ export function initFestive() {
   const lights = desk.querySelector(".tf-lights"), canvas = desk.querySelector(".tf-snow"), stop = desk.querySelector(".tf-snow-stop");
   const ctx = canvas.getContext("2d"), GAP = 10;
   let W = 0, H = 0, flakes = [], puffs = [], ground = [], base = [], raf = 0, last = 0, seen = true, wind = 0, color = "#fff";
+  let side = false, rockets = [], sparks = [], next = 0.6;
   let on = !quiet.matches;
   try { if (sessionStorage.getItem("typefling-snow") === "off") on = false; } catch {}
 
@@ -53,6 +64,74 @@ export function initFestive() {
     const n = Math.round(x / GAP);
     for (let i = -3; i <= 3; i++) if (ground[n + i] !== undefined) ground[n + i] = Math.min(base[n + i] + H * 0.06, ground[n + i] + amount * (1 - Math.abs(i) / 4));
   }
+  /** Send a rocket up to x, y. Every so often one bursts into the year. */
+  function launch(x, y, year = false) {
+    const from = H - floor(x), rise = Math.sqrt(2 * 520 * Math.max(60, from - y));
+    rockets.push({ x, y: from, vy: -rise, year, c: FIRE[Math.floor(Math.random() * FIRE.length)] });
+  }
+  function burst(r) {
+    if (sparks.length > 1500) return;
+    const small = W < 700 ? 0.75 : Math.min(1.35, W / 1050);
+    if (r.year) {
+      for (const [dx, dy] of digits()) sparks.push({ x: r.x, y: r.y, hx: r.x + dx * small, hy: r.y + dy * small, vx: 0, vy: 0, t: 2.9, life: 2.9, c: r.c });
+      return;
+    }
+    const count = Math.round(70 * Math.min(1, small)), ring = Math.random() < 0.25, two = FIRE[Math.floor(Math.random() * FIRE.length)];
+    for (let i = 0; i < count; i++) {
+      const a = (i / count) * 6.283 + Math.random() * 0.1, v = (ring && i % 2 ? 190 : 30 + Math.sqrt(Math.random()) * 190) * small, life = 1.4 + Math.random() * 1.1;
+      sparks.push({ x: r.x, y: r.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, t: life, life, c: i % 3 ? r.c : two });
+    }
+  }
+  /** Points along the year, read from the headline font. */
+  let points = null;
+  function digits() {
+    if (points) return points;
+    const c = document.createElement("canvas"), g = c.getContext("2d", { willReadFrequently: true });
+    c.width = 260; c.height = 110;
+    g.font = `800 100px ${getComputedStyle(desk.querySelector("h1")).fontFamily}`;
+    g.textAlign = "center"; g.textBaseline = "middle";
+    g.fillText(YEAR, 130, 58, 250);
+    const data = g.getImageData(0, 0, 260, 110).data, list = [];
+    for (let y = 0; y < 110; y += 6) for (let x = 0; x < 260; x += 6) if (data[(y * 260 + x) * 4 + 3] > 120) list.push([x - 130, y - 55]);
+    return (points = list);
+  }
+  /** The only firework that goes off by itself: the year, left then right of the headline, or above it on a phone. */
+  function showYear() {
+    side = !side;
+    next = 8 + Math.random() * 2;
+    launch(W * (W < 900 ? 0.5 : side ? 0.14 : 0.86), H * (W < 900 ? 0.23 : 0.4), true);
+  }
+  function sky(dt) {
+    if (on && NEW_YEAR && (next -= dt) < 0) showYear();
+    rockets = rockets.filter((r) => { r.vy += 520 * dt; r.y += r.vy * dt; if (r.vy < 0) return true; burst(r); return false; });
+    sparks = sparks.filter((p) => (p.t -= dt) > 0);
+    for (const p of sparks) {
+      p.px = p.x; p.py = p.y;
+      if (p.hx !== undefined && p.t > 0.9) { const e = 1 - Math.exp(-7 * dt); p.x += (p.hx - p.x) * e; p.y += (p.hy - p.y) * e; continue; }
+      const drag = Math.exp(-1.7 * dt);
+      p.vx *= drag; p.vy = p.vy * drag + 95 * dt;
+      p.x += p.vx * dt; p.y += p.vy * dt;
+    }
+  }
+  function drawSky() {
+    ctx.lineCap = "round";
+    ctx.globalCompositeOperation = "lighter";
+    for (const r of rockets) { ctx.strokeStyle = r.c; ctx.lineWidth = 3; ctx.globalAlpha = 0.9; ctx.beginPath(); ctx.moveTo(r.x, r.y); ctx.lineTo(r.x, r.y - r.vy * 0.05); ctx.stroke(); }
+    for (const p of sparks) {
+      ctx.globalAlpha = Math.min(1, (p.t / p.life) * 1.8);
+      // The year starts as one tight dot, so fade it in rather than flash.
+      if (p.hx !== undefined) ctx.globalAlpha *= Math.min(1, ((p.life - p.t) / 0.7) ** 2);
+      ctx.strokeStyle = p.c;
+      ctx.beginPath(); ctx.moveTo(p.x - (p.x - (p.px ?? p.x)) * 5, p.y - (p.y - (p.py ?? p.y)) * 5); ctx.lineTo(p.x + 0.01, p.y);
+      // A wide faint stroke under a thin bright one reads as glow, and costs far less than a blur.
+      const full = ctx.globalAlpha;
+      ctx.globalAlpha = full * 0.14; ctx.lineWidth = p.hx === undefined ? 9 : 10; ctx.stroke();
+      ctx.globalAlpha = full; ctx.lineWidth = p.hx === undefined ? 3 : 4.2; ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+    ctx.globalCompositeOperation = "source-over";
+  }
+
   function step(dt, now) {
     wind *= Math.exp(-1.4 * dt);
     flakes.forEach((f, i) => {
@@ -66,6 +145,7 @@ export function initFestive() {
   }
   function draw() {
     ctx.clearRect(0, 0, W, H);
+    drawSky();
     ctx.fillStyle = color;
     for (const f of flakes) { ctx.globalAlpha = f.o; ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 7); ctx.fill(); }
     ctx.globalAlpha = 1;
@@ -78,14 +158,16 @@ export function initFestive() {
     ctx.lineTo(W, H);
     ctx.fill();
   }
+  const busy = () => on || puffs.length || rockets.length || sparks.length;
   function frame(now) {
     const dt = Math.min(0.04, (now - last) / 1000);
     last = now;
-    step(dt, now);
+    if (on || puffs.length) step(dt, now);
+    sky(dt);
     draw();
-    raf = seen && (on || puffs.length) ? requestAnimationFrame(frame) : 0;
+    raf = seen && busy() ? requestAnimationFrame(frame) : 0;
   }
-  const wake = () => { if (!raf && seen && W && (on || puffs.length)) { last = performance.now(); raf = requestAnimationFrame(frame); } };
+  const wake = () => { if (!raf && seen && W && busy()) { last = performance.now(); raf = requestAnimationFrame(frame); } };
 
   function string() {
     const top = document.querySelector(".site-header").offsetHeight - 4, count = Math.max(2, Math.round(W / 300)), span = W / count, dip = W < 700 ? 20 : 34;
@@ -116,7 +198,7 @@ export function initFestive() {
     wake();
   }
   function label() {
-    stop.textContent = on ? "Stop the snow" : "Let it snow";
+    stop.textContent = NEW_YEAR ? (on ? "Stop the show" : "Start the show") : on ? "Stop the snow" : "Let it snow";
     desk.classList.toggle("is-still", !on);
   }
   stop.addEventListener("click", () => {
@@ -132,6 +214,7 @@ export function initFestive() {
   field.addEventListener("pointerdown", (e) => {
     if (e.target !== field || quiet.matches) return;
     const box = desk.getBoundingClientRect();
+    if (NEW_YEAR) { if (rockets.length < 12) launch(e.clientX - box.left, Math.min(H * 0.8, e.clientY - box.top)); return wake(); }
     for (let i = 0; i < 26; i++) { const a = Math.random() * 6.3, v = 60 + Math.random() * 260; puffs.push({ x: e.clientX - box.left, y: e.clientY - box.top, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 140, r: 2 + Math.random() * 5, t: 0.5 + Math.random() * 0.6 }); }
     wake();
   });
@@ -140,6 +223,22 @@ export function initFestive() {
   new IntersectionObserver(([e]) => { seen = e.isIntersecting; wake(); }).observe(desk);
   new ResizeObserver(layout).observe(desk);
   document.fonts?.ready.then(() => W && string());
+  if (NEW_YEAR) {
+    const line = desk.querySelector(".tf-desk-line"), midnight = new Date(YEAR, 0, 1).getTime();
+    const hint = quiet.matches ? "" : ` ${matchMedia("(pointer: coarse)").matches ? "Tap" : "Click"} the sky for fireworks.`;
+    let was = null;
+    const count = () => {
+      const left = Math.ceil((midnight - Date.now()) / 1000);
+      const h = Math.floor(left / 3600), m = Math.floor((left % 3600) / 60), days = Math.floor(h / 24);
+      const time = days ? `${days} ${days === 1 ? "day" : "days"}` : h ? `${h} h ${m} min` : m ? `${m} min ${left % 60} s` : `${left} s`;
+      line.textContent = left > 0 ? `${time} until ${YEAR}.${hint}` : `Happy ${YEAR}!${hint}`;
+      // Midnight, with the page open: the year goes up right away.
+      if (left <= 0 && was > 0 && on && W) { showYear(); wake(); }
+      was = left;
+      if (left > 0) setTimeout(count, 1000 - (Date.now() % 1000));
+    };
+    count();
+  }
   label();
   tint();
   layout();

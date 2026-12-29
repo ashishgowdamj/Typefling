@@ -33,7 +33,7 @@ The trial and the Pro check run in the browser, so a determined developer can ge
 
 - `typefling.js`: the `<type-fling>` tag
 - `home.js`: the home page stickers you can throw
-- `festive.js`: snow, lights and holiday stickers, 1 December to 6 January. Preview with `?festive=on` or `?festive=off`
+- `festive.js`: snow, lights and holiday stickers, 1 December to 6 January, with fireworks on 31 December and 1 January. Preview with `?festive=on`, `?festive=newyear` or `?festive=off`
 - `art.js`: stickers and emoji
 - `pages.js`, `pro.js`: docs, pricing and sponsors; trial and licence keys
 - `letters-core.js`: the letter engine and the four free packs; `packs.js` adds the eight Pro packs
