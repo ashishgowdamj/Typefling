@@ -7,12 +7,12 @@ Type people can grab. Play in the library, then add it to any page with one tag.
 <type-fling text="Hello there" mode="elastic"></type-fling>
 ```
 
-Plain HTML, CSS and JavaScript. No build step.
+Plain HTML, CSS and JavaScript. No build step for the site itself.
 
 ## Run it
 
 ```bash
-python3 -m http.server 5193
+node scripts/dev.mjs
 ```
 
 ## Start selling
@@ -35,7 +35,11 @@ The trial and the Pro check run in the browser, so a determined developer can ge
 - `home.js`: the home page stickers you can throw
 - `art.js`: stickers and emoji
 - `pages.js`, `pro.js`: docs, pricing and sponsors; trial and licence keys
-- `packs.js`: the letter packs, drawn in code (12 styles, 40 characters each)
+- `letters-core.js`: the letter engine and the four free packs; `packs.js` adds the eight Pro packs
+- `letters.js`, `letters-react.js`: letter tags and React components
+- `letters-api.js`, `api/`: image links, run by Vercel
+- `npm/`: the package. Publish it with `npm publish` from that folder
+- `scripts/posts.mjs`: blog posts and changelog. Run `npm run pages` after editing them, the packs or a sponsor
 - `library.js`: the library page, word maker and ZIP downloads
 - `app.js`, `physics.js`, `export.js`, `specimens.js`: the studio
 

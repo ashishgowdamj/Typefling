@@ -1,0 +1,72 @@
+# Typefling
+
+> Animated SVG letters, words and initials, plus <type-fling>, a tag for text people can grab and throw. No dependencies.
+
+## Links
+- Library: https://typefling.vortexlane.in/#library
+- Docs: https://typefling.vortexlane.in/#docs
+- Pricing: https://typefling.vortexlane.in/#pricing
+- Full reference: https://typefling.vortexlane.in/llms-full.txt
+- Source: https://github.com/ashishgowdamj/Typefling
+
+## Packs (480 characters: 12 packs of 40)
+- Googly (googly, free): Chunky letters that look around and blink. https://typefling.vortexlane.in/packs/googly/
+- Marker (marker, free): Fat highlighter with an ink line that writes itself. https://typefling.vortexlane.in/packs/marker/
+- Pixel (pixel, free): Little squares that ripple from left to right. https://typefling.vortexlane.in/packs/pixel/
+- Toy blocks (blocks, free): Nursery blocks that hop and land. https://typefling.vortexlane.in/packs/blocks/
+- Neon (neon, Pro): Glass tubes with a glow and a loose connection. https://typefling.vortexlane.in/packs/neon/
+- Candy cane (candy, Pro): Twisted sugar with stripes that never stop. https://typefling.vortexlane.in/packs/candy/
+- Retro stack (stack, Pro): Four layers of colour that fan out and back. https://typefling.vortexlane.in/packs/stack/
+- Race track (track, Pro): Every letter is a road, with a car on it. https://typefling.vortexlane.in/packs/track/
+- Sticker (sticker, Pro): Die-cut vinyl that wiggles like it wants to peel. https://typefling.vortexlane.in/packs/sticker/
+- Marquee (marquee, Pro): Theatre bulbs that chase each other. https://typefling.vortexlane.in/packs/marquee/
+- Monster (monster, Pro): Furry, one-eyed and mostly friendly. https://typefling.vortexlane.in/packs/monster/
+- Jelly (jelly, Pro): Wobbly sweets with a wet shine. https://typefling.vortexlane.in/packs/jelly/
+
+## Free and Pro
+Free: Googly, Marker, Pixel, Toy blocks, still words from those packs, the tags, the React package, image links and the Studio. Pro: the other 8 packs, moving words in one SVG, and SVG, React and video exports. Check the pricing page to see whether Pro is on sale.
+
+## Options
+- pack: googly, marker, pixel, blocks (initials also accept any)
+- palette: original, ocean, sunset, mono, spring, summer, autumn, winter
+- shape: none, circle, squircle, square (letters and initials)
+- color: six hex digits
+- size: height in pixels, 16 to 1024 in image links
+- letters: 1 or 2 (initials)
+- animated: false for a still (letters and initials; words are always still)
+
+## Letter tags
+```html
+<script type="module" src="https://typefling.vortexlane.in/letters.js"></script>
+<type-letter text="A" pack="pixel" size="96"></type-letter>
+<type-word text="Hello" pack="blocks" size="80"></type-word>
+<type-initials name="Maria Lopez" size="48"></type-initials>
+```
+
+## React
+Install with `npm install https://typefling.vortexlane.in/typefling.tgz`. No hooks, so it works in Server Components.
+```jsx
+import { Initials, InitialsGroup, Letter, Word } from "typefling";
+<Initials name="Maria" size={48} shape="circle" />
+<InitialsGroup names={["Maria", "Kenji", "Ada"]} max={2} size={44} />
+```
+Other entries: `typefling/core` (returns SVG text) and `typefling/web` (registers the tags).
+
+## Image links
+- https://typefling.vortexlane.in/api/word?text=Hello&pack=blocks
+- https://typefling.vortexlane.in/api/letter?text=A&pack=pixel&shape=circle
+- https://typefling.vortexlane.in/api/initials?name=Maria
+
+## Text people can grab
+```html
+<script src="https://typefling.vortexlane.in/typefling.js" defer></script>
+<type-fling text="Hello there" mode="elastic"></type-fling>
+```
+Modes: elastic, magnet, wave, gravity, orbit.
+
+## Guides
+- How to animate letters in SVG without JavaScript: https://typefling.vortexlane.in/blog/animate-letters-svg-without-javascript/
+- Better initials for people without a profile photo: https://typefling.vortexlane.in/blog/initials-instead-of-profile-photos/
+- Add colourful lettering to a GitHub README: https://typefling.vortexlane.in/blog/animated-text-github-readme/
+- Motion that stops when people ask it to: https://typefling.vortexlane.in/blog/svg-reduced-motion/
+- SVG lettering in React Server Components: https://typefling.vortexlane.in/blog/svg-lettering-react-server-components/

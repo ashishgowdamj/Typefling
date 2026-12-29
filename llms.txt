@@ -1,0 +1,27 @@
+# Typefling
+
+> Animated SVG letters, words and initials, plus <type-fling>, a tag for text people can grab and throw. No dependencies.
+
+## Links
+- Library: https://typefling.vortexlane.in/#library
+- Docs: https://typefling.vortexlane.in/#docs
+- Pricing: https://typefling.vortexlane.in/#pricing
+- Full reference: https://typefling.vortexlane.in/llms-full.txt
+- Source: https://github.com/ashishgowdamj/Typefling
+
+## Packs (480 characters: 12 packs of 40)
+- Googly (googly, free): Chunky letters that look around and blink. https://typefling.vortexlane.in/packs/googly/
+- Marker (marker, free): Fat highlighter with an ink line that writes itself. https://typefling.vortexlane.in/packs/marker/
+- Pixel (pixel, free): Little squares that ripple from left to right. https://typefling.vortexlane.in/packs/pixel/
+- Toy blocks (blocks, free): Nursery blocks that hop and land. https://typefling.vortexlane.in/packs/blocks/
+- Neon (neon, Pro): Glass tubes with a glow and a loose connection. https://typefling.vortexlane.in/packs/neon/
+- Candy cane (candy, Pro): Twisted sugar with stripes that never stop. https://typefling.vortexlane.in/packs/candy/
+- Retro stack (stack, Pro): Four layers of colour that fan out and back. https://typefling.vortexlane.in/packs/stack/
+- Race track (track, Pro): Every letter is a road, with a car on it. https://typefling.vortexlane.in/packs/track/
+- Sticker (sticker, Pro): Die-cut vinyl that wiggles like it wants to peel. https://typefling.vortexlane.in/packs/sticker/
+- Marquee (marquee, Pro): Theatre bulbs that chase each other. https://typefling.vortexlane.in/packs/marquee/
+- Monster (monster, Pro): Furry, one-eyed and mostly friendly. https://typefling.vortexlane.in/packs/monster/
+- Jelly (jelly, Pro): Wobbly sweets with a wet shine. https://typefling.vortexlane.in/packs/jelly/
+
+## Free and Pro
+Free: Googly, Marker, Pixel, Toy blocks, still words from those packs, the tags, the React package, image links and the Studio. Pro: the other 8 packs, moving words in one SVG, and SVG, React and video exports. Check the pricing page to see whether Pro is on sale.

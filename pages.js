@@ -1,11 +1,13 @@
 /** Docs, Pricing and Sponsor pages. */
-import { CONTACT_URL, PLANS, SITE_URL, SPONSOR_SPOTS, TRIAL_DAYS } from "./config.js";
+import { CONTACT_URL, LINKS, PLANS, QUOTES, REPO_URL, USED_BY, SITE_URL, SPONSOR_SPOTS, TRIAL_DAYS } from "./config.js";
 import { access, activate, checkoutLink, onAccessChange, removeLicense, startTrial } from "./pro.js";
 
 const $ = (s, root = document) => root.querySelector(s);
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const ARROW = '<svg class="tf-arrow" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3.500 8.500l5-5M4.250 3.500H8.500v4.250" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 export const COPY_ICON = '<span class="tf-copy-icon"><svg class="tf-sheets" viewBox="0 0 18 18" fill="none"><rect x="6" y="6" width="9" height="9" rx="1.750"/><path d="M11.500 3.750A1.750 1.750 0 009.750 2H4a2 2 0 00-2 2v5.750a1.750 1.750 0 001.750 1.750"/></svg><svg class="tf-tick" viewBox="0 0 18 18" fill="none"><path d="M4 9.250l3.250 3.250L14 5.750"/></svg></span>';
+
+export const askLink = (prompt) => `https://chatgpt.com/?q=${encodeURIComponent(prompt)}`;
 
 export async function copyText(button, text) {
   try { await navigator.clipboard.writeText(text); } catch { return false; }
@@ -15,7 +17,7 @@ export async function copyText(button, text) {
   return true;
 }
 
-const TOKENS = /(<!--[\s\S]*?-->|\/\/[^\n]*)|("[^"\n]*"|`[^`]*`)|(<\/?[\w-]+|\/?>)|\b(import|export|from|const|return|function|if|await)\b|([\w-]+)(?==)|\b(\d+)\b/g;
+const TOKENS = /(<!--[\s\S]*?-->|(?<!:)\/\/[^\n]*)|("[^"\n]*"|`[^`]*`)|(<\/?[\w-]+|\/?>)|\b(import|export|from|const|return|function|if|await)\b|([\w-]+)(?==)|\b(\d+)\b/g;
 const NAMES = ["comment", "string", "tag", "keyword", "attr", "number"];
 export function highlight(code) {
   let out = "", at = 0;
@@ -27,7 +29,7 @@ export function highlight(code) {
   return out + esc(code.slice(at));
 }
 
-function tray(el, code, lang) {
+export function tray(el, code, lang) {
   el.classList.add("tf-tray");
   el.innerHTML = `${lang ? `<div class="tf-tray-head"><span>${lang}</span></div>` : ""}<div class="tf-tray-card"><pre tabindex="0"><code>${highlight(code)}</code></pre></div><button type="button" class="tf-tray-copy" aria-label="Copy code">${COPY_ICON}</button>`;
   const btn = $(".tf-tray-copy", el);
@@ -35,7 +37,16 @@ function tray(el, code, lang) {
 }
 
 export const EMBED_SCRIPT = `<script src="${SITE_URL}/typefling.js" defer></script>`;
+const LETTERS_SCRIPT = `<script type="module" src="${SITE_URL}/letters.js"></script>`;
 const SNIPPETS = {
+  tags: ["HTML", `${LETTERS_SCRIPT}\n\n<type-letter text="A" pack="pixel" size="96"></type-letter>\n<type-word text="Hello" pack="blocks" size="80"></type-word>\n<type-initials name="Maria Lopez" size="48"></type-initials>`],
+  npm: ["Bash", `npm install ${SITE_URL}/typefling.tgz`],
+  components: ["React", `import { Initials, InitialsGroup, Letter, Word } from "typefling";\n\nexport default function Team() {\n  return (\n    <>\n      <Word text="Our team" pack="blocks" size={72} />\n      <InitialsGroup names={["Maria", "Kenji", "Ada", "Omar"]} max={3} size={44} />\n    </>\n  );\n}`],
+  vue: ["Vue", `// vite.config.js\nvue({ template: { compilerOptions: { isCustomElement: (tag) => tag.startsWith("type-") } } })\n\n// main.js\nimport "typefling/web";\n\n// Any template\n<type-initials :name="user.name" size="48" />`],
+  fallback: ["React", `import { Initials } from "typefling";\n\nexport function Avatar({ user }) {\n  return user.photo\n    ? <img src={user.photo} alt={user.name} width={48} height={48} />\n    : <Initials name={user.id} size={48} shape="circle" />;\n}`],
+  links: ["HTML", `<img src="${SITE_URL}/api/word?text=Hello&pack=blocks" alt="Hello" height="74">\n<img src="${SITE_URL}/api/initials?name=Maria" alt="Maria" width="64" height="64">\n<img src="${SITE_URL}/api/letter?text=A&pack=pixel&shape=circle" alt="A" width="64" height="64">`],
+  readme: ["Markdown", `![Hello](${SITE_URL}/api/word?text=Hello&pack=pixel)`],
+  core: ["JavaScript", `import { initialsSvg, letterSvg, wordSvg } from "typefling/core";\n\nconst svg = initialsSvg("Maria", { shape: "circle", palette: "ocean" });`],
   packs: ["HTML", `<img src="googly/animated/a.svg" alt="A" width="96" height="96">`],
   install: ["HTML", `${EMBED_SCRIPT}\n\n<type-fling text="Hello there"></type-fling>`],
   selfhost: ["HTML", `<!-- Save typefling.js next to your page -->\n<script src="/typefling.js" defer></script>`],
@@ -46,6 +57,7 @@ const SNIPPETS = {
 };
 
 function initDocs() {
+  $("#docs-ask").href = askLink(`Read ${SITE_URL}/llms.txt. Ask me what I'm building and which framework I use. Then tell me whether Typefling fits, what the trade-offs are, and show the shortest code to add it.`);
   document.querySelectorAll("[data-snippet]").forEach((el) => {
     const [lang, code] = SNIPPETS[el.dataset.snippet];
     tray(el, code, lang);
@@ -132,11 +144,28 @@ function initSponsor() {
   document.querySelectorAll("[data-sponsor]").forEach((el) => { el.insertAdjacentHTML("beforeend", sponsorLine(el.dataset.sponsor)); });
   const slot = (s) => {
     const url = checkoutLink(s.checkoutUrl);
-    const label = s.sponsor ? `<strong>${esc(s.sponsor.name)}</strong><small>Booked</small>` : `<strong>${esc(s.label)}</strong><small>${url ? `Book for ${s.price} / ${s.per}` : `${s.price} / ${s.per} · ask about this spot`}</small>`;
+    const label = s.sponsor ? `<strong>${esc(s.sponsor.name)}</strong><small>Booked</small>` : `<strong>${esc(s.label)}</strong><small>${url ? `Book for ${s.price} / ${s.per}` : `${s.price} / ${s.per} · ask`}</small>`;
     const href = s.sponsor ? safeUrl(s.sponsor.url) : url || `${CONTACT_URL}?title=${encodeURIComponent(`Sponsor: ${s.label}`)}`;
     return `<li><a class="tf-slot ${s.sponsor ? "is-booked" : ""}" href="${esc(href)}" target="_blank" rel="noopener">${label}</a></li>`;
   };
-  const [title, ...rest] = SPONSOR_SPOTS;
+  const [title, navbar, ...rest] = SPONSOR_SPOTS;
+  $("#navbar-price").innerHTML = `<strong>${navbar.price}</strong> / ${navbar.per}`;
+  $("#navbar-slot").innerHTML = slot(navbar);
+  if (navbar.sponsor) $(".header-actions").insertAdjacentHTML("afterbegin", `<a class="tf-header-sponsor" href="${esc(safeUrl(navbar.sponsor.url))}" target="_blank" rel="noopener sponsored">${esc(navbar.sponsor.name)}</a>`);
+  $("#sponsor-ask").href = askLink(`I want to sponsor one letter pack on ${SITE_URL}. The packs are: ${rest.map((s) => s.label).join(", ")}. Ask about my product and who it is for, then suggest the pack whose style suits it. Do not guess at traffic numbers.`);
+  const safeList = (list) => list.filter((x) => x?.name);
+  $("#quotes-list").innerHTML = safeList(QUOTES).map((q) => `<li><a href="${esc(safeUrl(q.url))}" target="_blank" rel="noopener"><strong>${esc(q.name)}</strong> <span>${esc(q.handle || "")}</span></a><p>${esc(q.text)}</p></li>`).join("");
+  $("#sponsor-quotes").hidden = !safeList(QUOTES).length;
+  $("#used-list").innerHTML = safeList(USED_BY).map((u) => `<li><a class="tf-slot is-booked" href="${esc(safeUrl(u.url))}" target="_blank" rel="noopener"><strong>${esc(u.name)}</strong></a></li>`).join("");
+  $("#sponsor-used").hidden = !safeList(USED_BY).length;
+  $("#show-project").href = `${CONTACT_URL}?title=${encodeURIComponent("I made something with Typefling")}`;
+  $("#tip-link").hidden = !checkoutLink(LINKS.tip);
+  if (checkoutLink(LINKS.tip)) $("#tip-link").href = LINKS.tip;
+  document.querySelectorAll("[data-updates]").forEach((a) => {
+    const mail = checkoutLink(LINKS.newsletter);
+    a.href = mail || `${REPO_URL}/subscription`;
+    a.textContent = mail ? "Get new packs by email" : "Watch for new packs on GitHub";
+  });
   $("#title-price").innerHTML = `<strong>${title.price}</strong> / ${title.per}`;
   $("#pack-price").innerHTML = `<strong>${rest[0].price}</strong> / ${rest[0].per}`;
   $("#title-slot").innerHTML = slot(title);

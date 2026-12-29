@@ -26,11 +26,28 @@ export const PLANS = {
  */
 export const SPONSOR_SPOTS = [
   { id: "title", label: "Title sponsor", where: "Home page, Docs and Library", price: "$49", per: "3 months", checkoutUrl: "", sponsor: { name: "Vortex Lane", tagline: "Full-stack engineering and AI development", url: "https://www.vortexlane.in/" } },
-  { id: "googly", label: "Googly", where: "Letter pack", price: "$15", per: "month", checkoutUrl: "", sponsor: null },
-  { id: "neon", label: "Neon", where: "Letter pack", price: "$15", per: "month", checkoutUrl: "", sponsor: null },
-  { id: "monster", label: "Monster", where: "Letter pack", price: "$15", per: "month", checkoutUrl: "", sponsor: null },
-  { id: "track", label: "Race track", where: "Letter pack", price: "$15", per: "month", checkoutUrl: "", sponsor: null },
+  { id: "navbar", label: "Header", where: "Header of every page", price: "$29", per: "month", checkoutUrl: "", sponsor: null },
+  ...["Googly", "Marker", "Pixel", "Toy blocks", "Neon", "Candy cane", "Retro stack", "Race track", "Sticker", "Marquee", "Monster", "Jelly"].map((label, i) => ({
+    id: ["googly", "marker", "pixel", "blocks", "neon", "candy", "stack", "track", "sticker", "marquee", "monster", "jelly"][i],
+    label, where: "Letter pack", price: "$15", per: "month", checkoutUrl: "", sponsor: null,
+  })),
 ];
+
+/** Fill any pack or header spot here, for example: BOOKED.neon = { name: "Acme", tagline: "What they do", url: "https://acme.com" }; */
+const BOOKED = {};
+for (const spot of SPONSOR_SPOTS) if (BOOKED[spot.id]) spot.sponsor = BOOKED[spot.id];
+
+/** Optional links. Empty ones stay hidden on the site. */
+export const LINKS = {
+  /** A tip page, such as Buy Me a Coffee. */
+  tip: "",
+  /** The sign-up page of your newsletter, such as Buttondown or Substack. */
+  newsletter: "",
+};
+
+/** Real quotes and real projects only. Both sections appear once you add the first one. */
+export const QUOTES = []; // { name: "Sam", handle: "@sam", text: "What they said", url: "https://x.com/..." }
+export const USED_BY = []; // { name: "Acme", url: "https://acme.com" }
 
 /** Where sponsors and buyers can reach you. */
 export const CONTACT_URL = `${REPO_URL}/issues/new`;

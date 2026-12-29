@@ -633,7 +633,7 @@ function setRoute(hash, { initial = false } = {}) {
   });
   requestAnimationFrame(() => {
     engine.resizeCanvas();
-    if (target) target.scrollIntoView({ behavior: changed || engine.reducedMotion ? "auto" : "smooth" });
+    if (target) target.scrollIntoView({ behavior: changed || engine.reducedMotion ? "instant" : "smooth" });
     else if (changed) window.scrollTo({ top: 0, behavior: "instant" });
   });
 }

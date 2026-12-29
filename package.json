@@ -1,0 +1,10 @@
+{
+  "name": "typefling-site",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "pages": "node scripts/pages.mjs"
+  }
+}

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="paper" data-ui-mode="light" data-route="page">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>SVG lettering in React Server Components · Typefling</title>
+  <meta name="description" content="Draw words and initials on the server and send no extra script to the browser." />
+  <link rel="canonical" href="https://typefling.vortexlane.in/blog/svg-lettering-react-server-components/" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta property="og:title" content="SVG lettering in React Server Components" />
+  <meta property="og:description" content="Draw words and initials on the server and send no extra script to the browser." />
+  <meta property="og:image" content="https://typefling.vortexlane.in/og-image.png?v=4" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500..800;1,6..96,500..700&family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/site.css" />
+  <script>
+    (function () {
+      try {
+        var params = new URLSearchParams(location.search);
+        var saved = localStorage.getItem("typefling-ui-mode");
+        var sysDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        var mode = params.get("ui") || saved || (sysDark ? "dark" : "light");
+        if (mode !== "dark" && mode !== "light") mode = "light";
+        document.documentElement.dataset.uiMode = mode;
+        if (!params.get("theme") && mode === "dark") {
+          document.documentElement.dataset.theme = "obsidian";
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"SVG lettering in React Server Components","description":"Draw words and initials on the server and send no extra script to the browser.","datePublished":"2026-12-29","url":"https://typefling.vortexlane.in/blog/svg-lettering-react-server-components/"}</script>
+</head>
+<body>
+  <header class="site-header" aria-label="Primary navigation">
+    <div class="header-inner">
+      <a href="/#home" class="brand-link" aria-label="Typefling home">
+        <span class="brand-wordmark">typeflin<i>g</i></span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Main">
+        <a href="/#library" class="nav-link" data-nav="library"><span>Library</span></a>
+        <a href="/#studio" class="nav-link" data-nav="studio"><span>Studio</span></a>
+        <a href="/#docs" class="nav-link" data-nav="docs"><span>Docs</span></a>
+        <a href="/#pricing" class="nav-link" data-nav="pricing"><span>Pricing</span></a>
+        <a href="/#sponsor" class="nav-link" data-nav="sponsor"><span>Sponsor</span></a>
+      </nav>
+
+      <div class="header-actions">
+        <a
+          href="https://github.com/ashishgowdamj/Typefling"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="github-pill"
+          id="github-link"
+          aria-label="View Typefling on GitHub"
+          title="View Typefling on GitHub"
+        >
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z" />
+          </svg>
+          
+          <span class="github-stars" id="github-stars">GitHub</span>
+        </a>
+
+        <button
+          type="button"
+          class="theme-icon-btn"
+          id="ui-mode-toggle"
+          aria-pressed="false"
+          aria-label="Switch to dark mode"
+          title="Switch Light / Dark mode"
+        >
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <circle cx="8" cy="8" r="3.1" stroke="currentColor" stroke-width="1.5" />
+            <path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+          </svg>
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M13.2 9.9A5.5 5.5 0 016.1 2.8a5.5 5.5 0 107.1 7.1z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main class="library-shell tf-page">
+    <div class="library-intro"><a class="tf-back" href="/blog/">← Blog</a><div class="intro-title-group"><h1 class="intro-title">SVG lettering in React Server Components</h1><p class="intro-meta">29 December 2026 <i>·</i> 2 min read</p></div><p class="intro-copy">Draw words and initials on the server and send no extra script to the browser.</p></div>
+    <article class="tf-post" style="margin-top:36px"><p>A drawn word does not need state, effects or event handlers. It is just markup, so the server can make it and the browser can simply show it.</p>
+<div data-code data-lang="Bash"><pre><code>npm install https://typefling.vortexlane.in/typefling.tgz</code></pre></div>
+<div data-code data-lang="React"><pre><code>import { InitialsGroup, Word } from &quot;typefling&quot;;
+
+export default async function Page() {
+  const team = await getTeam();
+  return (
+    &lt;main&gt;
+      &lt;Word text=&quot;Our team&quot; pack=&quot;blocks&quot; size={72} /&gt;
+      &lt;InitialsGroup names={team.map((m) =&gt; m.name)} max={5} size={44} /&gt;
+    &lt;/main&gt;
+  );
+}</code></pre></div>
+<p>There is no client directive in the package, so Next.js keeps it on the server. The motion is CSS inside the SVG and still plays.</p>
+<h2>When a file is the better choice</h2>
+<ul><li>The same picture appears many times on one page. An image is downloaded once and reused.</li><li>Your site blocks inline styles. An image keeps its styles inside.</li><li>The word never changes. Download it once and skip the package.</li></ul></article>
+  </main>
+  <!--foot--><footer class="tf-foot"><p>Supported by <a href="https://www.vortexlane.in/" target="_blank" rel="noopener">Vortex Lane</a></p><p><a href="/blog/">Blog</a> <a href="/changelog/">Changelog</a> <a data-updates href="https://github.com/ashishgowdamj/Typefling/subscription" target="_blank" rel="noopener">Watch for new packs on GitHub</a></p></footer><!--/foot-->
+  <script type="module" src="/static.js"></script>
+</body>
+</html>

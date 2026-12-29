@@ -1,0 +1,5 @@
+{
+  "headers": [
+    { "source": "/(letters.js|letters-core.js|typefling.js|typefling.tgz)", "headers": [{ "key": "Access-Control-Allow-Origin", "value": "*" }] }
+  ]
+}

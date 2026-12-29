@@ -1,0 +1,77 @@
+/** Blog posts and the changelog. After editing, run: npm run pages */
+const S = "https://typefling.vortexlane.in";
+const p = (t) => ({ p: t }), h = (t) => ({ h: t }), ul = (...items) => ({ ul: items }), code = (lang, text) => ({ lang, code: text });
+
+export const POSTS = [
+  { slug: "animate-letters-svg-without-javascript", title: "How to animate letters in SVG without JavaScript", date: "2026-12-29", minutes: 3,
+    about: "Put the motion inside the SVG file, so it plays anywhere an image does.",
+    body: [
+      p("An SVG file can hold its own styles. That means a letter can blink, bounce or draw itself with no script on the page, even when you load it through a plain image tag."),
+      h("Draw the letter as a line"),
+      p("Most fonts store a letter as an outline. For motion, a single line down the middle of each stroke is far more useful. You can make it thick, dash it, or move something along it."),
+      code("SVG", `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">\n  <path d="M16 52L32 12L48 52M22 38H42" stroke="#2f6bff" stroke-width="12" stroke-linecap="round"/>\n</svg>`),
+      h("Make it write itself"),
+      p("Set pathLength to 1 so you never have to measure the line. Then hide it with a dash and slide the dash away."),
+      code("SVG", `<style>\n  .ink { stroke-dasharray: 1; animation: write 2s ease-in-out infinite alternate }\n  @keyframes write { from { stroke-dashoffset: 1 } to { stroke-dashoffset: 0 } }\n</style>\n<path class="ink" pathLength="1" d="M16 52L32 12L48 52M22 38H42" stroke="#17171c" stroke-width="4"/>`),
+      h("Two things that catch people out"),
+      ul("Scripts inside an SVG do not run when it is loaded as an image. CSS animation does.", "If you paste two SVGs into the same page, their class names can clash. Give each file its own prefix."),
+      p(`Every letter in the <a href="/#library">Typefling library</a> is built this way. Open one in a text editor to see how it works.`),
+    ] },
+  { slug: "initials-instead-of-profile-photos", title: "Better initials for people without a profile photo", date: "2026-12-29", minutes: 3,
+    about: "Turn any name into a steady, colourful picture, with nothing to store.",
+    body: [
+      p("Most people never upload a photo, so most of your user list is grey circles. Initials are a good fallback, as long as each person keeps the same picture everywhere."),
+      h("Let the name choose the look"),
+      p("Do not pick a colour at random, because it will change on every load. Turn the name into a number instead, and use that number to choose. The same name then always gives the same result, on the server and in the browser."),
+      code("JavaScript", `import { initialsSvg } from "typefling/core";\n\ninitialsSvg("Maria") === initialsSvg("Maria"); // always true`),
+      h("Use an id, not a display name"),
+      p("People change their names. If you pass a user id, the picture stays the same after a rename. The trade-off is that the letter then comes from the id, so pass the name when the letter matters more."),
+      h("Show the photo when there is one"),
+      code("React", `import { Initials } from "typefling";\n\nexport function Avatar({ user }) {\n  return user.photo\n    ? <img src={user.photo} alt={user.name} width={48} height={48} />\n    : <Initials name={user.name} size={48} shape="circle" />;\n}`),
+      p(`Try a list of names in the <a href="/#library/initials">initials maker</a>.`),
+    ] },
+  { slug: "animated-text-github-readme", title: "Add colourful lettering to a GitHub README", date: "2026-12-29", minutes: 2,
+    about: "One line of Markdown puts a drawn word at the top of your project.",
+    body: [
+      p("GitHub removes scripts and styles from a README, but it does show images, and that includes SVG. So the lettering has to live inside the picture."),
+      h("Use an image link"),
+      code("Markdown", `![My project](${S}/api/word?text=My+project&pack=pixel)`),
+      p("Change the text after <code>text=</code>. Use a plus sign for a space. The four free packs are googly, marker, pixel and blocks."),
+      h("Add a moving letter"),
+      code("Markdown", `![T](${S}/api/letter?text=T&pack=googly&shape=squircle&size=96)`),
+      h("Or keep the file in your project"),
+      p("Links depend on another site staying up. For anything important, download the SVG from the library, add it to your repository and link to that copy."),
+      code("Markdown", `![My project](./docs/title.svg)`),
+      p("Always write useful text between the square brackets. It is what screen readers say, and what people see if the image fails to load."),
+    ] },
+  { slug: "svg-reduced-motion", title: "Motion that stops when people ask it to", date: "2026-12-29", minutes: 2,
+    about: "Some people feel ill when things move. Two lines of CSS fix it, even inside an image.",
+    body: [
+      p("Phones and computers have a setting for less motion. Some people turn it on because movement on screen makes them dizzy or sick. Your animation should respect it."),
+      h("Start still, then add motion"),
+      p("Put the animation inside a media query that only matches people who have not asked for less. If anything goes wrong, the result is a still picture, which is the safe side."),
+      code("CSS", `@media (prefers-reduced-motion: no-preference) {\n  .letter { animation: hop 2.6s infinite }\n}`),
+      h("It works inside SVG files"),
+      p("The same rule works in a style tag inside an SVG, including when the file is loaded as an image. Whoever uses your file gets the right behaviour without doing anything."),
+      h("Check the still version"),
+      p("Look at the picture with motion turned off. A letter that draws itself may be invisible at the start, so make sure the resting state is complete."),
+      p("One exception to know about: movement made with SVG's own animate tags ignores this setting. Offer a still file next to those."),
+    ] },
+  { slug: "svg-lettering-react-server-components", title: "SVG lettering in React Server Components", date: "2026-12-29", minutes: 2,
+    about: "Draw words and initials on the server and send no extra script to the browser.",
+    body: [
+      p("A drawn word does not need state, effects or event handlers. It is just markup, so the server can make it and the browser can simply show it."),
+      code("Bash", `npm install ${S}/typefling.tgz`),
+      code("React", `import { InitialsGroup, Word } from "typefling";\n\nexport default async function Page() {\n  const team = await getTeam();\n  return (\n    <main>\n      <Word text="Our team" pack="blocks" size={72} />\n      <InitialsGroup names={team.map((m) => m.name)} max={5} size={44} />\n    </main>\n  );\n}`),
+      p("There is no client directive in the package, so Next.js keeps it on the server. The motion is CSS inside the SVG and still plays."),
+      h("When a file is the better choice"),
+      ul("The same picture appears many times on one page. An image is downloaded once and reused.", "Your site blocks inline styles. An image keeps its styles inside.", "The word never changes. Download it once and skip the package."),
+    ] },
+];
+
+export const CHANGES = [
+  { date: "2026-12-29", title: "Initials, image links and a React package", items: ["Turn a list of names into matching initials", "Shapes and eight colour palettes for the whole library", "Image links for words, letters and initials", "Letter tags for any page, and a package for React", "A page for every pack, a blog and this changelog"] },
+  { date: "2026-12-29", title: "The letter library", items: ["480 letters in 12 packs, animated and still", "Word maker, ZIP downloads and a close-up for each letter", "The old library is now the Studio", "Five-second videos now save as MP4 where the browser allows it"] },
+  { date: "2026-12-29", title: "A new home page", items: ["Stickers you can throw, in light and dark", "Docs, pricing, sponsors and a 7-day trial"] },
+  { date: "2026-12-20", title: "First version", items: ["Letters you can pull, with elastic, magnet, wave, gravity and orbit motion", "PNG, HTML and share links"] },
+];

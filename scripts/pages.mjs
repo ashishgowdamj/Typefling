@@ -1,0 +1,153 @@
+/** Writes the pack, blog and changelog pages, the search and AI files, and the npm package. Usage: npm run pages */
+import { execFileSync } from "node:child_process";
+import { copyFileSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { CHARS, PACKS, PALETTES, SHAPES, TOTAL, charName, letterSvg } from "../packs.js";
+import { SITE_URL, SPONSOR_SPOTS } from "../config.js";
+import { CHANGES, POSTS } from "./posts.mjs";
+
+const ROOT = fileURLToPath(new URL("..", import.meta.url));
+const read = (f) => readFileSync(join(ROOT, f), "utf8");
+const write = (f, text) => { mkdirSync(dirname(join(ROOT, f)), { recursive: true }); writeFileSync(join(ROOT, f), text); };
+const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const uri = (svg) => `data:image/svg+xml,${encodeURIComponent(svg)}`;
+const day = (d) => new Date(`${d}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+const strip = (s) => s.replace(/<[^>]+>/g, "");
+
+/* The shell comes from index.html, so the header, theme and footer never drift apart. */
+const home = read("index.html"), cut = (a, b) => home.slice(home.indexOf(a), home.indexOf(b, home.indexOf(a)) + b.length);
+const fix = (s) => s.replace(/href="#/g, 'href="/#').replace(/\s*<button[^>]*id="sound-toggle"[\s\S]*?<\/button>/, "").replace(/aria-current="page"/g, "").replace(/ is-active/g, "");
+const HEADER = fix(cut('<header class="site-header"', "</header>")), FOOTER = fix(cut("<!--foot-->", "<!--/foot-->"));
+const THEME = cut("<script>\n    (function ()", "</script>"), FONTS = home.match(/<link\s+href="https:\/\/fonts[\s\S]*?\/>/)[0], SHARE = home.match(/content="([^"]*og-image[^"]*)"/)[1];
+
+const urls = ["/"];
+function page(path, { title, about, main, list = true, extra = "" }) {
+  if (list) urls.push(path);
+  write(path.endsWith("/") ? `${path.slice(1)}index.html` : path.slice(1), `<!DOCTYPE html>
+<html lang="en" data-theme="paper" data-ui-mode="light" data-route="page">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>${esc(title)} · Typefling</title>
+  <meta name="description" content="${esc(about)}" />
+  ${list ? `<link rel="canonical" href="${SITE_URL}${path}" />` : '<meta name="robots" content="noindex" />'}
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta property="og:title" content="${esc(title)}" />
+  <meta property="og:description" content="${esc(about)}" />
+  <meta property="og:image" content="${SHARE}" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  ${FONTS}
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/site.css" />
+  ${THEME}${extra}
+</head>
+<body>
+  ${HEADER}
+  <main class="library-shell tf-page">
+${main}
+  </main>
+  ${FOOTER}
+  <script type="module" src="/static.js"></script>
+</body>
+</html>
+`);
+}
+const tray = (lang, code) => `<div data-code data-lang="${lang}"><pre><code>${esc(code)}</code></pre></div>`;
+const intro = (back, title, meta, about) => `    <div class="library-intro">${back ? `<a class="tf-back" href="${back[0]}">← ${back[1]}</a>` : ""}<div class="intro-title-group"><h1 class="intro-title">${esc(title)}</h1>${meta ? `<p class="intro-meta">${meta}</p>` : ""}</div><p class="intro-copy">${esc(about)}</p></div>`;
+
+/* Packs */
+const free = PACKS.filter((p) => !p.pro);
+for (const p of PACKS) {
+  const sponsor = SPONSOR_SPOTS.find((s) => s.id === p.id)?.sponsor;
+  const snippets = p.pro
+    ? `<p>${p.name} is part of <a class="inline-action" href="/#pricing">Pro</a>. Download the pack from the library, then use each file like any image.</p>${tray("HTML", `<img src="${p.id}/animated/a.svg" alt="A" width="96" height="96">`)}`
+    : `<p>Use it through a link, a tag or the React package.</p>${tray("HTML", `<img src="${SITE_URL}/api/letter?text=A&pack=${p.id}" alt="A" width="96" height="96">`)}${tray("HTML", `<script type="module" src="${SITE_URL}/letters.js"></script>\n<type-word text="Hello" pack="${p.id}" size="80"></type-word>`)}${tray("React", `import { Word } from "typefling";\n\n<Word text="Hello" pack="${p.id}" size={80} />`)}`;
+  page(`/packs/${p.id}/`, { title: `${p.name} letters, animated SVG`, about: `${p.about} ${CHARS.length} characters as animated and still SVG files.`, main: `${intro(["/#library", "Library"], p.name, `${CHARS.length} characters <i>·</i> animated &amp; still <i>·</i> ${p.pro ? "Pro" : "Free"}`, p.about)}
+    <div class="tf-maker-actions" style="margin-top:20px"><a class="tf-btn is-primary" href="/#library/pack-${p.id}">Download from the library</a></div>
+    <div class="tf-sections">
+      <section class="tf-section"><div><h2>Characters</h2></div>${sponsor ? `<div class="tf-sponsor-row"><span>Sponsor</span><a class="tf-sponsor-link" href="${esc(sponsor.url)}" target="_blank" rel="noopener sponsored"><strong>${esc(sponsor.name)}</strong><span>${esc(sponsor.tagline || "")}</span></a></div>` : ""}<div class="tf-static">${CHARS.map((c) => `<figure><img loading="lazy" width="68" height="68" alt="${p.name} ${charName(c)}" src="${uri(letterSvg(p.id, c))}"><figcaption>${esc(c)}</figcaption></figure>`).join("")}</div></section>
+      <section class="tf-section"><div><h2>Use ${p.name}</h2></div>${snippets}</section>
+      <section class="tf-section"><div><h2>Other packs</h2></div><div class="tf-show-row" style="margin:6px 0;width:100%">${PACKS.filter((o) => o !== p).map((o, i) => `<a href="/packs/${o.id}/"><img loading="lazy" alt="" width="64" height="64" src="${uri(letterSvg(o.id, CHARS[i], { animated: false }))}"><span>${o.name}</span></a>`).join("")}</div></section>
+    </div>` });
+}
+
+/* Blog and changelog */
+const block = (b) => (b.p ? `<p>${b.p}</p>` : b.h ? `<h2>${esc(b.h)}</h2>` : b.ul ? `<ul>${b.ul.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>` : tray(b.lang, b.code));
+page("/blog/", { title: "Blog", about: "Short guides to lettering, motion and SVG.", main: `${intro(null, "Blog", "", "Short guides to lettering, motion and SVG.")}
+    <ul class="tf-posts">${POSTS.map((o) => `<li><a href="/blog/${o.slug}/">${esc(o.title)}</a><p>${day(o.date)} · ${o.minutes} min read</p><p>${esc(o.about)}</p></li>`).join("")}</ul>` });
+for (const o of POSTS) page(`/blog/${o.slug}/`, { title: o.title, about: o.about,
+  extra: `\n  <script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "BlogPosting", headline: o.title, description: o.about, datePublished: o.date, url: `${SITE_URL}/blog/${o.slug}/` })}</script>`,
+  main: `${intro(["/blog/", "Blog"], o.title, `${day(o.date)} <i>·</i> ${o.minutes} min read`, o.about)}\n    <article class="tf-post" style="margin-top:36px">${o.body.map(block).join("\n")}</article>` });
+page("/changelog/", { title: "Changelog", about: "What is new in Typefling.", main: `${intro(null, "Changelog", "", "What is new in Typefling.")}
+    <article class="tf-post" style="margin-top:20px">${CHANGES.map((c) => `<h2>${esc(c.title)}</h2><p>${day(c.date)}</p><ul>${c.items.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>`).join("\n")}</article>` });
+page("/404.html", { list: false, title: "Page not found", about: "This page has flung itself somewhere else.", main: `${intro(null, "Page not found", "", "There is nothing at this address. It may have moved.")}
+    <p style="margin-top:28px;display:flex">${[..."404"].map((c, i) => `<img alt="" width="120" height="120" src="${uri(letterSvg("googly", c, { color: ["#ff6a36", "#2f6bff", "#17b978"][i] }))}">`).join("")}</p>
+    <div class="tf-maker-actions" style="margin-top:24px"><a class="tf-btn is-primary" href="/">Go home</a><a class="tf-btn" href="/#library">Open the library</a></div>` });
+
+/* Search engines and AI assistants */
+write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${SITE_URL}${u}</loc></url>`).join("\n")}\n</urlset>\n`);
+write("robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
+const llms = `# Typefling
+
+> Animated SVG letters, words and initials, plus <type-fling>, a tag for text people can grab and throw. No dependencies.
+
+## Links
+- Library: ${SITE_URL}/#library
+- Docs: ${SITE_URL}/#docs
+- Pricing: ${SITE_URL}/#pricing
+- Full reference: ${SITE_URL}/llms-full.txt
+- Source: https://github.com/ashishgowdamj/Typefling
+
+## Packs (${TOTAL} characters: ${PACKS.length} packs of ${CHARS.length})
+${PACKS.map((p) => `- ${p.name} (${p.id}, ${p.pro ? "Pro" : "free"}): ${p.about} ${SITE_URL}/packs/${p.id}/`).join("\n")}
+
+## Free and Pro
+Free: ${free.map((p) => p.name).join(", ")}, still words from those packs, the tags, the React package, image links and the Studio. Pro: the other ${PACKS.length - free.length} packs, moving words in one SVG, and SVG, React and video exports. Check the pricing page to see whether Pro is on sale.
+`;
+write("llms.txt", llms);
+const opts = `- pack: ${free.map((p) => p.id).join(", ")} (initials also accept any)\n- palette: ${Object.keys(PALETTES).join(", ")}\n- shape: ${SHAPES.join(", ")} (letters and initials)\n- color: six hex digits\n- size: height in pixels, 16 to 1024 in image links\n- letters: 1 or 2 (initials)\n- animated: false for a still (letters and initials; words are always still)`;
+write("llms-full.txt", `${llms}
+## Options
+${opts}
+
+## Letter tags
+\`\`\`html
+<script type="module" src="${SITE_URL}/letters.js"></script>
+<type-letter text="A" pack="pixel" size="96"></type-letter>
+<type-word text="Hello" pack="blocks" size="80"></type-word>
+<type-initials name="Maria Lopez" size="48"></type-initials>
+\`\`\`
+
+## React
+Install with \`npm install ${SITE_URL}/typefling.tgz\`. No hooks, so it works in Server Components.
+\`\`\`jsx
+import { Initials, InitialsGroup, Letter, Word } from "typefling";
+<Initials name="Maria" size={48} shape="circle" />
+<InitialsGroup names={["Maria", "Kenji", "Ada"]} max={2} size={44} />
+\`\`\`
+Other entries: \`typefling/core\` (returns SVG text) and \`typefling/web\` (registers the tags).
+
+## Image links
+- ${SITE_URL}/api/word?text=Hello&pack=blocks
+- ${SITE_URL}/api/letter?text=A&pack=pixel&shape=circle
+- ${SITE_URL}/api/initials?name=Maria
+
+## Text people can grab
+\`\`\`html
+<script src="${SITE_URL}/typefling.js" defer></script>
+<type-fling text="Hello there" mode="elastic"></type-fling>
+\`\`\`
+Modes: elastic, magnet, wave, gravity, orbit.
+
+## Guides
+${POSTS.map((o) => `- ${o.title}: ${SITE_URL}/blog/${o.slug}/`).join("\n")}
+`);
+
+/* The package: free packs only */
+for (const [from, to] of [["letters-core.js", "core.js"], ["letters.js", "web.js"], ["letters-react.js", "index.js"]]) write(`npm/${to}`, read(from).replaceAll("./letters-core.js", "./core.js"));
+execFileSync("npm", ["pack", "--silent", "--pack-destination", ROOT], { cwd: join(ROOT, "npm") });
+renameSync(join(ROOT, `typefling-${JSON.parse(read("npm/package.json")).version}.tgz`), join(ROOT, "typefling.tgz"));
+console.log(`${urls.length} pages, llms.txt, sitemap and typefling.tgz written`);
