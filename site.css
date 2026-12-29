@@ -20,10 +20,10 @@ html { scrollbar-width: none; }
 
 /* Home: five posters, then the code */
 html:not([data-route="library"]) .floating-dock-wrap { display: none !important; }
-html[data-route="home"] .site-header { position: absolute; inset: 0 0 auto; background: none; backdrop-filter: none; -webkit-backdrop-filter: none; color: #2b0718; }
-html[data-route="home"] .site-header :is(.brand-link, .nav-link, .theme-icon-btn, .github-pill) { color: #2b0718; }
+html[data-route="home"] .site-header { position: absolute; inset: 0 0 auto; background: none; backdrop-filter: none; -webkit-backdrop-filter: none; color: #1f0800; }
+html[data-route="home"] .site-header :is(.brand-link, .nav-link, .theme-icon-btn, .github-pill) { color: #1f0800; }
 .tf-poster, .tf-band { background: var(--sheet); color: var(--mark); }
-.tf-poster { --sheet: #ff8ac9; --mark: #2b0718; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; height: 100svh; min-height: 540px; padding: 92px clamp(16px, 3.2vw, 44px) 26px; overflow: hidden; }
+.tf-poster { --sheet: #ff5a26; --mark: #1f0800; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; height: 100svh; min-height: 540px; padding: 92px clamp(16px, 3.2vw, 44px) 26px; overflow: hidden; }
 .tf-poster-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 40px; }
 .tf-poster h1 { margin: 0; font: 700 clamp(1.5rem, 2.5vw, 2.25rem)/1.1 var(--font-display); letter-spacing: -0.04em; }
 .tf-poster-top p { max-width: 34ch; margin: 0; font-size: 1rem; line-height: 1.45; }
