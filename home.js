@@ -1,4 +1,5 @@
 import { STICKER_ITEMS, EMOJI_ITEMS } from "./art.js";
+import { FESTIVE, FESTIVE_ITEMS, FESTIVE_PICK, initFestive } from "./festive.js";
 import { copyText } from "./pages.js";
 import { SITE_URL } from "./config.js";
 
@@ -71,7 +72,8 @@ export function initHome() {
       if (b.x < b.r) hit(b, 1, 0, b.r - b.x);
       if (b.x > W - b.r) hit(b, -1, 0, b.x - W + b.r);
       if (b.y < b.r) hit(b, 0, 1, b.r - b.y);
-      if (b.y > H - b.r) hit(b, 0, -1, b.y - H + b.r);
+      const floor = FESTIVE ? H * 0.95 : H; // stickers rest on the snow
+      if (b.y > floor - b.r) hit(b, 0, -1, b.y - floor + b.r);
       for (let j = i + 1; j < bodies.length; j++) {
         const o = bodies[j], dx = b.x - o.x, dy = b.y - o.y, d = Math.hypot(dx, dy) || 0.01, R = (b.r + o.r) * 0.94;
         if (d < R) hit(b, dx / d, dy / d, R - d, o);
@@ -101,8 +103,8 @@ export function initHome() {
     if (first) {
       W = w; H = h; held = null; bodies = [];
       field.replaceChildren();
-      const all = [...STICKER_ITEMS, ...EMOJI_ITEMS], size = narrow ? 29 : Math.max(38, Math.min(56, w / 25));
-      (narrow ? NARROW : WIDE).forEach(([x, y], i) => add(all.find((s) => s.id === PICK[i]), x * W, y * H, size * (0.92 + (i % 3) * 0.1), i));
+      const all = [...STICKER_ITEMS, ...EMOJI_ITEMS, ...FESTIVE_ITEMS], pick = FESTIVE ? FESTIVE_PICK : PICK, size = narrow ? 29 : Math.max(38, Math.min(56, w / 25));
+      (narrow ? NARROW : WIDE).forEach(([x, y], i) => add(all.find((s) => s.id === pick[i]), x * W, y * H, size * (0.92 + (i % 3) * 0.1), i));
     } else {
       for (const b of bodies) { b.x *= w / W; b.y *= h / H; }
       W = w; H = h;
@@ -112,6 +114,7 @@ export function initHome() {
   }
   new ResizeObserver(layout).observe(field);
   layout();
+  initFestive();
 
   const copy = document.getElementById("desk-copy");
   copy.addEventListener("click", async () => {
