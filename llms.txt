@@ -3,9 +3,9 @@
 > Animated SVG letters, words and initials, plus <type-fling>, a tag for text people can grab and throw. No dependencies.
 
 ## Links
-- Library: https://typefling.vortexlane.in/#library
-- Docs: https://typefling.vortexlane.in/#docs
-- Pricing: https://typefling.vortexlane.in/#pricing
+- Library: https://typefling.vortexlane.in/library/
+- Docs: https://typefling.vortexlane.in/docs/
+- Pricing: https://typefling.vortexlane.in/pricing/
 - Terms of service: https://typefling.vortexlane.in/terms/
 - Refunds and cancellation: https://typefling.vortexlane.in/refunds/
 - Privacy policy: https://typefling.vortexlane.in/privacy/

@@ -17,7 +17,7 @@ import { SPECIMEN_COLLECTIONS, STICKER_ITEMS, EMOJI_ITEMS, ANIMATION_PRESETS } f
 import { initHome } from "./home.js";
 import { initLibrary, initShowcase } from "./library.js";
 import { initPages } from "./pages.js";
-import { TRIAL_DAYS } from "./config.js";
+import { ROUTES, TRIAL_DAYS } from "./config.js";
 import { access, refreshLicense, startTrial } from "./pro.js";
 
 const stageEl = document.getElementById("stage");
@@ -608,18 +608,31 @@ promptForm.addEventListener("submit", (e) => {
   stageEl.scrollIntoView({ behavior: engine.reducedMotion ? "auto" : "smooth", block: "center" });
 });
 
-// Pages live at #home, #library, #studio, #docs, #pricing and #sponsor. "#docs/docs-react" also scrolls to that section.
+// Pages live at /, /library/, /studio/, /docs/, /pricing/ and /sponsor/. "/docs/#docs-react" also scrolls to that section.
 const VIEWS = Object.fromEntries(
   ["home", "library", "studio", "docs", "pricing", "sponsor"].map((r) => [r, document.getElementById(`view-${r}`)])
 );
-const TITLES = { home: "Typefling: type people can grab", library: "Library · Typefling", studio: "Studio · Typefling", docs: "Docs · Typefling", pricing: "Pricing · Typefling", sponsor: "Sponsor · Typefling" };
+const TITLES = { home: "Typefling: type people can grab", ...Object.fromEntries(Object.entries(ROUTES).map(([r, o]) => [r, `${o.title} · Typefling`])) };
 
-function setRoute(hash, { initial = false } = {}) {
-  const [name, section] = hash.replace(/^#/, "").split("/");
+/** Which page and section an address means. Also understands the older "/#docs/docs-react" style. */
+function readAddress() {
+  const page = location.pathname.split("/")[1], hash = decodeURIComponent(location.hash.slice(1));
+  if (VIEWS[page]) return [page, hash];
+  const [name, section = ""] = hash.split("/");
   // The studio used to live at #library, so older links to its sections still land there.
   const inStudio = name === "shortcuts" || (name === "library" && section && VIEWS.studio.querySelector(`#${CSS.escape(section)}`));
-  const route = inStudio ? "studio" : VIEWS[name] ? name : "home";
-  const target = document.getElementById(name === "shortcuts" ? "shortcuts" : section || "");
+  if (inStudio) return ["studio", section || "shortcuts"];
+  if (VIEWS[name]) return [name, section];
+  // A shared phrase opens in the studio.
+  const shared = ["text", "mode", "font", "theme"].some((k) => new URLSearchParams(location.search).has(k));
+  return [shared ? "studio" : "home", ""];
+}
+const addressOf = (route, section) => (route === "home" ? "/" : `/${route}/`) + location.search + (section ? `#${section}` : "");
+
+function setRoute({ initial = false } = {}) {
+  const [route, section] = readAddress();
+  if (location.pathname + location.search + location.hash !== addressOf(route, section)) history.replaceState(null, "", addressOf(route, section));
+  const target = section ? document.getElementById(section) : null;
   const changed = initial || state.route !== route;
   if (!changed) {
     if (target) target.scrollIntoView({ behavior: engine.reducedMotion ? "instant" : "smooth" });
@@ -645,7 +658,16 @@ function setRoute(hash, { initial = false } = {}) {
   else if (document.startViewTransition && !engine.reducedMotion && !document.hidden) document.startViewTransition(swap).finished.catch(() => {});
   else swap();
 }
-window.addEventListener("hashchange", () => setRoute(location.hash));
+window.addEventListener("popstate", () => setRoute());
+document.addEventListener("click", (e) => {
+  const a = e.target.closest?.("a[href]");
+  if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target || a.hasAttribute("download") || a.origin !== location.origin) return;
+  const page = a.pathname.split("/")[1];
+  if (a.pathname !== "/" && !(VIEWS[page] && page !== "home")) return;
+  e.preventDefault();
+  if (a.href !== location.href) history.pushState(null, "", a.href);
+  setRoute();
+});
 
 // Sticky "On this page" Section Index Observer
 function initSectionObserver() {
@@ -1087,7 +1109,7 @@ initShowcase();
 initLibrary({ withPro });
 initSectionObserver();
 refreshLicense();
-setRoute(hasCustomUrlScene && /^#?(library)?$/.test(location.hash) ? "#studio" : location.hash || "#home", { initial: true });
+setRoute({ initial: true });
 if (urlState.phrase) {
   phraseInput.value = urlState.phrase.slice(0, MAX_CHARS);
   state.phrase = phraseInput.value;

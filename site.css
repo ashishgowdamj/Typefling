@@ -13,6 +13,8 @@ html { scrollbar-width: none; }
 .brand-link:hover i { transform: translate(0.16em, -0.2em) rotate(38deg); }
 .primary-nav { gap: 22px; }
 .nav-link, .nav-link:hover, .nav-link.is-active { padding: 6px 0; font: 600 0.9375rem/1.2 var(--font-display); letter-spacing: -0.015em; }
+/* Phones keep a tapped link "hovered", which looked like a second selected page. */
+@media (hover: none) { .nav-link:hover:not(.is-active) { color: var(--chrome-muted); } html[data-route="home"] .site-header .nav-link:hover { color: var(--desk-ink); } }
 .nav-link.is-active { box-shadow: inset 0 -3px 0 var(--nav-gold); }
 .header-actions { gap: 4px; }
 .github-pill, .github-pill:hover { height: 34px; padding: 0 8px; background: none; box-shadow: none; transform: none; color: inherit; font: 600 0.875rem var(--font-display); }
@@ -131,8 +133,9 @@ a.inline-action { color: var(--chrome-ink); }
 html[data-ui-mode="dark"] .tf-tray { --k: #d8a6ff; --s: #7ee787; --t: #79c0ff; --a: #ffa657; --n: #79c0ff; }
 .tf-tray-head { display: flex; align-items: center; height: 33px; padding: 0 11px 4px; font-size: 0.8125rem; font-weight: 540; }
 .tf-tray-card { border-radius: 11px; background: var(--page-bg); box-shadow: 0 0 0 1px var(--chrome-rule); overflow: hidden; }
-.tf-tray pre { margin: 0; padding: 13px 46px 13px 16px; overflow-x: auto; font: 450 0.8125rem/1.65 var(--font-code); }
+.tf-tray pre { margin: 0; padding: 13px 16px; overflow-x: auto; font: 450 0.8125rem/1.65 var(--font-code); }
 .tf-tray-copy { position: absolute; top: 7px; right: 8px; display: grid; place-items: center; width: 30px; height: 30px; padding: 0; border: 0; border-radius: 8px; background: none; color: var(--chrome-muted); cursor: pointer; }
+.tf-tray:not(:has(.tf-tray-head)) pre { margin-right: 44px; }
 .tf-tray:not(:has(.tf-tray-head)) .tf-tray-copy { top: 12px; right: 12px; background: var(--page-bg); }
 .tf-tray-copy:hover { color: var(--chrome-ink); }
 .tok-comment { color: var(--chrome-muted); } .tok-string { color: var(--s); } .tok-tag { color: var(--t); } .tok-keyword { color: var(--k); } .tok-attr { color: var(--a); } .tok-number { color: var(--n); }

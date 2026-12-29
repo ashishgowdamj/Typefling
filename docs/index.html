@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html data-route="docs" lang="en" data-theme="paper" data-ui-mode="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Docs: HTML tags, React and image links · Typefling</title>
+  <meta name="description" content="Add moving letters, words and initials to any page with one tag, the React package or a plain image link." />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Docs: HTML tags, React and image links · Typefling" />
+  <meta property="og:description" content="Add moving letters, words and initials to any page with one tag, the React package or a plain image link." />
+  <meta property="og:url" content="https://typefling.vortexlane.in/docs/" />
+  <meta property="og:image" content="https://typefling.vortexlane.in/og-image.png?v=4" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Make type misbehave, in big letters surrounded by colourful stickers" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Docs: HTML tags, React and image links · Typefling" />
+  <meta name="twitter:description" content="Add moving letters, words and initials to any page with one tag, the React package or a plain image link." />
+  <meta name="twitter:image" content="https://typefling.vortexlane.in/og-image.png?v=4" />
+  <link rel="canonical" href="https://typefling.vortexlane.in/docs/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500..800;1,6..96,500..700&family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/site.css" />
+  <script>
+    (function () {
+      try {
+        var params = new URLSearchParams(location.search);
+        var saved = localStorage.getItem("typefling-ui-mode");
+        var sysDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        var mode = params.get("ui") || saved || (sysDark ? "dark" : "light");
+        if (mode !== "dark" && mode !== "light") mode = "light";
+        document.documentElement.dataset.uiMode = mode;
+        if (!params.get("theme") && mode === "dark") {
+          document.documentElement.dataset.theme = "obsidian";
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <!-- Sticky Top Navigation Bar (Clean 3-column layout) -->
+  <header class="site-header" aria-label="Primary navigation">
+    <div class="header-inner">
+      <a href="/" class="brand-link" aria-label="Typefling home">
+        <span class="brand-wordmark">typeflin<i>g</i></span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Main">
+        <a href="/library/" class="nav-link" data-nav="library"><span>Library</span></a>
+        <a href="/studio/" class="nav-link" data-nav="studio"><span>Studio</span></a>
+        <a href="/docs/" class="nav-link is-active" aria-current="page" data-nav="docs"><span>Docs</span></a>
+        <a href="/pricing/" class="nav-link" data-nav="pricing"><span>Pricing</span></a>
+        <a href="/sponsor/" class="nav-link" data-nav="sponsor"><span>Sponsor</span></a>
+      </nav>
+
+      <div class="header-actions">
+
+        <button
+          type="button"
+          class="theme-icon-btn"
+          id="sound-toggle"
+          aria-pressed="false"
+          aria-label="Enable tactile sound"
+          title="Toggle tactile sound (muted by default)"
+        >
+          <svg class="icon-sound-off" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M2.5 6v4h3l4 3V3l-4 3h-3z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" />
+            <path d="M12 6l3 4M15 6l-3 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+          </svg>
+          <svg class="icon-sound-on" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M2.5 6v4h3l4 3V3l-4 3h-3z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" />
+            <path d="M11.8 5.2a4 4 0 010 5.6M13.6 3.5a6.5 6.5 0 010 9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+          </svg>
+        </button>
+        <a
+          href="https://github.com/ashishgowdamj/Typefling"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="github-pill"
+          id="github-link"
+          aria-label="View Typefling on GitHub"
+          title="View Typefling on GitHub"
+        >
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z" />
+          </svg>
+          
+          <span class="github-stars" id="github-stars">GitHub</span>
+        </a>
+
+        <button
+          type="button"
+          class="theme-icon-btn"
+          id="ui-mode-toggle"
+          aria-pressed="false"
+          aria-label="Switch to dark mode"
+          title="Switch Light / Dark mode"
+        >
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <circle cx="8" cy="8" r="3.1" stroke="currentColor" stroke-width="1.5" />
+            <path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+          </svg>
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M13.2 9.9A5.5 5.5 0 016.1 2.8a5.5 5.5 0 107.1 7.1z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Home -->
+  <main class="tf-home" id="view-home" hidden>
+    <section class="tf-desk">
+      <div class="tf-desk-field" id="desk-field" aria-hidden="true"></div>
+      <div class="tf-desk-mid">
+        <p class="tf-supported" data-sponsor="title"><span>Supported by</span></p>
+        <h1 aria-label="Make type misbehave"><type-fling text="Make type"></type-fling><type-fling text="misbehave"></type-fling></h1>
+        <p class="tf-desk-line">Fling the letters. Move the stickers. Then put it on your own site with one tag.</p>
+        <div class="tf-desk-row">
+          <a class="tf-go" href="/library/">Open the library</a>
+          <button class="tf-tag" id="desk-copy" type="button" aria-label="Copy the embed code"><code>&lt;type-fling&gt;</code><span class="tf-copy-icon"><svg class="tf-sheets" viewBox="0 0 18 18" fill="none"><rect x="6" y="6" width="9" height="9" rx="1.750"/><path d="M11.500 3.750A1.750 1.750 0 009.750 2H4a2 2 0 00-2 2v5.750a1.750 1.750 0 001.750 1.750"/></svg><svg class="tf-tick" viewBox="0 0 18 18" fill="none"><path d="M4 9.250l3.250 3.250L14 5.750"/></svg></span></button>
+        </div>
+        <p class="sr-only" id="desk-status" role="status"></p>
+      </div>
+    </section>
+
+    <div class="tf-bands">
+      <section class="tf-band is-magnet">
+        <type-fling text="closer" mode="magnet"></type-fling>
+        <p><b>Magnet</b> Letters lean in to your pointer.</p>
+      </section>
+      <section class="tf-band is-wave">
+        <type-fling text="ripple" mode="wave"></type-fling>
+        <p><b>Wave</b> A swell follows you along the word.</p>
+      </section>
+      <section class="tf-band is-gravity">
+        <type-fling text="heavy" mode="gravity"></type-fling>
+        <p><b>Gravity</b> Letters sag when you come near.</p>
+      </section>
+      <section class="tf-band is-orbit">
+        <type-fling text="drift" mode="orbit"></type-fling>
+        <p><b>Orbit</b> Letters never quite sit still.</p>
+      </section>
+    </div>
+
+    <section class="tf-show">
+      <h2><span data-total></span> letters that move by themselves.</h2>
+      <p>Twelve packs, A to Z and 0 to 9. Each one is a small SVG file, animated or still.</p>
+      <div class="tf-show-row" id="home-letters"></div>
+      <a class="tf-go" href="/library/">See every pack</a>
+    </section>
+
+    <section class="tf-own">
+      <div>
+        <h2>Two lines, and it's on your site.</h2>
+        <p>It takes the font, size and colour your page already uses. There is nothing to install.</p>
+        <p class="tf-own-links"><a class="inline-action" href="/docs/">Read the docs</a> <a class="inline-action" href="/pricing/">See pricing</a></p>
+      </div>
+      <div data-snippet="install"></div>
+    </section>
+
+
+  </main>
+
+  <!-- Library: letter packs -->
+  <main class="library-shell tf-page" id="view-library" hidden>
+    <div class="library-intro">
+      <div class="intro-title-group"><h1 class="intro-title">Library</h1><p class="intro-meta"><span id="lib-count"></span> <i>·</i> <span id="lib-packs"></span> <i>·</i> animated &amp; still <i>·</i> <a class="inline-action" href="/sponsor/">Sponsor a pack</a></p></div>
+      <p class="intro-copy">Letters that move by themselves, with no JavaScript. Take one, a whole pack, or <button type="button" class="inline-action" id="lib-all"></button><span class="tf-pro">Pro</span>, or jump to the <a class="inline-action" href="/docs/#docs-packs">docs</a>.</p>
+      <p class="intro-copy">Which pack fits my project? <a class="inline-action" id="lib-ask" target="_blank" rel="noopener">Ask ChatGPT</a></p>
+      <div class="tf-sponsor-row" data-sponsor="title"><span>Sponsor</span></div>
+    </div>
+
+    <section class="tf-maker" id="word-maker" aria-label="Word maker">
+      <div class="tf-maker-top"><label for="word-input">Write a word</label><div class="tf-seg" id="lib-motion" role="group" aria-label="Motion"><button type="button" value="animated" aria-pressed="true">Animated</button><button type="button" value="still" aria-pressed="false">Still</button></div></div>
+      <input id="word-input" type="text" maxlength="16" value="Hello!" autocomplete="off" spellcheck="false" />
+      <div class="tf-maker-stage" id="word-stage"></div>
+      <div class="tf-chips tf-maker-packs" id="word-packs" role="group" aria-label="Pack"></div>
+      <div class="tf-maker-actions" id="word-actions">
+        <button type="button" class="tf-btn is-primary" value="svg">Download SVG</button>
+        <button type="button" class="tf-btn" value="copy">Copy SVG <span class="tf-copy-icon"><svg class="tf-sheets" viewBox="0 0 18 18" fill="none"><rect x="6" y="6" width="9" height="9" rx="1.750"/><path d="M11.500 3.750A1.750 1.750 0 009.750 2H4a2 2 0 00-2 2v5.750a1.750 1.750 0 001.750 1.750"/></svg><svg class="tf-tick" viewBox="0 0 18 18" fill="none"><path d="M4 9.250l3.250 3.250L14 5.750"/></svg></span></button>
+        <button type="button" class="tf-btn" value="png">PNG</button>
+      </div>
+      <p class="tf-note" id="word-note" role="status"></p>
+    </section>
+
+    <section class="tf-maker" id="initials" aria-label="Initials">
+      <div class="tf-maker-top"><label for="name-input">Names, separated by commas</label><div class="tf-seg" id="name-letters" role="group" aria-label="Letters"><button type="button" value="1" aria-pressed="true">1 letter</button><button type="button" value="2" aria-pressed="false">2 letters</button></div></div>
+      <input id="name-input" type="text" maxlength="160" value="Maria, Kenji, Ada, Omar, Lin" autocomplete="off" spellcheck="false" />
+      <div class="tf-names" id="name-stage"></div>
+      <div class="tf-chips" id="name-packs" role="group" aria-label="Pack"></div>
+      <div class="tf-maker-actions" id="name-actions"><button type="button" class="tf-btn is-primary" value="files">Download SVGs</button><button type="button" class="tf-btn" value="link">Copy image link</button></div>
+      <p>The same name always gets the same letter, pack and colour, so it works as a profile picture for people without a photo.</p>
+      <p class="tf-note" id="name-note" role="status"></p>
+    </section>
+
+    <div class="tf-packs" id="pack-list"></div>
+    <div class="tf-look" role="group" aria-label="Shape and colours"><div id="look-shapes" role="group" aria-label="Shape"></div><label><span id="look-dots" aria-hidden="true"></span><span class="sr-only">Colours</span><select id="look-palette"></select></label></div>
+    <aside class="page-index" aria-label="On this page"><div class="page-index-sticky"><h2 class="index-title">On this page</h2><nav class="index-nav" id="pack-index"></nav></div></aside>
+  </main>
+
+  <dialog class="tf-dialog" id="letter-dialog" aria-labelledby="letter-title">
+    <div class="tf-dialog-head"><h2 id="letter-title"></h2><button type="button" class="icon-btn" data-close aria-label="Close"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4L12 12M12 4L4 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /></svg></button></div>
+    <div class="tf-dialog-stage" id="letter-stage"></div>
+    <div class="tf-dialog-row"><div class="tf-swatches" id="letter-colors"></div><div class="tf-seg" id="letter-motion" role="group" aria-label="Motion"><button type="button" value="animated" aria-pressed="true">Animated</button><button type="button" value="still" aria-pressed="false">Still</button></div></div>
+    <div class="tf-maker-actions" id="letter-actions">
+      <button type="button" class="tf-btn is-primary" value="svg">Download SVG</button>
+      <button type="button" class="tf-btn" value="copy">Copy SVG <span class="tf-copy-icon"><svg class="tf-sheets" viewBox="0 0 18 18" fill="none"><rect x="6" y="6" width="9" height="9" rx="1.750"/><path d="M11.500 3.750A1.750 1.750 0 009.750 2H4a2 2 0 00-2 2v5.750a1.750 1.750 0 001.750 1.750"/></svg><svg class="tf-tick" viewBox="0 0 18 18" fill="none"><path d="M4 9.250l3.250 3.250L14 5.750"/></svg></span></button>
+      <button type="button" class="tf-btn" value="png">PNG</button>
+    </div>
+    <p class="tf-note" id="letter-note" role="status"></p>
+  </dialog>
+
+  <!-- VIEW 2: LIBRARY & STUDIO (Centered 660px Column + Floating Right TOC) -->
+  <div class="library-shell" id="view-studio" hidden>
+    <div class="main-column">
+      <section class="library-intro" id="library-intro">
+        <div class="intro-title-group">
+          <h1 class="intro-title">Studio</h1>
+          <p class="intro-meta">16 type styles <i>·</i> 10 stickers <i>·</i> 10 emoji <i>·</i> 6 motions</p>
+        </div>
+        <p class="intro-copy">
+          Type a phrase, then grab the letters. Take it with you as
+          <button type="button" class="inline-action" id="specs-btn"><span id="specs-label">code</span></button>,
+          <button type="button" class="inline-action" id="intro-png-btn">PNG</button>,
+          <button type="button" class="inline-action" id="export-svg-btn">SVG</button><span class="tf-pro">Pro</span>, a
+          <button type="button" class="inline-action" id="record-clip-btn"><span id="record-label">5s video</span></button><span class="tf-pro">Pro</span>, or a
+          <button type="button" class="inline-action" id="share-btn"><span id="share-label">share link</span></button>. You can also
+          <button type="button" class="inline-action" id="share-x-btn">post it on X</button>.
+        </p>
+        <div class="tf-sponsor-row" data-sponsor="title"><span>Sponsor</span></div>
+        <form class="tf-describe" id="prompt-form">
+          <label for="prompt-input">Describe it</label>
+          <input id="prompt-input" type="text" maxlength="120" placeholder='Bouncy "Launch day" in cobalt with a rocket' autocomplete="off" />
+          <button type="submit" class="collection-action">Make it</button>
+        </form>
+      </section>
+
+      <div id="library-stage-slot">
+        <!-- Live Interactive Playground Stage (moves between Home & Library) -->
+        <section class="playground-section" id="playground" aria-label="Interactive kinetic typography stage">
+        <div class="stage" id="stage" tabindex="-1">
+          <canvas class="stage-canvas" id="stage-canvas" aria-hidden="true"></canvas>
+
+          <div class="artboard-chrome" aria-hidden="true">
+            <div class="artboard-top-bar">
+              <div class="specimen-tag">
+                <span class="specimen-code">TF—01</span>
+                <svg class="oscilloscope" id="oscilloscope" width="64" height="16" viewBox="0 0 76 20" fill="none">
+                  <path id="osc-path" d="M2 10 L74 10" stroke="var(--accent)" stroke-width="1.6" stroke-linecap="round" />
+                </svg>
+              </div>
+              <div class="live-readout" id="telemetry">Elastic</div>
+            </div>
+            <div class="artboard-horizon"></div>
+          </div>
+
+          <div
+            class="type-layer"
+            id="type-layer"
+            data-font="bricolage"
+            data-size="md"
+            data-tracking="normal"
+            data-case="normal"
+            role="region"
+            aria-label="Live kinetic letters"
+          ></div>
+        </div>
+
+        <!-- Clean Stage Input & Pulse Bar -->
+        <div class="stage-command-bar">
+          <label class="sr-only" for="phrase-input">Phrase to animate</label>
+          <div class="command-input-wrap">
+            <span class="command-aa" aria-hidden="true">Aa</span>
+            <input
+              id="phrase-input"
+              class="phrase-input"
+              type="text"
+              maxlength="40"
+              value="Pull &amp; Fling"
+              placeholder="Type a phrase…"
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <span class="char-count" id="char-count" aria-hidden="true">12/40</span>
+            <button type="button" class="icon-btn" id="clear-btn" aria-label="Clear phrase" title="Clear phrase">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M4 4L12 12M12 4L4 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="command-actions">
+            <button type="button" class="cmd-btn cmd-primary" id="pulse-btn" title="Send shockwave pulse (Space)">
+              <span>Pulse</span>
+            </button>
+            <button type="button" class="cmd-btn" id="reset-btn" title="Settle the letters (Esc)">
+              <span>Reset</span>
+            </button>
+            <button type="button" class="cmd-btn" id="export-png-btn" title="Save PNG poster">
+              <span>PNG</span>
+            </button>
+          </div>
+        </div>
+        </section>
+      </div>
+
+      <!-- Grouped Specimen Gallery (rendered dynamically from specimens.js) -->
+      <div class="gallery-groups" id="gallery-groups"></div>
+
+      <!-- Stickers Section -->
+      <section class="collection-section" id="stickers-section">
+        <div class="collection-header">
+          <div class="collection-title-wrap">
+            <h2 class="collection-title">Stickers</h2>
+            <span class="collection-meta">10 to throw on the stage</span>
+          </div>
+          <button type="button" class="collection-action" id="clear-sticker-btn">Clear sticker</button>
+        </div>
+        <div class="specimen-grid" id="stickers-grid"></div>
+      </section>
+
+      <!-- Emoji Section -->
+      <section class="collection-section" id="emoji-section">
+        <div class="collection-header">
+          <div class="collection-title-wrap">
+            <h2 class="collection-title">Emoji</h2>
+            <span class="collection-meta">10 drawn to match</span>
+          </div>
+        </div>
+        <div class="specimen-grid" id="emoji-grid"></div>
+      </section>
+
+      <!-- Animations Section -->
+      <section class="collection-section" id="animations-section">
+        <div class="collection-header">
+          <div class="collection-title-wrap">
+            <h2 class="collection-title">Motions</h2>
+            <span class="collection-meta">6 presets</span>
+          </div>
+        </div>
+        <div class="anim-grid" id="animations-grid"></div>
+      </section>
+
+      <!-- Compact Keyboard & Accessibility Strip -->
+      <section class="shortcuts-section" id="shortcuts" aria-label="Keyboard and accessibility controls">
+        <div class="shortcuts-head">
+          <h2 class="section-heading">Shortcuts</h2>
+          <button
+            type="button"
+            class="motion-pill"
+            id="motion-toggle"
+            aria-pressed="false"
+            title="Toggle reduced motion"
+          >
+            <span class="motion-dot" aria-hidden="true"></span>
+            <span id="motion-label">Motion: Full</span>
+          </button>
+        </div>
+        <div class="shortcut-list">
+          <div class="shortcut-item"><kbd>Drag</kbd><span>Grab &amp; fling any letter</span></div>
+          <div class="shortcut-item"><kbd>Space</kbd><span>Send a pulse</span></div>
+          <div class="shortcut-item"><kbd>Esc</kbd><span>Settle the letters</span></div>
+          <div class="shortcut-item"><kbd>Tab</kbd><span>Move between letters</span></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Floating Right "On this page" Section Index -->
+    <aside class="page-index" aria-label="On this page">
+      <div class="page-index-sticky">
+        <h2 class="index-title">On this page</h2>
+        <nav class="index-nav" id="index-nav">
+          <a href="/studio/#playground" class="index-link" data-section="playground" aria-current="location">Playground</a>
+          <a href="/studio/#spring-bounce" class="index-link" data-section="spring-bounce">Spring &amp; Bounce</a>
+          <a href="/studio/#editorial-serif" class="index-link" data-section="editorial-serif">Editorial &amp; Serif</a>
+          <a href="/studio/#magnetic-wave" class="index-link" data-section="magnetic-wave">Magnetic &amp; Wave</a>
+          <a href="/studio/#gravity-orbit" class="index-link" data-section="gravity-orbit">Gravity &amp; Orbit</a>
+          <a href="/studio/#stickers-section" class="index-link" data-section="stickers-section">Stickers</a>
+          <a href="/studio/#emoji-section" class="index-link" data-section="emoji-section">Emoji</a>
+          <a href="/studio/#animations-section" class="index-link" data-section="animations-section">Motions</a>
+          <a href="/studio/#shortcuts" class="index-link" data-section="shortcuts">Shortcuts</a>
+        </nav>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Docs -->
+  <main class="library-shell tf-page" id="view-docs">
+    <div class="library-intro">
+      <div class="intro-title-group"><h1 class="intro-title">Docs</h1><p class="intro-meta"><code>&lt;type-fling&gt;</code> <i>·</i> one file <i>·</i> no dependencies</p></div>
+      <p class="intro-copy">Add type people can grab to any page. Load one script, write one tag, and style it with the CSS you already know.</p>
+      <p class="intro-copy">Is it right for my project? <a class="inline-action" id="docs-ask" target="_blank" rel="noopener">Ask ChatGPT</a></p>
+      <div class="tf-sponsor-row" data-sponsor="title"><span>Sponsor</span></div>
+    </div>
+    <div class="tf-try">
+      <div class="tf-try-field"><label for="try-input">Try a word</label><input id="try-input" type="text" maxlength="24" value="Typefling" autocomplete="off" spellcheck="false" /></div>
+      <div class="tf-live"><type-fling id="try-live" text="Typefling"></type-fling></div>
+      <div class="tf-chips" id="mode-pick" role="group" aria-label="Motion"><button type="button" data-mode="elastic" aria-pressed="true">Elastic</button><button type="button" data-mode="magnet" aria-pressed="false">Magnet</button><button type="button" data-mode="wave" aria-pressed="false">Wave</button><button type="button" data-mode="gravity" aria-pressed="false">Gravity</button><button type="button" data-mode="orbit" aria-pressed="false">Orbit</button></div>
+      <div id="try-code"></div>
+    </div>
+    <div class="tf-sections">
+      <section class="tf-section" id="docs-install"><div><h2>Install</h2><p>Paste this into any HTML page.</p></div><div data-snippet="install"></div><p>Would you rather host it yourself? <a class="inline-action" href="/typefling.js" download>Download typefling.js</a> and point the script at your copy.</p><div data-snippet="selfhost"></div></section>
+      <section class="tf-section" id="docs-attributes"><div><h2>Attributes</h2></div><dl class="tf-rows"><div><dt><code>text</code></dt><dd>The words to show.</dd></div><div><dt><code>mode</code></dt><dd><code>elastic</code>, <code>magnet</code>, <code>wave</code>, <code>gravity</code> or <code>orbit</code>. Starts as <code>elastic</code>.</dd></div><div><dt><code>k</code></dt><dd>How hard letters pull back, from 40 to 800. Starts at 260.</dd></div><div><dt><code>c</code></dt><dd>How fast they settle, from 2 to 60. Lower is bouncier. Starts at 16.</dd></div><div><dt><code>shadow</code></dt><dd>A colour for the hard drop shadow. Leave it out for none.</dd></div></dl></section>
+      <section class="tf-section" id="docs-motion"><div><h2>Motion</h2><p>Every mode lets people drag single letters.</p></div><dl class="tf-rows"><div><dt><code>elastic</code></dt><dd>Letters dodge the pointer and spring home.</dd></div><div><dt><code>magnet</code></dt><dd>Letters lean towards the pointer.</dd></div><div><dt><code>wave</code></dt><dd>A ripple follows the pointer.</dd></div><div><dt><code>gravity</code></dt><dd>Letters sag while the pointer is near.</dd></div><div><dt><code>orbit</code></dt><dd>Letters drift in small loops all the time.</dd></div></dl><div data-snippet="pulse"></div></section>
+      <section class="tf-section" id="docs-style"><div><h2>Fonts and colour</h2><p>The tag takes its font, size and colour from your CSS, like any other text.</p></div><div data-snippet="style"></div></section>
+      <section class="tf-section" id="docs-react"><div><h2>React</h2><p>Wrap the tag once and use it anywhere. This needs React 19 or later.</p></div><div data-snippet="react"></div></section>
+      <section class="tf-section" id="docs-links"><div><h2>Share links</h2><p>A link can open the studio with your scene already set.</p></div><div data-snippet="share"></div><p>Use <code>font</code> (<code>bricolage</code>, <code>bodoni</code>, <code>instrument</code>, <code>mono</code>) and <code>theme</code> (<code>paper</code>, <code>cobalt</code>, <code>matcha</code>, <code>obsidian</code>).</p></section>
+      <section class="tf-section" id="docs-packs"><div><h2>Letter packs</h2><p>Every file in the <a class="inline-action" href="/library/">library</a> is a plain SVG that moves by itself. Use it like any image.</p></div><div data-snippet="packs"></div><p>Animated files stop moving for people who ask their device for less motion. Race track is the exception, so use its still files for them. Each ZIP has an <code>animated</code> folder and a <code>still</code> folder.</p></section>
+      <section class="tf-section" id="docs-tags"><div><h2>Letter tags</h2><p>Three tags draw letters, words and initials from the four free packs. They work in any framework.</p></div><div data-snippet="tags"></div><div class="tf-demo"><type-letter text="A" pack="pixel" size="72"></type-letter><type-word text="Hello" pack="blocks" size="64"></type-word><type-initials name="Maria Lopez" size="64"></type-initials></div></section>
+      <section class="tf-section" id="docs-npm"><div><h2>React package</h2><p>Install it straight from this site. There are no hooks inside, so it works in Next.js Server Components.</p></div><div data-snippet="npm"></div><div data-snippet="components"></div></section>
+      <section class="tf-section" id="docs-initials"><div><h2>Initials for people</h2><p>Pass a name, email or user id. The same value always gives the same picture, with nothing to store.</p></div><div data-snippet="fallback"></div></section>
+      <section class="tf-section" id="docs-options"><div><h2>Letter options</h2><p>These work in the tags, the React package and image links.</p></div><dl class="tf-rows"><div><dt><code>pack</code></dt><dd><code>googly</code>, <code>marker</code>, <code>pixel</code> or <code>blocks</code>. Initials also take <code>any</code>, which picks from the name.</dd></div><div><dt><code>palette</code></dt><dd><code>original</code>, <code>ocean</code>, <code>sunset</code>, <code>mono</code>, <code>spring</code>, <code>summer</code>, <code>autumn</code> or <code>winter</code>.</dd></div><div><dt><code>shape</code></dt><dd><code>none</code>, <code>circle</code>, <code>squircle</code> or <code>square</code>. For letters and initials.</dd></div><div><dt><code>color</code></dt><dd>One six-digit hex colour for everything.</dd></div><div><dt><code>size</code></dt><dd>Height in pixels.</dd></div><div><dt><code>letters</code></dt><dd><code>1</code> or <code>2</code>. For initials.</dd></div><div><dt><code>animated</code></dt><dd>Set it to <code>false</code> for a still. Words are always still here; moving words are part of Pro.</dd></div></dl></section>
+      <section class="tf-section" id="docs-api"><div><h2>Image links</h2><p>Put a word in a web address and get a picture back. No script and no account.</p></div><div data-snippet="links"></div><p>They work in a GitHub README too:</p><div data-snippet="readme"></div><p>Most email apps block SVG. Download a PNG from the library for those.</p></section>
+      <section class="tf-section" id="docs-vue"><div><h2>Vue</h2><p>Tell Vue that the tags are custom elements, then use them like any other.</p></div><div data-snippet="vue"></div></section>
+      <section class="tf-section" id="docs-core"><div><h2>Plain JavaScript</h2><p>The core returns an SVG as text. Use it in Node, a build script or an edge function.</p></div><div data-snippet="core"></div></section>
+      <section class="tf-section" id="docs-csp"><div><h2>Strict security policies</h2></div><p>If your site blocks inline styles, use letters through <code>&lt;img&gt;</code>. Files and image links keep their styles inside the picture, so they still move. For links, allow <code>typefling.vortexlane.in</code> in <code>img-src</code>.</p></section>
+      <section class="tf-section" id="docs-exports"><div><h2>Exports</h2><p>Everything is made on your device. Nothing you type is uploaded.</p></div><dl class="tf-rows"><div><dt><code>HTML</code></dt><dd>The tag, with your text, motion and colours. Free.</dd></div><div><dt><code>PNG</code></dt><dd>A still at twice the size. Free.</dd></div><div><dt><code>SVG</code></dt><dd>A still you can edit in a design tool. Pro.</dd></div><div><dt><code>React</code></dt><dd>A component for your scene. Pro.</dd></div><div><dt><code>MP4</code></dt><dd>A five-second video, recorded in your browser and sized for X and LinkedIn. Browsers that can't write MP4 save WebM. Pro.</dd></div></dl></section>
+      <section class="tf-section" id="docs-access"><div><h2>Accessibility</h2></div><p>Screen readers get the phrase as one piece of text, not letter by letter. If someone has asked their device for less motion, the letters stay still.</p></section>
+      <section class="tf-section" id="docs-faq"><div><h2>Questions</h2></div><div class="tf-faq"><details><summary>Do names I use for initials get stored?<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary><p>No. The tags and the package draw the picture on your own site. Image links put the name in the address, which hosting logs can record, so use an id there if names are private.</p></details><details><summary>Will the same name always look the same?<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary><p>Yes, as long as you keep the same options.</p></details><details><summary>What about names in other scripts?<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary><p>The packs draw A to Z for now. Other names get a steady symbol in their own colour.</p></details><details><summary>Does it work with any framework?<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary><p>Yes. It is a standard custom element, so it works wherever HTML does.</p></details><details><summary>Will it slow my page down?<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary><p>It only runs while it is on screen and something is moving, then it stops.</p></details><details><summary>Can I use my own font?<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary><p>Yes. Load the font as usual and set <code>font-family</code> on the tag.</p></details></div></section>
+    </div>
+    <aside class="page-index" aria-label="On this page"><div class="page-index-sticky"><h2 class="index-title">On this page</h2><nav class="index-nav"><a href="/docs/#docs-install" class="index-link" data-section="docs-install">Install</a><a href="/docs/#docs-attributes" class="index-link" data-section="docs-attributes">Attributes</a><a href="/docs/#docs-motion" class="index-link" data-section="docs-motion">Motion</a><a href="/docs/#docs-style" class="index-link" data-section="docs-style">Fonts and colour</a><a href="/docs/#docs-react" class="index-link" data-section="docs-react">React</a><a href="/docs/#docs-links" class="index-link" data-section="docs-links">Share links</a><a href="/docs/#docs-packs" class="index-link" data-section="docs-packs">Letter packs</a><a href="/docs/#docs-tags" class="index-link" data-section="docs-tags">Letter tags</a><a href="/docs/#docs-npm" class="index-link" data-section="docs-npm">React package</a><a href="/docs/#docs-initials" class="index-link" data-section="docs-initials">Initials</a><a href="/docs/#docs-options" class="index-link" data-section="docs-options">Letter options</a><a href="/docs/#docs-api" class="index-link" data-section="docs-api">Image links</a><a href="/docs/#docs-vue" class="index-link" data-section="docs-vue">Vue</a><a href="/docs/#docs-core" class="index-link" data-section="docs-core">Plain JavaScript</a><a href="/docs/#docs-csp" class="index-link" data-section="docs-csp">Security policies</a><a href="/docs/#docs-exports" class="index-link" data-section="docs-exports">Exports</a><a href="/docs/#docs-access" class="index-link" data-section="docs-access">Accessibility</a><a href="/docs/#docs-faq" class="index-link" data-section="docs-faq">Questions</a></nav></div></aside>
+  </main>
+
+  <!-- Pricing -->
+  <main class="library-shell tf-page" id="view-pricing" hidden>
+    <div class="library-intro">
+      <div class="intro-title-group"><h1 class="intro-title">Pricing</h1><p class="intro-meta" id="plan-status" role="status"></p></div>
+      <p class="intro-copy">Four letter packs, the tag and the studio are free. Pro adds eight more packs, moving words and the exports you hand to a client.</p>
+    </div>
+    <ul class="tf-plans" id="plans"></ul>
+    <div class="tf-sections">
+      <section class="tf-section" id="pricing-compare"><div><h2>What you get</h2></div><table class="tf-table"><thead><tr><th scope="col">Feature</th><th scope="col">Free</th><th scope="col">Pro</th></tr></thead><tbody><tr><th scope="row">The &lt;type-fling&gt; tag</th><td>Yes</td><td>Yes</td></tr><tr><th scope="row">Googly, Marker, Pixel and Toy blocks packs</th><td>Yes</td><td>Yes</td></tr><tr><th scope="row">Eight more packs: Neon, Race track, Monster and others</th><td>–</td><td>Yes</td></tr><tr><th scope="row">Single letters as SVG and PNG</th><td>4 packs</td><td>12 packs</td></tr><tr><th scope="row">Words you write, as a still</th><td>4 packs</td><td>12 packs</td></tr><tr><th scope="row">Words you write, moving, in one SVG</th><td>–</td><td>Yes</td></tr><tr><th scope="row">The whole library in one ZIP</th><td>–</td><td>Yes</td></tr><tr><th scope="row">Initials from a name</th><td>4 packs</td><td>12 packs</td></tr><tr><th scope="row">Letter tags, React package and image links</th><td>Yes</td><td>Yes</td></tr><tr><th scope="row">Studio: PNG, HTML and share links</th><td>Yes</td><td>Yes</td></tr><tr><th scope="row">Studio: SVG, React and five-second MP4</th><td>–</td><td>Yes</td></tr></tbody></table></section>
+      <section class="tf-section" id="pricing-key"><div><h2>Have a key?</h2></div><form class="tf-describe" id="key-form"><label for="key-input">Licence key</label><input id="key-input" type="text" autocomplete="off" spellcheck="false" placeholder="Paste it from your receipt" /><button type="submit" class="collection-action">Activate</button></form><button type="button" class="collection-action" id="key-remove" hidden>Remove key from this browser</button><p id="key-message" role="status"></p></section>
+      <section class="tf-section" id="pricing-faq"><div><h2>Questions</h2></div><div class="tf-faq"><details><summary>Do I need a card for the trial?<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary><p>No. It starts straight away in this browser and simply ends. You are never charged by the trial.</p></details><details><summary>How do I pay?<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary><p>Checkout is handled by Dodo Payments. Your card details never touch this site. Your key arrives with the receipt.</p></details><details><summary>Can I get a refund?<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary><p>Yes, within 14 days of your first payment. Read the <a class="inline-action" href="/refunds/">refund policy</a> and the <a class="inline-action" href="/terms/">terms</a>.</p></details><details><summary>What happens if I cancel?<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary><p>Pro exports lock when the paid period ends. Everything you already exported is yours to keep.</p></details></div></section>
+    </div>
+  </main>
+
+  <!-- Sponsor -->
+  <main class="library-shell tf-page" id="view-sponsor" hidden>
+    <div class="library-intro">
+      <div class="intro-title-group"><h1 class="intro-title">Sponsor</h1><p class="intro-meta">Home page <i>·</i> header <i>·</i> 12 letter packs</p></div>
+      <p class="intro-copy">Typefling is free to use and embed. Sponsors help keep it that way, and get seen by the designers and developers who use it.</p>
+    </div>
+    <div class="tf-sections">
+      <section class="tf-section" id="sponsor-stats" hidden><div><h2>Typefling in numbers <span class="tf-price-pill is-plain" id="stats-dates"></span></h2></div><dl class="tf-stats" id="stats-list"></dl><p>Counted by Vercel without cookies. Only typefling.vortexlane.in is included.</p></section>
+      <section class="tf-section" id="sponsor-title"><div><h2>Title sponsor <span class="tf-price-pill" id="title-price"></span></h2><p>One spot. A single payment that does not renew.</p></div><ul class="tf-perks"><li>Your logo, name and link on the home page</li><li>Your logo, link and one line on Docs and Library</li></ul><ul class="tf-slots is-single" id="title-slot"></ul></section>
+      <section class="tf-section" id="sponsor-navbar"><div><h2>Header sponsor <span class="tf-price-pill" id="navbar-price"></span></h2><p>One spot. Your name in the header of every page.</p></div><ul class="tf-slots is-single" id="navbar-slot"></ul></section>
+      <section class="tf-section" id="sponsor-pack"><div><h2>Pack sponsor <span class="tf-price-pill" id="pack-price"></span></h2><p>Your name, link and one line at the top of one pack in the library and on the pack's own page.</p><p>Which pack suits my brand? <a class="inline-action" id="sponsor-ask" target="_blank" rel="noopener">Ask ChatGPT</a></p></div><ul class="tf-slots is-packs" id="pack-slots"></ul></section>
+      <section class="tf-section" id="sponsor-used" hidden><div><h2>Used by</h2></div><ul class="tf-slots" id="used-list"></ul></section>
+      <section class="tf-section" id="sponsor-quotes" hidden><div><h2>Kind words</h2></div><ul class="tf-quotes" id="quotes-list"></ul></section>
+      <section class="tf-section" id="sponsor-help"><div><h2>Other ways to help</h2><p>Made something with Typefling? Send it over. Seeing it out in the world helps as much as money.</p></div><div class="tf-maker-actions"><a class="tf-btn is-primary" id="show-project" target="_blank" rel="noopener">Show your project</a><a class="tf-btn" id="tip-link" target="_blank" rel="noopener" hidden>Leave a tip</a><a class="tf-btn" href="https://github.com/ashishgowdamj/Typefling" target="_blank" rel="noopener">Star it on GitHub</a></div></section>
+      <section class="tf-section" id="sponsor-faq"><div><h2>Questions</h2></div><div class="tf-faq"><details><summary>What do you need from me?<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary><p>A name, a link, one short line and a square logo. <a class="inline-action" data-contact href="/sponsor/" target="_blank" rel="noopener">Send them here</a> after you pay.</p></details><details><summary>Can any product sponsor?<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary><p>It should be something designers or developers would be glad to find. If it is not a fit, you get your money back.</p></details></div></section>
+    </div>
+  </main>
+
+  <!-- Footer for every page -->
+  <!--foot--><footer class="tf-foot"><p>Supported by <a href="https://www.vortexlane.in/" target="_blank" rel="noopener">Vortex Lane</a></p><p><a href="/blog/">Blog</a> <a href="/changelog/">Changelog</a> <a href="/terms/">Terms</a> <a href="/refunds/">Refunds</a> <a href="/privacy/">Privacy</a> <a data-updates href="https://github.com/ashishgowdamj/Typefling/subscription" target="_blank" rel="noopener">Watch for new packs on GitHub</a></p></footer><!--/foot-->
+
+
+  <!-- Tactile Bottom-Center Floating Control Dock + 3D Randomize Die (Winkfold-exact) -->
+  <div class="floating-dock-wrap" data-random="true" aria-label="Persistent physics and style controls">
+    <!-- Popover for Typography, Spring Feel & Ink Palette -->
+    <div class="tune-popover" id="tune-popover" hidden>
+      <div class="popover-section">
+        <span class="popover-label">Typeface</span>
+        <div class="segmented" id="font-group" role="group" aria-label="Typeface">
+          <button type="button" class="seg-btn is-active" data-font="bricolage" aria-pressed="true">Bricolage</button>
+          <button type="button" class="seg-btn" data-font="bodoni" aria-pressed="false">Bodoni</button>
+          <button type="button" class="seg-btn" data-font="instrument" aria-pressed="false">Serif</button>
+          <button type="button" class="seg-btn" data-font="mono" aria-pressed="false">Mono</button>
+        </div>
+      </div>
+
+      <div class="popover-row">
+        <div class="popover-section">
+          <span class="popover-label">Size</span>
+          <div class="segmented" id="size-group" role="group" aria-label="Size">
+            <button type="button" class="seg-btn" data-size="sm" aria-pressed="false">S</button>
+            <button type="button" class="seg-btn is-active" data-size="md" aria-pressed="true">M</button>
+            <button type="button" class="seg-btn" data-size="lg" aria-pressed="false">L</button>
+          </div>
+        </div>
+
+        <div class="popover-section">
+          <span class="popover-label">Track</span>
+          <div class="segmented" id="tracking-group" role="group" aria-label="Tracking">
+            <button type="button" class="seg-btn" data-tracking="tight" aria-pressed="false">Tight</button>
+            <button type="button" class="seg-btn is-active" data-tracking="normal" aria-pressed="true">Norm</button>
+            <button type="button" class="seg-btn" data-tracking="wide" aria-pressed="false">Wide</button>
+          </div>
+        </div>
+
+        <div class="popover-section">
+          <span class="popover-label">Case</span>
+          <button type="button" class="case-btn" id="case-toggle" aria-pressed="false" title="Toggle uppercase">AA</button>
+        </div>
+      </div>
+
+      <div class="popover-section">
+        <div class="popover-label-row">
+          <span class="popover-label">Spring Feel</span>
+          <div class="feel-presets" id="feel-group">
+            <button type="button" class="feel-btn is-active" data-feel="snappy">Snappy</button>
+            <button type="button" class="feel-btn" data-feel="bouncy">Bouncy</button>
+            <button type="button" class="feel-btn" data-feel="floaty">Floaty</button>
+          </div>
+        </div>
+        <div class="spring-curve-box" aria-hidden="true">
+          <svg id="spring-curve-svg" width="100%" height="44" viewBox="0 0 280 44" preserveAspectRatio="none">
+            <line x1="0" y1="22" x2="280" y2="22" stroke="var(--chrome-rule)" stroke-width="1" stroke-dasharray="3 3" />
+            <path id="spring-curve-path" d="M0 40 L280 22" fill="none" stroke="var(--nav-gold)" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </div>
+        <div class="sliders-stack">
+          <label class="slider-row" for="stiffness-range">
+            <span class="slider-name">Tension</span>
+            <input id="stiffness-range" type="range" min="90" max="520" step="10" value="260" />
+            <span class="slider-val" id="stiffness-val">260</span>
+          </label>
+          <label class="slider-row" for="damping-range">
+            <span class="slider-name">Friction</span>
+            <input id="damping-range" type="range" min="6" max="38" step="1" value="16" />
+            <span class="slider-val" id="damping-val">16</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="popover-section">
+        <span class="popover-label">Ink Palette</span>
+        <div class="palette-row" id="theme-group">
+          <button type="button" class="palette-pill is-active" data-theme="paper" aria-pressed="true">
+            <span class="swatch-dot" style="background: #fbf8f1; border-color: #252324;"></span>
+            <span>Paper</span>
+          </button>
+          <button type="button" class="palette-pill" data-theme="cobalt" aria-pressed="false">
+            <span class="swatch-dot" style="background: #1634eb;"></span>
+            <span>Cobalt</span>
+          </button>
+          <button type="button" class="palette-pill" data-theme="matcha" aria-pressed="false">
+            <span class="swatch-dot" style="background: #103228;"></span>
+            <span>Matcha</span>
+          </button>
+          <button type="button" class="palette-pill" data-theme="obsidian" aria-pressed="false">
+            <span class="swatch-dot" style="background: #141721;"></span>
+            <span>Obsidian</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Tactile Dock -->
+    <div class="floating-dock">
+      <div class="dock-modes" id="mode-group" role="radiogroup" aria-label="Motion mode">
+        <button type="button" class="dock-btn is-active" data-mode="elastic" role="radio" aria-checked="true" aria-label="Elastic">
+          <svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M2 8h2.5l1.5-4 2 8 2-8 1.5 4H14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>Elastic</span>
+        </button>
+        <button type="button" class="dock-btn" data-mode="magnet" role="radio" aria-checked="false" aria-label="Magnet">
+          <svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M4.5 3.5v4.8a3.5 3.5 0 007 0V3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+          </svg>
+          <span>Magnet</span>
+        </button>
+        <button type="button" class="dock-btn" data-mode="wave" role="radio" aria-checked="false" aria-label="Wave">
+          <svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M2 8c1.5-3.5 3-3.5 4.5 0s3 3.5 4.5 0 2.5-2 3-1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+          </svg>
+          <span>Wave</span>
+        </button>
+        <button type="button" class="dock-btn" data-mode="gravity" role="radio" aria-checked="false" aria-label="Gravity">
+          <svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M8 2.5v8.5m0 0l-3-3m3 3l3-3M3 13.5h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>Gravity</span>
+        </button>
+        <button type="button" class="dock-btn" data-mode="orbit" role="radio" aria-checked="false" aria-label="Orbit">
+          <svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <ellipse cx="8" cy="8" rx="5.8" ry="2.8" transform="rotate(-24 8 8)" stroke="currentColor" stroke-width="1.4" />
+            <circle cx="8" cy="8" r="1.6" fill="currentColor" />
+          </svg>
+          <span>Orbit</span>
+        </button>
+      </div>
+
+      <span class="dock-divider" aria-hidden="true"></span>
+
+      <!-- Fanned 4-Card Palette & Customize Trigger -->
+      <button
+        type="button"
+        class="dock-tune-btn"
+        id="tune-toggle"
+        aria-expanded="false"
+        aria-controls="tune-popover"
+      >
+        <span class="fanned-swatches" aria-hidden="true">
+          <span style="background: #fbf8f1;"></span>
+          <span style="background: #1634eb;"></span>
+          <span style="background: #103228;"></span>
+          <span style="background: #ff5a36;"></span>
+        </span>
+        <span class="tune-label-row">
+          <span>Style</span>
+          <svg class="tune-chevron" width="10" height="10" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M4 10l4-4 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </span>
+      </button>
+    </div>
+
+    <!-- Winkfold-style 3D Yellow Randomize Die -->
+    <button type="button" class="wf-lib-roll" id="random-die-btn" aria-label="Pick a random style" title="Pick a random style">
+      <span class="wf-die" id="wf-die" aria-hidden="true">
+        <span class="wf-die-face"><span></span></span>
+        <span class="wf-die-face"><span></span><span></span></span>
+        <span class="wf-die-face"><span></span><span></span><span></span></span>
+        <span class="wf-die-face"><span></span><span></span><span></span><span></span></span>
+        <span class="wf-die-face"><span></span></span>
+        <span class="wf-die-face"><span></span><span></span><span></span><span></span><span></span><span></span></span>
+      </span>
+    </button>
+  </div>
+
+  <!-- Code & Specs Export Dialog -->
+  <div class="modal-backdrop" id="code-modal" hidden>
+    <div class="code-dialog" role="dialog" aria-modal="true" aria-labelledby="code-dialog-title">
+      <div class="dialog-head">
+        <div>
+          <h2 class="dialog-title" id="code-dialog-title">Get the code</h2>
+          <p class="dialog-sub">Your phrase, motion and colours, ready to paste.</p>
+        </div>
+        <button type="button" class="icon-btn" id="close-code-modal" aria-label="Close code export">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M4 4L12 12M12 4L4 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="dialog-toolbar">
+        <div class="segmented" id="code-tab-group" role="tablist" aria-label="Code format">
+          <button type="button" class="seg-btn is-active" role="tab" data-code-tab="html" aria-selected="true">HTML</button>
+          <button type="button" class="seg-btn" role="tab" data-code-tab="react" aria-selected="false">React <span class="tf-pro">Pro</span></button>
+          <button type="button" class="seg-btn" role="tab" data-code-tab="json" aria-selected="false">JSON</button>
+        </div>
+
+        <button type="button" class="cmd-btn cmd-primary dialog-copy-btn" id="copy-code-btn">
+          <span id="copy-code-label">Copy code</span>
+        </button>
+      </div>
+
+      <pre class="code-pre"><code id="code-preview"></code></pre>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="pro-modal" hidden>
+    <div class="code-dialog tf-pro-dialog" role="dialog" aria-modal="true" aria-labelledby="pro-title">
+      <h2 class="dialog-title" id="pro-title"></h2>
+      <p class="dialog-sub" id="pro-copy"></p>
+      <div class="tf-dialog-actions"><button type="button" class="tf-btn is-primary" id="pro-trial"></button><a class="tf-btn" id="pro-plans" href="/pricing/">See plans</a><button type="button" class="tf-btn is-quiet" id="pro-close">Not now</button></div>
+    </div>
+  </div>
+
+  <script src="/typefling.js"></script>
+  <script type="module" src="/letters.js"></script>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

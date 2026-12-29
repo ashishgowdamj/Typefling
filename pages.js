@@ -110,7 +110,7 @@ function renderPlans() {
     : a.used ? "Your trial has ended" : "You're on Free";
   $("#plans").innerHTML = `
     <li class="tf-plan"><h2>Free</h2><p class="tf-price"><strong>$0</strong></p><p>Four letter packs, the tag and the studio.</p>
-      <a class="tf-btn" href="#library">Open the library</a></li>
+      <a class="tf-btn" href="/library/">Open the library</a></li>
     <li class="tf-plan is-featured"><h2>${pro.name}</h2><p class="tf-price"><strong>${pro.price}</strong> / ${pro.per}</p><p>All 12 packs, moving words and every export.</p>
       ${a.kind === "license" ? '<button class="tf-btn" type="button" disabled>Active</button>' : trial || buyButton("pro", true)}
       ${trial && checkoutLink(pro.checkoutUrl) ? buyButton("pro") : ""}</li>
@@ -144,7 +144,7 @@ function initPricing() {
 }
 
 /* Sponsors */
-const safeUrl = (u) => (/^https?:\/\//.test(u || "") ? u : "#sponsor");
+const safeUrl = (u) => (/^https?:\/\//.test(u || "") ? u : "/sponsor/");
 export function sponsorLine(id) {
   const spot = SPONSOR_SPOTS.find((s) => s.id === id);
   const s = spot?.sponsor;

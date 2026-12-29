@@ -4,7 +4,7 @@ import { copyFileSync, mkdirSync, readFileSync, renameSync, writeFileSync } from
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { CHARS, PACKS, PALETTES, SHAPES, TOTAL, charName, letterSvg } from "../packs.js";
-import { LEGAL, SITE_URL, SPONSOR_SPOTS } from "../config.js";
+import { LEGAL, ROUTES, SITE_URL, SPONSOR_SPOTS } from "../config.js";
 import { POLICIES } from "./policies.mjs";
 import { CHANGES, POSTS } from "./posts.mjs";
 
@@ -18,11 +18,28 @@ const strip = (s) => s.replace(/<[^>]+>/g, "");
 
 /* The shell comes from index.html, so the header, theme and footer never drift apart. */
 const home = read("index.html"), cut = (a, b) => home.slice(home.indexOf(a), home.indexOf(b, home.indexOf(a)) + b.length);
-const fix = (s) => s.replace(/href="#/g, 'href="/#').replace(/\s*<button[^>]*id="sound-toggle"[\s\S]*?<\/button>/, "").replace(/aria-current="page"/g, "").replace(/ is-active/g, "");
+const fix = (s) => s.replace(/\s*<button[^>]*id="sound-toggle"[\s\S]*?<\/button>/, "").replace(/aria-current="page"/g, "").replace(/ is-active/g, "");
 const HEADER = fix(cut('<header class="site-header"', "</header>")), FOOTER = fix(cut("<!--foot-->", "<!--/foot-->"));
 const THEME = cut("<script>\n    (function ()", "</script>"), FONTS = home.match(/<link\s+href="https:\/\/fonts[\s\S]*?\/>/)[0], SHARE = home.match(/content="([^"]*og-image[^"]*)"/)[1];
 
 const urls = ["/"];
+/* The main pages are index.html again, opened at their own address with their own title and description. */
+for (const [r, o] of Object.entries(ROUTES)) {
+  const path = `/${r}/`, title = `${esc(o.title)} · Typefling`, about = esc(o.about);
+  urls.push(path);
+  const swaps = [
+    [/<html /, `<html data-route="${r}" `],
+    [/<title>[^<]*/, `<title>${title}`],
+    [/(name="description" content=")[^"]*/, `$1${about}`],
+    [/(property="og:title" content=")[^"]*/, `$1${title}`], [/(property="og:description" content=")[^"]*/, `$1${about}`], [/(property="og:url" content=")[^"]*/, `$1${SITE_URL}${path}`],
+    [/(name="twitter:title" content=")[^"]*/, `$1${title}`], [/(name="twitter:description" content=")[^"]*/, `$1${about}`],
+    [/(rel="canonical" href=")[^"]*/, `$1${SITE_URL}${path}`],
+    [/\s*<script type="application\/ld\+json">[\s\S]*?<\/script>/, ""],
+    [/(id="view-home")/, "$1 hidden"], [new RegExp(`(id="view-${r}"[^>]*?) hidden`), "$1"],
+    [`class="nav-link" data-nav="${r}"`, `class="nav-link is-active" aria-current="page" data-nav="${r}"`],
+  ];
+  write(`${r}/index.html`, swaps.reduce((html, [from, to]) => { const next = html.replace(from, to); if (next === html) throw new Error(`${r}: nothing matched ${from}`); return next; }, home));
+}
 function page(path, { title, about, main, list = true, extra = "", nav = "" }) {
   if (list) urls.push(path);
   write(path.endsWith("/") ? `${path.slice(1)}index.html` : path.slice(1), `<!DOCTYPE html>
@@ -64,10 +81,10 @@ const free = PACKS.filter((p) => !p.pro);
 for (const p of PACKS) {
   const sponsor = SPONSOR_SPOTS.find((s) => s.id === p.id)?.sponsor;
   const snippets = p.pro
-    ? `<p>${p.name} is part of <a class="inline-action" href="/#pricing">Pro</a>. Download the pack from the library, then use each file like any image.</p>${tray("HTML", `<img src="${p.id}/animated/a.svg" alt="A" width="96" height="96">`)}`
+    ? `<p>${p.name} is part of <a class="inline-action" href="/pricing/">Pro</a>. Download the pack from the library, then use each file like any image.</p>${tray("HTML", `<img src="${p.id}/animated/a.svg" alt="A" width="96" height="96">`)}`
     : `<p>Use it through a link, a tag or the React package.</p>${tray("HTML", `<img src="${SITE_URL}/api/letter?text=A&pack=${p.id}" alt="A" width="96" height="96">`)}${tray("HTML", `<script type="module" src="${SITE_URL}/letters.js"></script>\n<type-word text="Hello" pack="${p.id}" size="80"></type-word>`)}${tray("React", `import { Word } from "typefling";\n\n<Word text="Hello" pack="${p.id}" size={80} />`)}`;
-  page(`/packs/${p.id}/`, { nav: "library", title: `${p.name} letters, animated SVG`, about: `${p.about} ${CHARS.length} characters as animated and still SVG files.`, main: `${intro(["/#library", "Library"], p.name, `${CHARS.length} characters <i>·</i> animated &amp; still <i>·</i> ${p.pro ? "Pro" : "Free"}`, p.about)}
-    <div class="tf-maker-actions" style="margin-top:20px"><a class="tf-btn is-primary" href="/#library/pack-${p.id}">Download from the library</a></div>
+  page(`/packs/${p.id}/`, { nav: "library", title: `${p.name} letters, animated SVG`, about: `${p.about} ${CHARS.length} characters as animated and still SVG files.`, main: `${intro(["/library/", "Library"], p.name, `${CHARS.length} characters <i>·</i> animated &amp; still <i>·</i> ${p.pro ? "Pro" : "Free"}`, p.about)}
+    <div class="tf-maker-actions" style="margin-top:20px"><a class="tf-btn is-primary" href="/library/#pack-${p.id}">Download from the library</a></div>
     <div class="tf-sections">
       <section class="tf-section"><div><h2>Characters</h2></div>${sponsor ? `<div class="tf-sponsor-row"><span>Sponsor</span><a class="tf-sponsor-link" href="${esc(sponsor.url)}" target="_blank" rel="noopener sponsored">${sponsor.logo ? `<img src="${esc(sponsor.logo)}" alt="" width="22" height="22">` : ""}<strong>${esc(sponsor.name)}</strong><span>${esc(sponsor.tagline || "")}</span></a></div>` : ""}<div class="tf-static">${CHARS.map((c) => `<figure><img loading="lazy" width="68" height="68" alt="${p.name} ${charName(c)}" src="${uri(letterSvg(p.id, c))}"><figcaption>${esc(c)}</figcaption></figure>`).join("")}</div></section>
       <section class="tf-section"><div><h2>Use ${p.name}</h2></div>${snippets}</section>
@@ -89,7 +106,7 @@ for (const o of POLICIES) page(o.path, { title: o.title, about: o.about, main: `
     <article class="tf-post" style="margin-top:20px">${o.sections.map((s) => `<h2>${esc(s.h)}</h2>${(s.p || []).map((t) => `<p>${t}</p>`).join("")}${s.ul ? `<ul>${s.ul.map((t) => `<li>${t}</li>`).join("")}</ul>` : ""}`).join("\n")}</article>` });
 page("/404.html", { list: false, title: "Page not found", about: "This page has flung itself somewhere else.", main: `${intro(null, "Page not found", "", "There is nothing at this address. It may have moved.")}
     <p style="margin-top:28px;display:flex">${[..."404"].map((c, i) => `<img alt="" width="120" height="120" src="${uri(letterSvg("googly", c, { color: ["#ff6a36", "#2f6bff", "#17b978"][i] }))}">`).join("")}</p>
-    <div class="tf-maker-actions" style="margin-top:24px"><a class="tf-btn is-primary" href="/">Go home</a><a class="tf-btn" href="/#library">Open the library</a></div>` });
+    <div class="tf-maker-actions" style="margin-top:24px"><a class="tf-btn is-primary" href="/">Go home</a><a class="tf-btn" href="/library/">Open the library</a></div>` });
 
 /* Search engines and AI assistants */
 write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${SITE_URL}${u}</loc></url>`).join("\n")}\n</urlset>\n`);
@@ -99,9 +116,9 @@ const llms = `# Typefling
 > Animated SVG letters, words and initials, plus <type-fling>, a tag for text people can grab and throw. No dependencies.
 
 ## Links
-- Library: ${SITE_URL}/#library
-- Docs: ${SITE_URL}/#docs
-- Pricing: ${SITE_URL}/#pricing
+- Library: ${SITE_URL}/library/
+- Docs: ${SITE_URL}/docs/
+- Pricing: ${SITE_URL}/pricing/
 ${POLICIES.map((o) => `- ${o.title}: ${SITE_URL}${o.path}`).join("\n")}
 - Full reference: ${SITE_URL}/llms-full.txt
 - Source: https://github.com/ashishgowdamj/Typefling

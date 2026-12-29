@@ -72,7 +72,7 @@ export function initLibrary({ withPro }) {
     <div class="tf-letters" data-pack="${p.id}">${CHARS.slice(0, FIRST).map((c) => cell(p, c)).join("")}</div>
     <button type="button" class="tf-more" data-more="${p.id}">Show all ${CHARS.length}</button>
   </section>`).join("");
-  $("#pack-index").innerHTML = `<a href="#library/word-maker" class="index-link" data-section="word-maker" aria-current="location">Word maker</a><a href="#library/initials" class="index-link" data-section="initials">Initials</a>` + PACKS.map((p) => `<a href="#library/pack-${p.id}" class="index-link" data-section="pack-${p.id}">${p.name}</a>`).join("");
+  $("#pack-index").innerHTML = `<a href="/library/#word-maker" class="index-link" data-section="word-maker" aria-current="location">Word maker</a><a href="/library/#initials" class="index-link" data-section="initials">Initials</a>` + PACKS.map((p) => `<a href="/library/#pack-${p.id}" class="index-link" data-section="pack-${p.id}">${p.name}</a>`).join("");
   function cell(p, c) {
     const name = `${p.name} ${charName(c)}`;
     return `<div class="tf-cell"><button type="button" class="tf-letter" data-char="${c.replace("&", "&amp;")}" aria-label="${p.name} ${charName(c)}"><img alt="" width="64" height="64" loading="lazy" src="${uri(letterSvg(p.id, c, { ...look, animated: false }))}"><span>${c.replace("&", "&amp;")}</span></button><div class="tf-quick"><button type="button" data-quick="copy" aria-label="Copy ${name}">copy</button><i>·</i><button type="button" data-quick="svg" aria-label="Download ${name}">svg</button></div></div>`;
@@ -241,6 +241,6 @@ export function initLibrary({ withPro }) {
 
 /** A row of mixed letters for the home page. */
 export function initShowcase() {
-  $("#home-letters").innerHTML = PACKS.map((p, i) => `<a href="#library/pack-${p.id}" aria-label="${p.name} pack"><img alt="" width="96" height="96" loading="lazy" src="${uri(letterSvg(p.id, "TYPEFLINGABC"[i], { animated: !reduced.matches }))}"><span>${p.name}</span></a>`).join("");
+  $("#home-letters").innerHTML = PACKS.map((p, i) => `<a href="/library/#pack-${p.id}" aria-label="${p.name} pack"><img alt="" width="96" height="96" loading="lazy" src="${uri(letterSvg(p.id, "TYPEFLINGABC"[i], { animated: !reduced.matches }))}"><span>${p.name}</span></a>`).join("");
   document.querySelectorAll("[data-total]").forEach((el) => { el.textContent = TOTAL; });
 }

@@ -15,7 +15,7 @@ export const POSTS = [
       code("SVG", `<style>\n  .ink { stroke-dasharray: 1; animation: write 2s ease-in-out infinite alternate }\n  @keyframes write { from { stroke-dashoffset: 1 } to { stroke-dashoffset: 0 } }\n</style>\n<path class="ink" pathLength="1" d="M16 52L32 12L48 52M22 38H42" stroke="#17171c" stroke-width="4"/>`),
       h("Two things that catch people out"),
       ul("Scripts inside an SVG do not run when it is loaded as an image. CSS animation does.", "If you paste two SVGs into the same page, their class names can clash. Give each file its own prefix."),
-      p(`Every letter in the <a href="/#library">Typefling library</a> is built this way. Open one in a text editor to see how it works.`),
+      p(`Every letter in the <a href="/library/">Typefling library</a> is built this way. Open one in a text editor to see how it works.`),
     ] },
   { slug: "initials-instead-of-profile-photos", title: "Better initials for people without a profile photo", date: "2026-12-29", minutes: 3,
     about: "Turn any name into a steady, colourful picture, with nothing to store.",
@@ -28,7 +28,7 @@ export const POSTS = [
       p("People change their names. If you pass a user id, the picture stays the same after a rename. The trade-off is that the letter then comes from the id, so pass the name when the letter matters more."),
       h("Show the photo when there is one"),
       code("React", `import { Initials } from "typefling";\n\nexport function Avatar({ user }) {\n  return user.photo\n    ? <img src={user.photo} alt={user.name} width={48} height={48} />\n    : <Initials name={user.name} size={48} shape="circle" />;\n}`),
-      p(`Try a list of names in the <a href="/#library/initials">initials maker</a>.`),
+      p(`Try a list of names in the <a href="/library/#initials">initials maker</a>.`),
     ] },
   { slug: "animated-text-github-readme", title: "Add colourful lettering to a GitHub README", date: "2026-12-29", minutes: 2,
     about: "One line of Markdown puts a drawn word at the top of your project.",
@@ -70,7 +70,7 @@ export const POSTS = [
 ];
 
 export const CHANGES = [
-  { date: "2026-12-29", title: "Smoother pages", items: ["Pages fade into each other instead of jumping", "The same header, footer and text sizes everywhere", "Sponsor spots show the pack you would be sponsoring", "Visits are now counted, without cookies"] },
+  { date: "2026-12-29", title: "Smoother pages", items: ["Pages fade into each other instead of jumping", "The same header, footer and text sizes everywhere", "Sponsor spots show the pack you would be sponsoring", "Every main page has its own address", "Visits are now counted, without cookies"] },
   { date: "2026-12-29", title: "Initials, image links and a React package", items: ["Turn a list of names into matching initials", "Shapes and eight colour palettes for the whole library", "Image links for words, letters and initials", "Letter tags for any page, and a package for React", "A page for every pack, a blog and this changelog"] },
   { date: "2026-12-29", title: "The letter library", items: ["480 letters in 12 packs, animated and still", "Word maker, ZIP downloads and a close-up for each letter", "The old library is now the Studio", "Five-second videos now save as MP4 where the browser allows it"] },
   { date: "2026-12-29", title: "A new home page", items: ["Stickers you can throw, in light and dark", "Docs, pricing, sponsors and a 7-day trial"] },

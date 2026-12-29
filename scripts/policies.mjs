@@ -18,7 +18,7 @@ export const POLICIES = [
         `Pro adds the other eight packs, moving words, and SVG, React and video exports. It costs ${pro.price} a ${pro.per}, renewing until you cancel, or ${lifetime.price} once for Lifetime.`,
         "Lifetime means for as long as Typefling is offered. It is not tied to your own lifetime or to any set number of years.",
         `The free trial gives you Pro for ${TRIAL_DAYS} days in one browser. It needs no card and never turns into a paid plan by itself.`,
-        `The ${link("/#pricing", "pricing page")} shows current prices and whether each plan is on sale. Taxes may be added at checkout, depending on where you live.`,
+        `The ${link("/pricing/", "pricing page")} shows current prices and whether each plan is on sale. Taxes may be added at checkout, depending on where you live.`,
       ] },
       { h: "Paying", p: [`Payments are handled by ${dodo}, which acts as the merchant of record. That means it is the seller on your receipt, and it takes the payment, handles sales tax and sends the receipt. Its own terms also apply to your purchase. We never see your full card number.`, "After you pay, you get a licence key by email. Paste it on the pricing page to turn Pro on. Each key works on a limited number of browsers, and you can remove it from one to use it on another. Please don't share or resell your key."] },
       { h: "What you can do with the letters", p: ["The four free packs in the React package come under the MIT License, which is generous: use them anywhere, including paid work. For everything you download or export with Pro:"], ul: [

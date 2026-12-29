@@ -6,6 +6,15 @@
 export const SITE_URL = "https://typefling.vortexlane.in";
 export const REPO_URL = "https://github.com/ashishgowdamj/Typefling";
 
+/** The main pages. Each has its own address, such as /library/. Run `npm run pages` after changing these. */
+export const ROUTES = {
+  library: { title: "Animated letter library: 480 SVGs", about: "Animated SVG letters in 12 packs, A to Z and 0 to 9. Write a word, pick a style, and download it as SVG or PNG." },
+  studio: { title: "Studio: type people can grab", about: "Type a phrase, choose how it moves, then grab the letters. Take it with you as code, an image, a video or a link." },
+  docs: { title: "Docs: HTML tags, React and image links", about: "Add moving letters, words and initials to any page with one tag, the React package or a plain image link." },
+  pricing: { title: "Pricing", about: "Four letter packs, the tag and the studio are free. Pro adds eight more packs, moving words and every export." },
+  sponsor: { title: "Sponsor", about: "Put your name in front of the designers and developers who use Typefling." },
+};
+
 export const PAYMENTS = {
   /** "test" while trying it out, "live" when real cards should work. */
   mode: "test",

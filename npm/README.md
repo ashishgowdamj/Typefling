@@ -15,4 +15,4 @@ import { Initials, InitialsGroup, Word } from "typefling";
 
 Four packs are included: `googly`, `marker`, `pixel` and `blocks`. The same name always gives the same initials.
 
-Docs: https://typefling.vortexlane.in/#docs
+Docs: https://typefling.vortexlane.in/docs/

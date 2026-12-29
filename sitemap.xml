@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://typefling.vortexlane.in/</loc></url>
+  <url><loc>https://typefling.vortexlane.in/library/</loc></url>
+  <url><loc>https://typefling.vortexlane.in/studio/</loc></url>
+  <url><loc>https://typefling.vortexlane.in/docs/</loc></url>
+  <url><loc>https://typefling.vortexlane.in/pricing/</loc></url>
+  <url><loc>https://typefling.vortexlane.in/sponsor/</loc></url>
   <url><loc>https://typefling.vortexlane.in/packs/googly/</loc></url>
   <url><loc>https://typefling.vortexlane.in/packs/marker/</loc></url>
   <url><loc>https://typefling.vortexlane.in/packs/pixel/</loc></url>
