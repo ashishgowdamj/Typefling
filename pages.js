@@ -112,13 +112,28 @@ function renderPlans() {
     <li class="tf-plan"><h2>Free</h2><p class="tf-price"><strong>$0</strong></p><p>Four letter packs, the tag and the studio.</p>
       <a class="tf-btn" href="/library/">Open the library</a></li>
     <li class="tf-plan is-featured"><h2>${pro.name}</h2><p class="tf-price"><strong>${pro.price}</strong> / ${pro.per}</p><p>All 12 packs, moving words and every export.</p>
-      ${a.kind === "license" ? '<button class="tf-btn" type="button" disabled>Active</button>' : trial || buyButton("pro", true)}
+      ${trial || buyButton("pro", true)}
       ${trial && checkoutLink(pro.checkoutUrl) ? buyButton("pro") : ""}</li>
     <li class="tf-plan"><h2>${life.name}</h2><p class="tf-price"><strong>${life.price}</strong> ${life.per}</p><p>Pro, paid once and kept.</p>${buyButton("lifetime")}</li>`;
   // Keys can only be checked once a business ID is set, so the box waits until then.
-  $("#pricing-key").hidden = !PAYMENTS.businessId && a.kind !== "license";
-  $("#key-form").hidden = a.kind === "license";
-  $("#key-remove").hidden = a.kind !== "license";
+  const owned = a.kind === "license";
+  $("#pricing-key").hidden = !PAYMENTS.businessId || owned;
+  // Someone who has paid sees what they own, not how to buy it.
+  for (const id of ["plans", "plans-note", "pricing-steps"]) $(`#${id}`).hidden = owned;
+  $("#pro-on").hidden = !owned;
+  if (owned) {
+    $("#pro-on-key").textContent = `Ends in ${a.keyEnd}.`;
+    $("#pro-on-plan").innerHTML = a.plan === "lifetime" ? "Lifetime. You paid once, and it never renews."
+      : a.plan === "pro" ? `Pro, monthly. To cancel, use the link in your receipt email. Want to pay once instead? <a class="inline-action" href="${esc(checkoutLink(life.checkoutUrl))}" target="_blank" rel="noopener">Get Lifetime</a>, then cancel the monthly plan.`
+      : "Pro. Your receipt email shows whether it is monthly or Lifetime.";
+  }
+}
+
+/** Bring a new Pro member to the box that says what they have. */
+function showOwned(title = "Pro is on") {
+  $("#pro-on-title").textContent = title;
+  $("#pro-on").focus({ preventScroll: true });
+  $("#pro-on").scrollIntoView({ block: "center" });
 }
 
 function initPricing() {
@@ -136,15 +151,19 @@ function initPricing() {
     const result = await activate($("input", form).value);
     btn.disabled = false;
     msg.textContent = result.message;
+    if (result.ok) showOwned();
   });
   finishPurchase().then((result) => {
     if (!result) return;
     msg.textContent = result.message;
-    $("#pricing-key").scrollIntoView({ block: "center" });
+    if (result.ok) showOwned("Thank you! Pro is on");
+    else $("#pricing-key").scrollIntoView({ block: "center" });
   });
   $("#key-remove").addEventListener("click", async () => {
     await removeLicense();
     msg.textContent = "Key removed. You can use it on another browser.";
+    $("#key-input").value = "";
+    $("#pricing-key").scrollIntoView({ block: "center" });
   });
 }
 

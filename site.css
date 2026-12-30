@@ -168,7 +168,12 @@ html[data-ui-mode="dark"] .tf-tray { --k: #d8a6ff; --s: #7ee787; --t: #79c0ff; -
 .tf-table :is(th, td):not(:first-child) { width: 76px; }
 .tf-table td { color: var(--chrome-muted); }
 .tf-table thead th { color: var(--chrome-muted); font: 620 0.8125rem var(--font-heading); }
-#key-remove { justify-self: start; }
+.tf-owned { display: grid; gap: 14px; margin-top: 36px; padding: 22px 22px 8px; border-radius: 18px; background: var(--docs-surface); }
+.tf-owned[hidden] { display: none; }
+.tf-owned:focus { outline: none; }
+.tf-owned h2 { margin: 0; font: 700 1.375rem/1.2 var(--font-heading); letter-spacing: -0.035em; }
+.tf-owned > p { margin: 0; color: var(--chrome-muted); }
+.tf-owned-links { display: flex; flex-wrap: wrap; gap: 8px; }
 .tf-pro { margin-left: 4px; padding: 1px 5px; border-radius: 5px; background: var(--nav-gold); color: #181617; font: 700 0.6875rem/1.4 var(--font-heading); vertical-align: 0.12em; }
 .tf-pro-dialog { width: min(420px, 100%); padding: 22px; }
 .tf-pro-dialog .dialog-sub { font-size: 0.875rem; line-height: 1.55; }

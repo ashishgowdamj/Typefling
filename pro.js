@@ -38,7 +38,11 @@ function license() {
 }
 
 export function access() {
-  if (license()?.key) return { pro: true, kind: "license", daysLeft: null, canTrial: false };
+  if (license()?.key) {
+    const { key, product } = license();
+    const plan = Object.keys(PLANS).find((id) => PLANS[id].product === product) || null; // keys saved before 30 Dec 2026 don't say
+    return { pro: true, kind: "license", plan, keyEnd: key.slice(-4), daysLeft: null, canTrial: false };
+  }
   const started = Number(read(TRIAL_KEY)) || 0;
   const left = started ? Math.ceil((started + TRIAL_DAYS * DAY - Date.now()) / DAY) : 0;
   const active = left > 0 && left <= TRIAL_DAYS;
@@ -79,7 +83,7 @@ export async function activate(rawKey) {
       call("deactivate", { license_key: key, license_key_instance_id: data.id }).catch(() => {}); // don't use up a place on it
       return { ok: false, message: "That key is for a different product." };
     }
-    write(LICENSE_KEY, JSON.stringify({ key, instance: data.id, checked: Date.now() }));
+    write(LICENSE_KEY, JSON.stringify({ key, instance: data.id, product: data.product.product_id, checked: Date.now() }));
     return { ok: true, message: "Pro is on. Thank you!" };
   } catch {
     return { ok: false, message: "Couldn't reach the licence server. Check your connection and try again." };
