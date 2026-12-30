@@ -2,6 +2,8 @@ import { SpringEngine } from "./physics.js";
 import { TactileSound } from "./sound.js";
 import { countView } from "./count.js";
 import { showPlanTag } from "./plan-tag.js";
+import { recall, remember } from "./remember.js";
+import { toast } from "./toast.js";
 import { showStars } from "./stars.js";
 import { parsePromptToScene } from "./prompt-engine.js";
 import {
@@ -52,7 +54,6 @@ const shareXBtn = document.getElementById("share-x-btn");
 const springCurvePath = document.getElementById("spring-curve-path");
 const specsBtn = document.getElementById("specs-btn");
 const exportPngBtn = document.getElementById("export-png-btn");
-const introPngBtn = document.getElementById("intro-png-btn");
 const exportSvgBtn = document.getElementById("export-svg-btn");
 const recordClipBtn = document.getElementById("record-clip-btn");
 const recordLabel = document.getElementById("record-label");
@@ -790,9 +791,10 @@ shareBtn.addEventListener("click", async () => {
   window.history.replaceState(null, "", shareUrl);
   try {
     await navigator.clipboard.writeText(shareUrl);
-    flashLabel(shareLabel, "link copied", "share link");
+    flashLabel(shareLabel, "Copied", "Copy link");
+    toast("Link copied. Anyone who opens it gets your design.");
   } catch {
-    flashLabel(shareLabel, "link is in the address bar", "share link");
+    toast("Copying is blocked here. The link is in the address bar.");
   }
 });
 
@@ -807,6 +809,7 @@ let activeCodeTab = "html";
 
 const proModal = document.getElementById("pro-modal");
 let afterTrial = null;
+let instead = null;
 
 function closePro() {
   proModal.hidden = true;
@@ -814,10 +817,15 @@ function closePro() {
 }
 
 /** Runs the export if Pro is on, otherwise explains Pro and offers the trial. */
-function withPro(feature, run) {
+/** Run something that needs Pro, or explain it. `free` is an optional { label, run } people can have instead. */
+function withPro(feature, run, free) {
   const a = access();
   if (a.pro) return run();
   afterTrial = run;
+  instead = free?.run || null;
+  const freeBtn = document.getElementById("pro-free");
+  freeBtn.hidden = !free;
+  if (free) freeBtn.textContent = free.label;
   document.getElementById("pro-title").textContent = `${feature} is part of Pro`;
   document.getElementById("pro-copy").textContent = a.canTrial
     ? `Try everything in Pro free for ${TRIAL_DAYS} days. No card and no account.`
@@ -833,6 +841,7 @@ document.getElementById("pro-trial").addEventListener("click", () => {
   const run = afterTrial;
   if (startTrial()) { closePro(); run?.(); }
 });
+document.getElementById("pro-free").addEventListener("click", () => { const run = instead; closePro(); run?.(); });
 document.getElementById("pro-close").addEventListener("click", closePro);
 document.getElementById("pro-plans").addEventListener("click", closePro);
 proModal.addEventListener("click", (e) => { if (e.target === proModal) closePro(); });
@@ -902,10 +911,10 @@ function handleExportPng() {
     themeStyle,
     uppercase: state.uppercase,
   });
+  toast("PNG saved to your downloads");
 }
 
 exportPngBtn.addEventListener("click", handleExportPng);
-introPngBtn.addEventListener("click", handleExportPng);
 
 exportSvgBtn.addEventListener("click", () => withPro("SVG export", () => {
   const snapshot = engine.getSnapshotData();
@@ -916,6 +925,7 @@ exportSvgBtn.addEventListener("click", () => withPro("SVG export", () => {
     themeStyle,
     uppercase: state.uppercase,
   });
+  toast("SVG saved to your downloads");
 }));
 
 recordClipBtn.addEventListener("click", () => withPro("Video export", async () => {
@@ -934,9 +944,11 @@ recordClipBtn.addEventListener("click", () => withPro("Video export", async () =
   });
   recordClipBtn.disabled = false;
   if (result.ok) {
-    flashLabel(recordLabel, "Saved", "5s video");
+    recordLabel.textContent = "5s video";
+    toast("Video saved to your downloads");
   } else {
-    flashLabel(recordLabel, "Not supported here", "5s video");
+    recordLabel.textContent = "5s video";
+    toast("This browser can't record video. Try Chrome or Safari.");
   }
 }));
 
@@ -1102,8 +1114,12 @@ renderStickers(stickersGridEl, STICKER_ITEMS);
 renderStickers(emojiGridEl, EMOJI_ITEMS);
 renderAnimations();
 
-const urlState = decodeSceneUrl();
-const hasCustomUrlScene = Boolean(urlState.phrase || urlState.mode || urlState.font || urlState.theme);
+const sharedState = decodeSceneUrl();
+const hasCustomUrlScene = Boolean(sharedState.phrase || sharedState.mode || sharedState.font || sharedState.theme);
+// A shared link wins. Otherwise carry on from the last design made in this browser.
+const lastScene = hasCustomUrlScene ? "" : String(recall().scene || "");
+const urlState = lastScene ? { ...decodeSceneUrl(lastScene), uiMode: sharedState.uiMode } : sharedState;
+if (lastScene && ["paper", "obsidian"].includes(urlState.theme)) urlState.theme = null; // these two follow light and dark
 initPages();
 initHome();
 initShowcase();
@@ -1154,7 +1170,14 @@ renderPhrase(phraseInput.value, { entrance: true });
 const DEMO_MODES = ["elastic", "wave", "orbit", "magnet"];
 let demoIndex = 0;
 let demoTimerId = null;
-let autoDemoActive = !hasCustomUrlScene && !motionQuery.matches;
+let autoDemoActive = !hasCustomUrlScene && !lastScene && !motionQuery.matches;
+
+// Remember the design a moment after someone changes it.
+let sceneTimer = 0;
+const keepScene = () => { clearTimeout(sceneTimer); sceneTimer = setTimeout(() => remember({ scene: new URL(encodeSceneUrl(state)).search }), 300); };
+for (const type of ["input", "click", "submit"]) VIEWS.studio.addEventListener(type, keepScene);
+document.querySelector(".floating-dock-wrap").addEventListener("click", keepScene);
+phraseInput.addEventListener("focus", () => { if (phraseInput.value === phraseInput.defaultValue) phraseInput.select(); });
 
 function stopAutoDemo() {
   if (!autoDemoActive && demoTimerId === null) return;

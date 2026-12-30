@@ -121,12 +121,13 @@
       <div class="tf-desk-mid">
         <p class="tf-supported" data-sponsor="title"><span>Supported by</span></p>
         <h1 aria-label="Make type misbehave"><type-fling text="Make type"></type-fling><type-fling text="misbehave"></type-fling></h1>
-        <p class="tf-desk-line">Fling the letters. Move the stickers. Then put it on your own site with one tag.</p>
-        <div class="tf-desk-row">
-          <a class="tf-go" href="/library/">Open the library</a>
-          <button class="tf-tag" id="desk-copy" type="button" aria-label="Copy the embed code"><code>&lt;type-fling&gt;</code><span class="tf-copy-icon"><svg class="tf-sheets" viewBox="0 0 18 18" fill="none"><rect x="6" y="6" width="9" height="9" rx="1.750"/><path d="M11.500 3.750A1.750 1.750 0 009.750 2H4a2 2 0 00-2 2v5.750a1.750 1.750 0 001.750 1.750"/></svg><svg class="tf-tick" viewBox="0 0 18 18" fill="none"><path d="M4 9.250l3.250 3.250L14 5.750"/></svg></span></button>
-        </div>
-        <p class="sr-only" id="desk-status" role="status"></p>
+        <p class="tf-desk-line">Type a name, pick a style and watch it move. Then throw the stickers around.</p>
+        <form class="tf-desk-row tf-hello" id="try-form">
+          <label class="sr-only" for="try-input">A name or word</label>
+          <input id="try-input" type="text" maxlength="16" placeholder="Your name" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="go" />
+          <button class="tf-go" type="submit">Make it move</button>
+        </form>
+        <p class="tf-desk-alt"><a id="try-link" href="/library/#word-maker" hidden>Word maker</a><a href="/library/">Browse 480 letters</a> <a href="/docs/">Get the code</a></p>
       </div>
     </section>
 
@@ -172,8 +173,7 @@
   <main class="library-shell tf-page" id="view-library" hidden>
     <div class="library-intro">
       <div class="intro-title-group"><h1 class="intro-title">Library</h1><p class="intro-meta"><span id="lib-count"></span> <i>·</i> <span id="lib-packs"></span> <i>·</i> animated &amp; still <i>·</i> <a class="inline-action" href="/sponsor/">Sponsor a pack</a></p></div>
-      <p class="intro-copy">Letters that move by themselves, with no JavaScript. Take one, a whole pack, or <button type="button" class="inline-action" id="lib-all"></button><span class="tf-pro">Pro</span>, or jump to the <a class="inline-action" href="/docs/#docs-packs">docs</a>.</p>
-      <p class="intro-copy">Which pack fits my project? <a class="inline-action" id="lib-ask" target="_blank" rel="noopener">Ask ChatGPT</a></p>
+      <p class="intro-copy">Type a word, pick a style and download it. Or take single letters from the 12 packs further down.</p>
       <div class="tf-sponsor-row" data-sponsor="title"><span>Sponsor</span></div>
     </div>
 
@@ -181,7 +181,8 @@
       <div class="tf-maker-top"><label for="word-input">Write a word</label><div class="tf-seg" id="lib-motion" role="group" aria-label="Motion"><button type="button" value="animated" aria-pressed="true">Animated</button><button type="button" value="still" aria-pressed="false">Still</button></div></div>
       <input id="word-input" type="text" maxlength="16" value="Hello!" autocomplete="off" spellcheck="false" />
       <div class="tf-maker-stage" id="word-stage"></div>
-      <div class="tf-chips tf-maker-packs" id="word-packs" role="group" aria-label="Pack"></div>
+      <div class="tf-chips tf-maker-packs" id="word-packs" role="group" aria-label="Style"></div>
+      <div class="tf-picks"><label class="tf-pick"><span>Colours</span><select data-look="palette"></select></label></div>
       <div class="tf-maker-actions" id="word-actions">
         <button type="button" class="tf-btn is-primary" value="svg">Download SVG</button>
         <button type="button" class="tf-btn" value="copy">Copy SVG <span class="tf-copy-icon"><svg class="tf-sheets" viewBox="0 0 18 18" fill="none"><rect x="6" y="6" width="9" height="9" rx="1.750"/><path d="M11.500 3.750A1.750 1.750 0 009.750 2H4a2 2 0 00-2 2v5.750a1.750 1.750 0 001.750 1.750"/></svg><svg class="tf-tick" viewBox="0 0 18 18" fill="none"><path d="M4 9.250l3.250 3.250L14 5.750"/></svg></span></button>
@@ -194,14 +195,18 @@
       <div class="tf-maker-top"><label for="name-input">Names, separated by commas</label><div class="tf-seg" id="name-letters" role="group" aria-label="Letters"><button type="button" value="1" aria-pressed="true">1 letter</button><button type="button" value="2" aria-pressed="false">2 letters</button></div></div>
       <input id="name-input" type="text" maxlength="160" value="Maria, Kenji, Ada, Omar, Lin" autocomplete="off" spellcheck="false" />
       <div class="tf-names" id="name-stage"></div>
-      <div class="tf-chips" id="name-packs" role="group" aria-label="Pack"></div>
+      <div class="tf-chips" id="name-packs" role="group" aria-label="Style"></div>
+      <div class="tf-picks"><label class="tf-pick"><span>Shape</span><select data-look="shape"></select></label><label class="tf-pick"><span>Colours</span><select data-look="palette"></select></label></div>
       <div class="tf-maker-actions" id="name-actions"><button type="button" class="tf-btn is-primary" value="files">Download SVGs</button><button type="button" class="tf-btn" value="link">Copy image link</button></div>
       <p>The same name always gets the same letter, pack and colour, so it works as a profile picture for people without a photo.</p>
       <p class="tf-note" id="name-note" role="status"></p>
     </section>
 
+    <section class="tf-all-packs" aria-labelledby="packs-title">
+    <div class="tf-packs-intro"><h2 id="packs-title">All 12 packs</h2><p>Tap a letter to change its colour and download it. Letters move by themselves, with no JavaScript. You can also take <button type="button" class="inline-action" id="lib-all"></button> <span class="tf-pro">Pro</span>, read the <a class="inline-action" href="/docs/#docs-packs">docs</a> or <a class="inline-action" id="lib-ask" target="_blank" rel="noopener">ask ChatGPT which pack fits</a>.</p></div>
     <div class="tf-packs" id="pack-list"></div>
-    <div class="tf-look" role="group" aria-label="Shape and colours"><div id="look-shapes" role="group" aria-label="Shape"></div><label><span id="look-dots" aria-hidden="true"></span><span class="sr-only">Colours</span><select id="look-palette"></select></label></div>
+    <div class="tf-look" role="group" aria-label="Shape and colours"><div id="look-shapes" role="group" aria-label="Shape"></div><label><span id="look-dots" aria-hidden="true"></span><span class="sr-only">Colours</span><select id="look-palette" data-look="palette"></select></label></div>
+    </section>
     <aside class="page-index" aria-label="On this page"><div class="page-index-sticky"><h2 class="index-title">On this page</h2><nav class="index-nav" id="pack-index"></nav></div></aside>
   </main>
 
@@ -225,15 +230,7 @@
           <h1 class="intro-title">Studio</h1>
           <p class="intro-meta">16 type styles <i>·</i> 10 stickers <i>·</i> 10 emoji <i>·</i> 6 motions</p>
         </div>
-        <p class="intro-copy">
-          Type a phrase, then grab the letters. Take it with you as
-          <button type="button" class="inline-action" id="specs-btn"><span id="specs-label">code</span></button>,
-          <button type="button" class="inline-action" id="intro-png-btn">PNG</button>,
-          <button type="button" class="inline-action" id="export-svg-btn">SVG</button><span class="tf-pro">Pro</span>, a
-          <button type="button" class="inline-action" id="record-clip-btn"><span id="record-label">5s video</span></button><span class="tf-pro">Pro</span>, or a
-          <button type="button" class="inline-action" id="share-btn"><span id="share-label">share link</span></button>. You can also
-          <button type="button" class="inline-action" id="share-x-btn">post it on X</button>.
-        </p>
+        <p class="intro-copy">Type a phrase, pick how it moves, then grab the letters and throw them.</p>
         <div class="tf-sponsor-row" data-sponsor="title"><span>Sponsor</span></div>
         <form class="tf-describe" id="prompt-form">
           <label for="prompt-input">Describe it</label>
@@ -297,7 +294,7 @@
           </div>
 
           <div class="command-actions">
-            <button type="button" class="cmd-btn cmd-primary" id="pulse-btn" title="Send shockwave pulse (Space)">
+            <button type="button" class="cmd-btn" id="pulse-btn" title="Give the letters a push (Space)">
               <span>Pulse</span>
             </button>
             <button type="button" class="cmd-btn" id="reset-btn" title="Settle the letters (Esc)">
@@ -307,6 +304,13 @@
               <span>PNG</span>
             </button>
           </div>
+        </div>
+        <div class="tf-maker-actions tf-take" role="group" aria-label="Take it with you">
+          <button type="button" class="tf-btn is-primary" id="specs-btn"><span id="specs-label">Get the code</span></button>
+          <button type="button" class="tf-btn" id="share-btn"><span id="share-label">Copy link</span></button>
+          <button type="button" class="tf-btn" id="share-x-btn">Post on X</button>
+          <button type="button" class="tf-btn" id="export-svg-btn">SVG<span class="tf-pro">Pro</span></button>
+          <button type="button" class="tf-btn" id="record-clip-btn"><span id="record-label">5s video</span><span class="tf-pro">Pro</span></button>
         </div>
         </section>
       </div>
@@ -672,7 +676,7 @@
     <div class="code-dialog tf-pro-dialog" role="dialog" aria-modal="true" aria-labelledby="pro-title">
       <h2 class="dialog-title" id="pro-title"></h2>
       <p class="dialog-sub" id="pro-copy"></p>
-      <div class="tf-dialog-actions"><button type="button" class="tf-btn is-primary" id="pro-trial"></button><a class="tf-btn" id="pro-plans" href="/pricing/">See plans</a><button type="button" class="tf-btn is-quiet" id="pro-close">Not now</button></div>
+      <div class="tf-dialog-actions"><button type="button" class="tf-btn is-primary" id="pro-trial"></button><a class="tf-btn" id="pro-plans" href="/pricing/">See plans</a><button type="button" class="tf-btn" id="pro-free" hidden></button><button type="button" class="tf-btn is-quiet" id="pro-close">Not now</button></div>
     </div>
   </div>
 

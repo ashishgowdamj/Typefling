@@ -105,7 +105,7 @@ export function initHome() {
       field.replaceChildren();
       const all = [...STICKER_ITEMS, ...EMOJI_ITEMS, ...FESTIVE_ITEMS], pick = FESTIVE ? FESTIVE_PICK : PICK, size = narrow ? 29 : Math.max(38, Math.min(56, w / 25));
       // On a phone the buttons can sit side by side, so keep the lower stickers clear of them.
-      const row = document.querySelector(".tf-desk-row").getBoundingClientRect(), clear = narrow ? row.bottom - field.getBoundingClientRect().top + 10 : 0;
+      const row = document.querySelector(".tf-desk-alt").getBoundingClientRect(), clear = narrow ? row.bottom - field.getBoundingClientRect().top + 10 : 0;
       (narrow ? NARROW : WIDE).forEach(([x, y], i) => {
         const r = size * (0.92 + (i % 3) * 0.1);
         add(all.find((s) => s.id === pick[i]), x * W, narrow && y > 0.5 ? Math.max(y * H, clear + r) : y * H, r, i);
@@ -121,9 +121,12 @@ export function initHome() {
   layout();
   initFestive();
 
-  const copy = document.getElementById("desk-copy");
-  copy.addEventListener("click", async () => {
-    const ok = await copyText(copy, `<script src="${SITE_URL}/typefling.js" defer></script>\n\n<type-fling text="Hello there"></type-fling>`);
-    document.getElementById("desk-status").textContent = ok ? "Copied. Paste it into any page." : "Copying is blocked in this browser.";
+  // Try it from the first screen: the name goes straight into the word maker.
+  document.getElementById("try-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const typed = document.getElementById("try-input").value.trim(), word = document.getElementById("word-input");
+    if (typed) { word.value = typed; word.dispatchEvent(new Event("input", { bubbles: true })); }
+    document.getElementById("try-input").blur();
+    document.getElementById("try-link").click();
   });
 }

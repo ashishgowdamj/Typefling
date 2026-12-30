@@ -45,7 +45,7 @@ export function initFestive() {
   const desk = document.querySelector(".tf-desk"), field = document.getElementById("desk-field");
   const quiet = matchMedia("(prefers-reduced-motion: reduce)");
   document.documentElement.dataset.festive = NEW_YEAR ? "newyear" : "";
-  document.querySelector(".tf-desk-line").textContent = "Fling the letters. Throw the snowman. Then put it on your own site with one tag.";
+  document.querySelector(".tf-desk-line").textContent = "Type a name, pick a style and watch it move. Then throw the snowman.";
   field.insertAdjacentHTML("beforebegin", '<svg class="tf-lights" aria-hidden="true"></svg>');
   field.insertAdjacentHTML("afterend", '<canvas class="tf-snow" aria-hidden="true"></canvas>');
   desk.insertAdjacentHTML("beforeend", '<button type="button" class="tf-snow-stop"></button>');
@@ -54,7 +54,8 @@ export function initFestive() {
   let W = 0, H = 0, flakes = [], puffs = [], ground = [], base = [], raf = 0, last = 0, seen = true, wind = 0, color = "#fff";
   let side = false, rockets = [], sparks = [], next = 0.6;
   let on = !quiet.matches;
-  try { if (sessionStorage.getItem("typefling-snow") === "off") on = false; } catch {}
+  const SHOW_KEY = NEW_YEAR ? "typefling-fireworks" : "typefling-snow";
+  try { if (localStorage.getItem(SHOW_KEY) === "off") on = false; } catch {}
 
   const flake = (top) => { const z = Math.random() ** 1.6; return { x: Math.random() * W, y: top ? -10 : Math.random() * H, r: 1.2 + z * 3.6, v: 26 + z * 62, s: Math.random() * 6.3, o: 0.45 + z * 0.55 }; };
   const floor = (x) => { const i = Math.max(0, Math.min(ground.length - 2, x / GAP)), n = Math.floor(i); return ground[n] + (ground[n + 1] - ground[n]) * (i - n); };
@@ -203,7 +204,7 @@ export function initFestive() {
   }
   stop.addEventListener("click", () => {
     on = !on;
-    try { sessionStorage.setItem("typefling-snow", on ? "on" : "off"); } catch {}
+    try { localStorage.setItem(SHOW_KEY, on ? "on" : "off"); } catch {}
     label();
     wake();
   });

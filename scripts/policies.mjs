@@ -75,6 +75,7 @@ export const POLICIES = [
       { h: "What leaves your browser", ul: [
         "Visiting the site: like every website, our host receives your IP address, browser type and the page you asked for, and may keep them in logs for security and to run the service.",
         "Visit counts: Vercel Web Analytics records which page was opened, the site you came from, and your country, browser and device type. It uses no cookies and doesn't build a profile of you. We leave out anything after the page address, so your words, share links and licence keys are never included.",
+        "Your last design: your browser remembers the word, style and settings you used, so they are there when you come back. This stays on your device and is never sent to us. Clearing your browser's data for this site removes it.",
         "The visitor number on this site: your browser keeps a small note that it has been here, so it is counted once. We store only totals. To stop fake visits, we also keep a scrambled form of your IP address for up to a day, then it is deleted.",
         "Using our code on another site: when a page loads the Typefling script or an image link, our host receives the same details for that page's visitors.",
         "Image links: the word or name is part of the address, so it can appear in those logs. Don't put private names in them. The tags and React package draw names in the browser or on your own server instead.",

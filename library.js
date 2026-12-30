@@ -3,6 +3,8 @@ import { CHARS, PACKS, PALETTES, SHAPES, TOTAL, charName, cleanWord, initialsSvg
 import { access, onAccessChange } from "./pro.js";
 import { askLink, copyText, sponsorLine } from "./pages.js";
 import { SITE_URL, SPONSOR_SPOTS } from "./config.js";
+import { recall, remember } from "./remember.js";
+import { toast } from "./toast.js";
 
 const $ = (s, root = document) => root.querySelector(s);
 const uri = (svg) => `data:image/svg+xml,${encodeURIComponent(svg)}`;
@@ -19,6 +21,7 @@ function save(blob, name) {
   link.click();
   link.remove();
   setTimeout(() => URL.revokeObjectURL(link.href), 15000);
+  toast(`Saved ${name}`);
 }
 const saveSvg = (svg, name) => save(new Blob([svg], { type: "image/svg+xml" }), `${name}.svg`);
 
@@ -59,6 +62,9 @@ const DOWN = '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-h
 const proTag = (p) => (p.pro ? '<span class="tf-pro">Pro</span>' : "");
 
 export function initLibrary({ withPro }) {
+  const last = recall();
+  if (Object.hasOwn(PALETTES, last.palette)) look.palette = last.palette;
+  if (SHAPES.includes(last.shape)) look.shape = last.shape;
   const gate = (pack, what, run) => (pack.pro ? withPro(what, run) : run());
 
   /* Packs */
@@ -79,7 +85,7 @@ export function initLibrary({ withPro }) {
   }
 
   // Letters move while a pack is on screen, unless the visitor chose Still.
-  let moving = !reduced.matches;
+  let moving = typeof last.moving === "boolean" ? last.moving : !reduced.matches;
   const seen = new Set();
   function paint(grid) {
     const on = moving && seen.has(grid);
@@ -97,7 +103,7 @@ export function initLibrary({ withPro }) {
     paintWord();
     paintNames();
   };
-  $("#lib-motion").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) setMoving(b.value === "animated"); });
+  $("#lib-motion").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { setMoving(b.value === "animated"); remember({ moving }); } });
 
   $("#pack-list").addEventListener("click", (e) => {
     const zipBtn = e.target.closest("[data-zip]"), more = e.target.closest("[data-more]"), quick = e.target.closest("[data-quick]"), letter = e.target.closest(".tf-letter");
@@ -123,19 +129,25 @@ export function initLibrary({ withPro }) {
   $("#lib-ask").href = askLink(`I'm choosing an animated SVG letter pack from ${SITE_URL}. The packs are: ${PACKS.map((p) => `${p.name} (${p.about})`).join(" ")} Ask me what I'm making, then recommend one and say why.`);
 
   /* Word maker */
-  const word = { pack: "googly" }, input = $("#word-input");
-  $("#word-packs").innerHTML = PACKS.map((p) => `<button type="button" value="${p.id}" aria-pressed="${p.id === word.pack}"><img alt="" width="22" height="22" src="${uri(letterSvg(p.id, "A", { animated: false }))}">${p.name}</button>`).join("");
+  const word = { pack: PACKS.some((p) => p.id === last.pack) ? last.pack : "googly" }, input = $("#word-input");
+  if (typeof last.word === "string" && last.word.trim()) input.value = last.word.slice(0, 16);
+  for (const el of [input, $("#name-input")]) el.addEventListener("focus", () => { if (el.value === el.defaultValue) el.select(); });
+  $("#word-packs").innerHTML = PACKS.map((p) => `<button type="button" value="${p.id}" aria-pressed="${p.id === word.pack}"><img alt="" width="22" height="22" src="${uri(letterSvg(p.id, "A", { animated: false }))}">${p.name}${proTag(p)}</button>`).join("");
   const wordText = () => cleanWord(input.value).trim() || "HELLO";
   function paintWord() {
     const text = wordText(), dropped = [...input.value].some((c) => c.trim() && !cleanWord(c));
     $("#word-stage").innerHTML = `<img alt="${text.replace(/&/g, "&amp;")} in ${packById(word.pack).name} letters" src="${uri(wordSvg(word.pack, text, { palette: look.palette, animated: moving }))}">`;
+    // Say which buttons need Pro before anyone presses them.
+    const pro = packById(word.pack).pro;
+    for (const b of $("#word-actions").children) { b.querySelector(".tf-pro")?.remove(); if (pro || (moving && b.value !== "png")) b.insertAdjacentHTML("beforeend", '<span class="tf-pro">Pro</span>'); }
     $("#word-note").textContent = dropped ? "Letters, numbers and ! ? & # work. Anything else is left out." : "";
   }
-  input.addEventListener("input", paintWord);
+  input.addEventListener("input", () => { paintWord(); remember({ word: input.value }); });
   $("#word-packs").addEventListener("click", (e) => {
     const b = e.target.closest("button");
     if (!b) return;
     word.pack = b.value;
+    remember({ pack: word.pack });
     $("#word-packs").querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b));
     paintWord();
   });
@@ -149,12 +161,12 @@ export function initLibrary({ withPro }) {
     else (moving || p.pro ? withPro : (_, run) => run())(moving ? "A moving word" : `${p.name} words`, async () => {
       if (b.value === "svg") saveSvg(svg, name);
       else if (!(await copyText(b, svg))) $("#word-note").textContent = "Copying is blocked in this browser. Download it instead.";
-    });
+    }, moving && !p.pro ? { label: "Get the still one free", run: () => saveSvg(wordSvg(p.id, text, { palette: look.palette, animated: false }), `${name}-still`) } : undefined);
   });
 
   /* Initials */
   const who = { pack: "any", letters: 1 }, names = $("#name-input");
-  $("#name-packs").innerHTML = `<button type="button" value="any" aria-pressed="true">Mix of free packs</button>` + PACKS.map((p) => `<button type="button" value="${p.id}" aria-pressed="false">${p.name}</button>`).join("");
+  $("#name-packs").innerHTML = `<button type="button" value="any" aria-pressed="true">Mix of free packs</button>` + PACKS.map((p) => `<button type="button" value="${p.id}" aria-pressed="false">${p.name}${proTag(p)}</button>`).join("");
   const nameList = () => { const list = names.value.split(",").map((n) => n.trim()).filter(Boolean).slice(0, 12); return list.length ? list : ["Maria"]; };
   const nameSvg = (n, on = moving) => initialsSvg(n, { pack: who.pack, letters: who.letters, palette: look.palette, shape: look.shape === "none" ? "squircle" : look.shape, animated: on, size: 128 });
   function paintNames() {
@@ -189,17 +201,21 @@ export function initLibrary({ withPro }) {
 
   /* The bar: shape and palette for the whole page */
   $("#look-shapes").innerHTML = SHAPES.map((s) => `<button type="button" value="${s}" aria-pressed="${s === "none"}"><i class="is-${s}" aria-hidden="true"></i>${s === "none" ? "Plain" : s[0].toUpperCase() + s.slice(1)}</button>`).join("");
-  $("#look-palette").innerHTML = Object.entries(PALETTES).map(([id, p]) => `<option value="${id}">${p.name}</option>`).join("");
+  const shapeName = (s) => (s === "none" ? "Plain" : s[0].toUpperCase() + s.slice(1));
+  document.querySelectorAll('[data-look="palette"]').forEach((el) => { el.innerHTML = Object.entries(PALETTES).map(([id, p]) => `<option value="${id}">${p.name}</option>`).join(""); });
+  document.querySelectorAll('[data-look="shape"]').forEach((el) => { el.innerHTML = SHAPES.map((s) => `<option value="${s}">${shapeName(s)}</option>`).join(""); });
   function restyle() {
     const set = PALETTES[look.palette].colors || PACKS[0].colors;
+    document.querySelectorAll("[data-look]").forEach((el) => { el.value = look[el.dataset.look]; });
+    $("#look-shapes").querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b.value === look.shape));
     $("#look-dots").innerHTML = set.slice(0, 4).map((c) => `<i style="background:${c}"></i>`).join("");
     document.querySelectorAll(".tf-letters").forEach((g) => { g.dataset.stale = "1"; paint(g); });
     document.querySelectorAll(".tf-pack-trio").forEach((t) => [...t.children].forEach((img, i) => { img.src = uri(letterSvg(t.closest(".tf-pack").id.slice(5), "ABC"[i], { palette: look.palette, animated: false })); }));
     paintWord();
     paintNames();
   }
-  $("#look-shapes").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { look.shape = b.value; press($("#look-shapes"), b); restyle(); } });
-  $("#look-palette").addEventListener("change", (e) => { look.palette = e.target.value; restyle(); });
+  $("#look-shapes").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { look.shape = b.value; restyle(); remember({ shape: look.shape }); } });
+  document.querySelectorAll("[data-look]").forEach((el) => el.addEventListener("change", () => { look[el.dataset.look] = el.value; restyle(); remember({ [el.dataset.look]: el.value }); }));
 
   /* One letter up close */
   const dialog = $("#letter-dialog"), one = {};

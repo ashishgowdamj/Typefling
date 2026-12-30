@@ -26,8 +26,8 @@ export function encodeSceneUrl(state) {
   return url.toString();
 }
 
-export function decodeSceneUrl() {
-  const params = new URLSearchParams(window.location.search);
+export function decodeSceneUrl(search = window.location.search) {
+  const params = new URLSearchParams(search);
   return {
     phrase: params.get("text"),
     mode: params.get("mode"),
