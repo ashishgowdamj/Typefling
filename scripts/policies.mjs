@@ -75,6 +75,7 @@ export const POLICIES = [
       { h: "What leaves your browser", ul: [
         "Visiting the site: like every website, our host receives your IP address, browser type and the page you asked for, and may keep them in logs for security and to run the service.",
         "Visit counts: Vercel Web Analytics records which page was opened, the site you came from, and your country, browser and device type. It uses no cookies and doesn't build a profile of you. We leave out anything after the page address, so your words, share links and licence keys are never included.",
+        "The visitor number on this site: your browser keeps a small note that it has been here, so it is counted once. We store only totals. To stop fake visits, we also keep a scrambled form of your IP address for up to a day, then it is deleted.",
         "Using our code on another site: when a page loads the Typefling script or an image link, our host receives the same details for that page's visitors.",
         "Image links: the word or name is part of the address, so it can appear in those logs. Don't put private names in them. The tags and React package draw names in the browser or on your own server instead.",
         "Share links: your phrase and settings are part of the address, so anyone with the link can see them.",
@@ -83,7 +84,7 @@ export const POLICIES = [
       ] },
       { h: "When you buy or write to us", p: [`${dodo} collects your name, email, billing details and payment details to take the payment. We can see your name, email, country and what you bought, so we can help you and keep accounts. We can't see your full card number.`, "If you email us, we keep the conversation so we can answer you. If you write on GitHub instead, your message is public."] },
       { h: "Other companies involved", ul: [
-        "Vercel hosts the site and counts visits.",
+        "Vercel hosts the site and counts visits. Upstash stores the visitor totals.",
         "Google Fonts supplies the typefaces, so Google receives your IP address when they load.",
         "GitHub supplies the star count in the header and hosts our code and public messages.",
         "Dodo Payments handles payments and licence keys.",

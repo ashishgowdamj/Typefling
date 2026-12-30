@@ -6,14 +6,14 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url)), PORT = Number(process.argv[2]) || 5193;
 const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".mjs": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".svg": "image/svg+xml", ".png": "image/png", ".txt": "text/plain; charset=utf-8", ".xml": "application/xml", ".json": "application/json" };
-const API = ["word", "letter", "initials"];
+const API = ["word", "letter", "initials", "visits"];
 
 createServer(async (req, res) => {
   try {
     const url = new URL(req.url, `http://localhost:${PORT}`), path = decodeURIComponent(url.pathname);
     const api = path.match(/^\/api\/(\w+)$/)?.[1];
     if (API.includes(api)) {
-      const r = await (await import(`../api/${api}.js`)).GET(new Request(url));
+      const r = await (await import(`../api/${api}.js`))[req.method]?.(new Request(url, { method: req.method, headers: req.headers, ...(req.method === "POST" ? { body: req, duplex: "half" } : {}) })) ?? new Response(null, { status: 405 });
       res.writeHead(r.status, Object.fromEntries(r.headers));
       return res.end(await r.text());
     }

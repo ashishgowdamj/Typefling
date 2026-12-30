@@ -82,6 +82,8 @@ html[data-festive="newyear"][data-ui-mode] .tf-desk { background: linear-gradien
 .tf-own-links { display: flex; gap: 20px; padding-top: 18px; }
 .tf-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 32px; padding: 24px clamp(16px, 3.2vw, 44px) 32px; border-top: 1px solid var(--chrome-rule); color: var(--chrome-muted); font-size: 0.9375rem; }
 .tf-foot p { display: flex; flex-wrap: wrap; gap: 4px 0.3em; margin: 0; }
+.tf-foot i { font-style: normal; }
+@media (max-width: 480px) { .tf-foot i { display: none; } }
 .tf-foot p + p { gap: 6px 22px; }
 .tf-foot a { color: var(--chrome-ink); font-weight: 600; text-underline-offset: 4px; }
 

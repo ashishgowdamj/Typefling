@@ -58,12 +58,6 @@ export const LINKS = {
   newsletter: "",
 };
 
-/**
- * Real numbers from Vercel > Analytics, shown on the Sponsor page. Hidden while this is null. Example:
- * { from: "29 Dec", to: "28 Jan 2027", visitors: 1200, views: 3400, countries: 21 }
- */
-export const STATS = null;
-
 /** Real quotes and real projects only. Both sections appear once you add the first one. */
 export const QUOTES = []; // { name: "Sam", handle: "@sam", text: "What they said", url: "https://x.com/..." }
 export const USED_BY = []; // { name: "Acme", url: "https://acme.com" }

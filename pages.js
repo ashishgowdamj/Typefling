@@ -1,5 +1,5 @@
 /** Docs, Pricing and Sponsor pages. */
-import { CONTACT_URL, LEGAL, LINKS, PAYMENTS, PLANS, QUOTES, REPO_URL, USED_BY, SITE_URL, SPONSOR_SPOTS, STATS, TRIAL_DAYS } from "./config.js";
+import { CONTACT_URL, LEGAL, LINKS, PAYMENTS, PLANS, QUOTES, REPO_URL, USED_BY, SITE_URL, SPONSOR_SPOTS, TRIAL_DAYS } from "./config.js";
 import { PACKS, letterSvg } from "./packs.js";
 import { access, activate, checkoutLink, finishPurchase, onAccessChange, removeLicense, startTrial } from "./pro.js";
 
@@ -7,15 +7,6 @@ const $ = (s, root = document) => root.querySelector(s);
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const ARROW = '<svg class="tf-arrow" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3.500 8.500l5-5M4.250 3.500H8.500v4.250" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 export const COPY_ICON = '<span class="tf-copy-icon"><svg class="tf-sheets" viewBox="0 0 18 18" fill="none"><rect x="6" y="6" width="9" height="9" rx="1.750"/><path d="M11.500 3.750A1.750 1.750 0 009.750 2H4a2 2 0 00-2 2v5.750a1.750 1.750 0 001.750 1.750"/></svg><svg class="tf-tick" viewBox="0 0 18 18" fill="none"><path d="M4 9.250l3.250 3.250L14 5.750"/></svg></span>';
-
-/** Real numbers only: the block stays hidden until STATS is filled in. */
-function renderStats() {
-  $("#sponsor-stats").hidden = !STATS;
-  if (!STATS) return;
-  const n = (x) => Number(x).toLocaleString("en-US");
-  $("#stats-dates").textContent = `${STATS.from} – ${STATS.to}`;
-  $("#stats-list").innerHTML = [[n(STATS.visitors), "Visitors"], [n(STATS.views), "Page views"], [n(STATS.countries), "Countries"]].map(([a, b]) => `<div><dt>${b}</dt><dd>${a}</dd></div>`).join("");
-}
 
 export const askLink = (prompt) => `https://chatgpt.com/?q=${encodeURIComponent(prompt)}`;
 
@@ -177,7 +168,6 @@ export function sponsorLine(id) {
 }
 
 function initSponsor() {
-  renderStats();
   document.querySelectorAll("[data-sponsor]").forEach((el) => { el.insertAdjacentHTML("beforeend", sponsorLine(el.dataset.sponsor)); });
   const mailto = (subject) => `mailto:${LEGAL.email}?subject=${encodeURIComponent(subject)}`;
   const slot = (s) => {
