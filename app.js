@@ -1,6 +1,7 @@
 import { SpringEngine } from "./physics.js";
 import { TactileSound } from "./sound.js";
 import { countView } from "./count.js";
+import { showPlanTag } from "./plan-tag.js";
 import { showStars } from "./stars.js";
 import { parsePromptToScene } from "./prompt-engine.js";
 import {
@@ -1108,6 +1109,7 @@ initHome();
 initShowcase();
 initLibrary({ withPro });
 initSectionObserver();
+showPlanTag();
 refreshLicense();
 setRoute({ initial: true });
 if (urlState.phrase) {
