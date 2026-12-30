@@ -171,7 +171,7 @@ export function initFestive() {
   const wake = () => { if (!raf && seen && W && busy()) { last = performance.now(); raf = requestAnimationFrame(frame); } };
 
   function string() {
-    const top = document.querySelector(".site-header").offsetHeight - 4, count = Math.max(2, Math.round(W / 300)), span = W / count, dip = W < 700 ? 20 : 34;
+    const top = 4, count = Math.max(2, Math.round(W / 300)), span = W / count, dip = W < 700 ? 20 : 34;
     let wire = `M0 ${top}`, bulbs = "";
     for (let s = 0; s < count; s++) {
       wire += `Q${(s + 0.5) * span} ${top + dip * 2} ${(s + 1) * span} ${top}`;

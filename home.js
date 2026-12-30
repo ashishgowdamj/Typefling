@@ -5,8 +5,8 @@ import { SITE_URL } from "./config.js";
 
 const PICK = ["sparkle", "target", "crown", "heart", "em-cool", "em-boom", "em-wow", "smile", "em-fire", "em-eyes", "starburst", "em-rocket", "em-sparkles", "em-disco"];
 // Where each sticker starts, as a share of the desk's width and height.
-const WIDE = [[.08, .25], [.21, .17], [.33, .13], [.79, .17], [.92, .27], [.06, .53], [.94, .54], [.1, .8], [.2, .86], [.31, .91], [.69, .92], [.8, .82], [.9, .8], [.67, .13]];
-const NARROW = [[.15, .2], [.5, .17], [.85, .2], [.13, .76], [.34, .86], [.64, .85], [.87, .76], [.49, .945]];
+const WIDE = [[.08, .25], [.21, .15], [.33, .1], [.79, .15], [.92, .27], [.06, .53], [.94, .54], [.1, .8], [.2, .86], [.31, .91], [.69, .92], [.8, .82], [.9, .8], [.67, .1]];
+const NARROW = [[.15, .12], [.5, .09], [.85, .12], [.13, .76], [.34, .86], [.64, .85], [.87, .76], [.49, .945]];
 
 /** Home page: stickers you can slide and throw around the headline. */
 export function initHome() {
