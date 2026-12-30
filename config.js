@@ -1,7 +1,7 @@
 /**
  * Everything you change before selling. Nothing here is secret: it ships to the browser.
- * Paste payment links from the Dodo Payments dashboard (Products > your product > Share / payment link).
- * An empty link shows as "not open yet" on the site, so nobody can hit a dead checkout.
+ * Product ids come from the Dodo Payments dashboard (Products > your product). Prices here must match Dodo.
+ * A plan with no product shows as "not open yet" on the site, so nobody can hit a dead checkout.
  */
 export const SITE_URL = "https://typefling.vortexlane.in";
 export const REPO_URL = "https://github.com/ashishgowdamj/Typefling";
@@ -17,17 +17,21 @@ export const ROUTES = {
 
 export const PAYMENTS = {
   /** "test" while trying it out, "live" when real cards should work. */
-  mode: "test",
+  mode: "live",
   /** Your Dodo business id (starts with bus_). Keys from any other business are refused. */
-  businessId: "",
+  businessId: "bus_0Nv8CMIewXwnBIUDicO8J",
 };
 
 export const TRIAL_DAYS = 7;
 
+/** A Dodo payment link that brings the buyer back to the pricing page, where their key turns Pro on. */
+const buy = (product) => `https://checkout.dodopayments.com/buy/${product}?quantity=1&redirect_url=${encodeURIComponent(`${SITE_URL}/pricing/`)}`;
+
 export const PLANS = {
-  pro: { name: "Pro", price: "$1.99", per: "month", checkoutUrl: "" },
-  lifetime: { name: "Lifetime", price: "$29.99", per: "one-time", checkoutUrl: "" },
+  pro: { name: "Pro", price: "$1.99", per: "month", product: "pdt_0Nv8SjZhBVRBDjXRSeQQ1" },
+  lifetime: { name: "Lifetime", price: "$29.99", per: "one-time", product: "pdt_0Nv8T5Q2HtbiT5MqN8gUt" },
 };
+for (const plan of Object.values(PLANS)) plan.checkoutUrl = plan.product ? buy(plan.product) : "";
 
 /**
  * Sponsor spots. To fill one, set `sponsor: { name, tagline, url, logo }`.

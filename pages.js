@@ -1,7 +1,7 @@
 /** Docs, Pricing and Sponsor pages. */
 import { CONTACT_URL, LEGAL, LINKS, PAYMENTS, PLANS, QUOTES, REPO_URL, USED_BY, SITE_URL, SPONSOR_SPOTS, STATS, TRIAL_DAYS } from "./config.js";
 import { PACKS, letterSvg } from "./packs.js";
-import { access, activate, checkoutLink, onAccessChange, removeLicense, startTrial } from "./pro.js";
+import { access, activate, checkoutLink, finishPurchase, onAccessChange, removeLicense, startTrial } from "./pro.js";
 
 const $ = (s, root = document) => root.querySelector(s);
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -136,6 +136,11 @@ function initPricing() {
     const result = await activate($("input", form).value);
     btn.disabled = false;
     msg.textContent = result.message;
+  });
+  finishPurchase().then((result) => {
+    if (!result) return;
+    msg.textContent = result.message;
+    $("#pricing-key").scrollIntoView({ block: "center" });
   });
   $("#key-remove").addEventListener("click", async () => {
     await removeLicense();

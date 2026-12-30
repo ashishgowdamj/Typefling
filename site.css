@@ -368,3 +368,5 @@ html:not([data-route="studio"]) #sound-toggle { display: none; }
 .specimen-code { display: none; }
 .live-readout { font: 600 0.75rem var(--font-heading); }
 .cmd-btn, .command-input-wrap { border-radius: 99px; }
+
+.tf-page .tf-plans + .tf-plans-note { margin: 14px 0 0; color: var(--chrome-muted); font-size: 0.875rem; }

@@ -10,6 +10,19 @@ const DAY = 86400000;
 const API = PAYMENTS.mode === "live" ? "https://live.dodopayments.com" : "https://test.dodopayments.com";
 const listeners = new Set();
 
+/**
+ * Dodo sends buyers back with ?status=…&license_key=…&email=…. Read what is needed, then take it out of the
+ * address straight away so the key and email aren't left in history, shared links or visit counts.
+ */
+const receipt = (() => {
+  const url = new URL(location.href), q = url.searchParams;
+  if (!q.has("status") || !(q.has("payment_id") || q.has("subscription_id"))) return null;
+  const found = { status: q.get("status"), key: (q.get("license_key") || "").split(",")[0].trim() };
+  for (const name of ["status", "payment_id", "subscription_id", "license_key", "email"]) q.delete(name);
+  history.replaceState(null, "", url.pathname + url.search + url.hash);
+  return found;
+})();
+
 const read = (key) => { try { return localStorage.getItem(key); } catch { return null; } };
 const write = (key, value) => {
   try { value === null ? localStorage.removeItem(key) : localStorage.setItem(key, value); } catch {}
@@ -61,12 +74,28 @@ export async function activate(rawKey) {
         ? "This key has expired or is already active on its maximum number of devices."
         : "That key wasn't recognised. Check it against your receipt email." };
     }
-    if (data.business_id !== PAYMENTS.businessId) return { ok: false, message: "That key is for a different product." };
+    const ours = data.business_id === PAYMENTS.businessId && Object.values(PLANS).some((p) => p.product === data.product?.product_id);
+    if (!ours) {
+      call("deactivate", { license_key: key, license_key_instance_id: data.id }).catch(() => {}); // don't use up a place on it
+      return { ok: false, message: "That key is for a different product." };
+    }
     write(LICENSE_KEY, JSON.stringify({ key, instance: data.id, checked: Date.now() }));
     return { ok: true, message: "Pro is on. Thank you!" };
   } catch {
     return { ok: false, message: "Couldn't reach the licence server. Check your connection and try again." };
   }
+}
+
+/** After checkout: turn Pro on with the key that came back, and say plainly what happened. Null if nobody just paid. */
+export async function finishPurchase() {
+  if (!receipt) return null;
+  if (receipt.status === "failed" || receipt.status === "cancelled") return { ok: false, message: "The payment didn't go through, so Pro isn't on. You can try again." };
+  if (!receipt.key) return { ok: false, message: "Thank you! Your key is on its way by email. Paste it here to turn Pro on." };
+  if (license()?.key === receipt.key) return { ok: true, message: "Pro is on. Thank you!" };
+  const result = await activate(receipt.key);
+  return result.ok
+    ? { ok: true, message: "Pro is on. Thank you! Your key is in your email too, for your other browsers." }
+    : { ok: false, message: `Thank you for paying! Pro didn't turn on by itself, so paste the key from your email here. (${result.message})` };
 }
 
 export async function removeLicense() {
@@ -86,3 +115,6 @@ export async function refreshLicense() {
     else if (ok) write(LICENSE_KEY, JSON.stringify({ ...saved, checked: Date.now() }));
   } catch {}
 }
+
+// Checkout opens in its own tab. When Pro turns on there, turn it on here too.
+window.addEventListener("storage", (e) => { if (e.key === LICENSE_KEY || e.key === TRIAL_KEY) listeners.forEach((fn) => fn()); });

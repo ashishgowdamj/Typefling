@@ -20,7 +20,7 @@ export const POLICIES = [
         `The free trial gives you Pro for ${TRIAL_DAYS} days in one browser. It needs no card and never turns into a paid plan by itself.`,
         `The ${link("/pricing/", "pricing page")} shows current prices and whether each plan is on sale. Taxes may be added at checkout, depending on where you live.`,
       ] },
-      { h: "Paying", p: [`Payments are handled by ${dodo}, which acts as the merchant of record. That means it is the seller on your receipt, and it takes the payment, handles sales tax and sends the receipt. Its own terms also apply to your purchase. We never see your full card number.`, "After you pay, you get a licence key by email. Paste it on the pricing page to turn Pro on. Each key works on a limited number of browsers, and you can remove it from one to use it on another. Please don't share or resell your key."] },
+      { h: "Paying", p: [`Payments are handled by ${dodo}, which acts as the merchant of record. That means it is the seller on your receipt, and it takes the payment, handles sales tax and sends the receipt. Its own terms also apply to your purchase. We never see your full card number.`, "After you pay, Dodo Payments brings you back here and Pro turns on in that browser. You also get a licence key by email. Paste it on the pricing page to turn Pro on in another one. Each key works on a limited number of browsers, and you can remove it from one to use it on another. Please don't share or resell your key."] },
       { h: "What you can do with the letters", p: ["The four free packs in the React package come under the MIT License, which is generous: use them anywhere, including paid work. For everything you download or export with Pro:"], ul: [
         "You can use it in your own projects and in work for clients, paid or unpaid, with no credit needed.",
         "You can change the colours, size and artwork to suit your project.",
@@ -79,6 +79,7 @@ export const POLICIES = [
         "Image links: the word or name is part of the address, so it can appear in those logs. Don't put private names in them. The tags and React package draw names in the browser or on your own server instead.",
         "Share links: your phrase and settings are part of the address, so anyone with the link can see them.",
         "Licence keys: your key is sent to Dodo Payments when you activate or remove it, and about once a day while you use the site, to check that it still works.",
+        "Coming back from checkout: Dodo Payments adds your key and email to the page address. We use the key to turn Pro on and remove both from the address straight away.",
       ] },
       { h: "When you buy or write to us", p: [`${dodo} collects your name, email, billing details and payment details to take the payment. We can see your name, email, country and what you bought, so we can help you and keep accounts. We can't see your full card number.`, "If you email us, we keep the conversation so we can answer you. If you write on GitHub instead, your message is public."] },
       { h: "Other companies involved", ul: [

@@ -19,13 +19,13 @@ node scripts/dev.mjs
 
 Everything is in `config.js`. Payments use [Dodo Payments](https://dodopayments.com).
 
-1. Create a Pro subscription and a Lifetime one-time product. Turn on licence keys for both.
-2. Paste each product's payment link into `PLANS`. Set the same prices there.
+1. Create a Pro subscription and a Lifetime one-time product. Add a License Key entitlement to both.
+2. Put each product's id (`pdt_…`) in `PLANS`. Set the same prices there.
 3. Put your business id in `PAYMENTS.businessId`.
-4. Try it with `mode: "test"` and a test key, then switch to `"live"` with live links.
+4. Leave `mode: "live"` for real sales. Buyers come back to `/pricing/`, where their key turns Pro on.
 5. For sponsors, create one product per spot and paste its link into `SPONSOR_SPOTS`. When someone books, fill in that spot's `sponsor`.
 
-Until a link is set, the site says the plan isn't on sale yet.
+If a plan has no product, the site says the plan isn't on sale yet.
 
 The trial and the Pro check run in the browser, so a determined developer can get round them. Never put a secret API key in this project.
 
