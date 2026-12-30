@@ -104,6 +104,21 @@ page("/changelog/", { title: "Changelog", about: "What is new in Typefling.", ma
 /* Terms, refunds and privacy */
 for (const o of POLICIES) page(o.path, { title: o.title, about: o.about, main: `${intro(null, o.title, `Last updated ${day(LEGAL.updated)}`, o.about)}
     <article class="tf-post" style="margin-top:20px">${o.sections.map((s) => `<h2>${esc(s.h)}</h2>${(s.p || []).map((t) => `<p>${t}</p>`).join("")}${s.ul ? `<ul>${s.ul.map((t) => `<li>${t}</li>`).join("")}</ul>` : ""}`).join("\n")}</article>` });
+const field = (name, label, attrs, hint = "") => `<label class="tf-field"><span>${label}${hint ? ` <small>${hint}</small>` : ""}</span><input name="${name}" ${attrs} /></label>`;
+page("/sponsor/book/", { list: false, nav: "sponsor", title: "Book a sponsor spot", about: "Put your name in front of the people who use Typefling.", extra: `\n  <link rel="canonical" href="${SITE_URL}/sponsor/book/" />\n  <script type="module" src="/book.js"></script>`, main: `${intro(["/sponsor/", "Sponsor"], "Book a spot", "", "Tell us what to show. It takes about a minute.").replace("<p class=\"intro-copy\"", "<p id=\"book-intro\" class=\"intro-copy\"")}
+    <form class="tf-book" id="book-form" novalidate>
+      <div class="tf-book-spot"><label class="tf-field"><span>Spot</span><select id="book-spot"></select></label><span class="tf-price-pill" id="book-price"></span><div id="book-art" aria-hidden="true"></div><p id="book-about"></p></div>
+      ${field("company", "Company or product", 'type="text" maxlength="60" autocomplete="organization" placeholder="Acme"')}
+      ${field("website", "Website", 'type="text" inputmode="url" maxlength="400" autocomplete="url" autocapitalize="none" spellcheck="false" placeholder="yourcompany.com"')}
+      ${field("tagline", "One line about it", 'type="text" maxlength="90" placeholder="What it does, in a few words"')}
+      ${field("logo", "Link to a square logo", 'type="text" inputmode="url" maxlength="400" autocapitalize="none" spellcheck="false" placeholder="yourcompany.com/logo.png"', "Optional")}
+      ${field("name", "Your name", 'type="text" maxlength="80" autocomplete="name"')}
+      ${field("email", "Your email", 'type="email" inputmode="email" maxlength="254" autocomplete="email" placeholder="you@yourcompany.com"', "Only we see this")}
+      <p id="book-next"></p>
+      <div class="tf-maker-actions"><button class="tf-btn is-primary" type="submit"></button></div>
+      <p class="tf-note" id="book-note" role="status"></p>
+    </form>
+    <section class="tf-book-done" id="book-done" role="status" hidden><h2 id="book-done-title"></h2><p id="book-done-text"></p><a class="tf-btn" href="/sponsor/">Back to Sponsor</a></section>` });
 page("/404.html", { list: false, title: "Page not found", about: "This page has flung itself somewhere else.", main: `${intro(null, "Page not found", "", "There is nothing at this address. It may have moved.")}
     <p style="margin-top:28px;display:flex">${[..."404"].map((c, i) => `<img alt="" width="120" height="120" src="${uri(letterSvg("googly", c, { color: ["#ff6a36", "#2f6bff", "#17b978"][i] }))}">`).join("")}</p>
     <div class="tf-maker-actions" style="margin-top:24px"><a class="tf-btn is-primary" href="/">Go home</a><a class="tf-btn" href="/library/">Open the library</a></div>` });

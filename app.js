@@ -665,7 +665,8 @@ window.addEventListener("popstate", () => setRoute());
 document.addEventListener("click", (e) => {
   const a = e.target.closest?.("a[href]");
   if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target || a.hasAttribute("download") || a.origin !== location.origin) return;
-  const page = a.pathname.split("/")[1];
+  const [, page, deeper] = a.pathname.split("/");
+  if (deeper) return; // a page of its own, such as /sponsor/book/
   if (a.pathname !== "/" && !(VIEWS[page] && page !== "home")) return;
   e.preventDefault();
   if (a.href !== location.href) history.pushState(null, "", a.href);

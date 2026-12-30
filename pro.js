@@ -14,7 +14,7 @@ const listeners = new Set();
  * Dodo sends buyers back with ?status=…&license_key=…&email=…. Read what is needed, then take it out of the
  * address straight away so the key and email aren't left in history, shared links or visit counts.
  */
-const receipt = (() => {
+export const receipt = (() => {
   const url = new URL(location.href), q = url.searchParams;
   if (!q.has("status") || !(q.has("payment_id") || q.has("subscription_id"))) return null;
   const found = { status: q.get("status"), key: (q.get("license_key") || "").split(",")[0].trim() };

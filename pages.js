@@ -169,14 +169,13 @@ export function sponsorLine(id) {
 
 function initSponsor() {
   document.querySelectorAll("[data-sponsor]").forEach((el) => { el.insertAdjacentHTML("beforeend", sponsorLine(el.dataset.sponsor)); });
-  const mailto = (subject) => `mailto:${LEGAL.email}?subject=${encodeURIComponent(subject)}`;
   const slot = (s) => {
     if (s.sponsor) {
       const b = s.sponsor;
       return `<li><p class="tf-slot-note">Currently sponsored by</p><a class="tf-slot is-booked" href="${esc(safeUrl(b.url))}" target="_blank" rel="noopener sponsored">${b.logo ? `<img src="${esc(b.logo)}" alt="" width="36" height="36">` : ""}<strong>${esc(b.name)}</strong>${b.tagline ? `<small>${esc(b.tagline)}</small>` : ""}</a></li>`;
     }
-    const url = checkoutLink(s.checkoutUrl), art = PACKS.find((p) => p.id === s.id);
-    return `<li><a class="tf-slot" href="${esc(url || mailto(`Sponsor Typefling: ${s.label}`))}"${url ? ' target="_blank" rel="noopener"' : ""}>${art ? `<img src="data:image/svg+xml,${encodeURIComponent(letterSvg(art.id, "A", { animated: false }))}" alt="" width="44" height="44">` : ""}<strong>+ Sponsor ${art ? esc(s.label) : "the header"}</strong></a></li>`;
+    const art = PACKS.find((p) => p.id === s.id);
+    return `<li><a class="tf-slot" href="/sponsor/book/?spot=${s.id}">${art ? `<img src="data:image/svg+xml,${encodeURIComponent(letterSvg(art.id, "A", { animated: false }))}" alt="" width="44" height="44">` : ""}<strong>+ Sponsor ${art ? esc(s.label) : "the header"}</strong></a></li>`;
   };
   const [title, navbar, ...rest] = SPONSOR_SPOTS;
   $("#navbar-price").innerHTML = `<strong>${navbar.price}</strong> / ${navbar.per}`;
@@ -200,7 +199,6 @@ function initSponsor() {
   $("#pack-price").innerHTML = `<strong>${rest[0].price}</strong> / ${rest[0].per}`;
   $("#title-slot").innerHTML = slot(title);
   $("#pack-slots").innerHTML = rest.map(slot).join("");
-  document.querySelectorAll("[data-contact]").forEach((a) => { a.href = mailto("Sponsoring Typefling"); a.removeAttribute("target"); });
 }
 
 export function initPages() {

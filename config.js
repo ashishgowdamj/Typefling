@@ -34,15 +34,28 @@ export const PLANS = {
 for (const plan of Object.values(PLANS)) plan.checkoutUrl = plan.product ? buy(plan.product) : "";
 
 /**
+ * The Dodo products sponsors pay for. While one is empty, the booking page collects the details and says a payment link will follow.
+ * Every letter pack uses the same "pack" product.
+ */
+export const SPONSOR_PRODUCTS = { title: "", navbar: "", pack: "" };
+/** Where a sponsor pays. The booking number travels with the payment, so the two can be matched up. */
+export function sponsorCheckout(spot, booking) {
+  const product = SPONSOR_PRODUCTS[spot.id] ?? SPONSOR_PRODUCTS.pack;
+  if (!/^pdt_\w+$/.test(product)) return "";
+  const back = encodeURIComponent(`${SITE_URL}/sponsor/book/?spot=${spot.id}`);
+  return `https://checkout.dodopayments.com/buy/${product}?quantity=1&redirect_url=${back}&metadata_booking=${encodeURIComponent(booking)}&metadata_spot=${spot.id}`;
+}
+
+/**
  * Sponsor spots. To fill one, set `sponsor: { name, tagline, url, logo }`.
  * `logo` is an optional image path. Leave `sponsor` as null while the spot is open.
  */
 export const SPONSOR_SPOTS = [
-  { id: "title", label: "Title sponsor", where: "Home page, Docs and Library", price: "$49", per: "3 months", checkoutUrl: "", sponsor: { name: "Vortex Lane", tagline: "Full-stack engineering and AI development", url: "https://www.vortexlane.in/", logo: "/sponsors/vortex-lane.png" } },
-  { id: "navbar", label: "Header", where: "Header of every page", price: "$29", per: "month", checkoutUrl: "", sponsor: null },
+  { id: "title", label: "Title sponsor", where: "Home page, Docs and Library", price: "$49", per: "3 months", sponsor: { name: "Vortex Lane", tagline: "Full-stack engineering and AI development", url: "https://www.vortexlane.in/", logo: "/sponsors/vortex-lane.png" } },
+  { id: "navbar", label: "Header", where: "Header of every page", price: "$29", per: "month", sponsor: null },
   ...["Googly", "Marker", "Pixel", "Toy blocks", "Neon", "Candy cane", "Retro stack", "Race track", "Sticker", "Marquee", "Monster", "Jelly"].map((label, i) => ({
     id: ["googly", "marker", "pixel", "blocks", "neon", "candy", "stack", "track", "sticker", "marquee", "monster", "jelly"][i],
-    label, where: "Letter pack", price: "$15", per: "month", checkoutUrl: "", sponsor: null,
+    label, where: "Letter pack", price: "$15", per: "month", sponsor: null,
   })),
 ];
 
