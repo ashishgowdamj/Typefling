@@ -2,20 +2,22 @@
  * Two cookie-free counts: the totals shown on the site (api/visits.js), and Vercel's, which only you see in its
  * dashboard under Analytics.
  */
-import { SITE_URL } from "./config.js";
+import { SHOW_VISITS_FROM, SITE_URL } from "./config.js";
 
 const live = globalThis.location?.origin === SITE_URL;
 let started = false;
 const SEEN = "typefling-visited";
 
-/** Put the totals wherever a page asks for them. Those spots stay hidden until there is a real number. */
+/** Put the totals wherever a page asks for them. Those spots stay hidden until SHOW_VISITS_FROM is reached. */
 function show({ visitors, views, since }) {
   const n = (x) => x.toLocaleString("en-US"), fill = (name, text) => document.querySelectorAll(`[data-visit-${name}]`).forEach((el) => { el.textContent = text; });
   fill("visitors", n(visitors));
   fill("noun", visitors === 1 ? "visitor" : "visitors");
   fill("views", n(views));
   fill("since", `since ${new Date(`${since}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}`);
-  document.querySelectorAll("[data-visits]").forEach((el) => { el.hidden = visitors < 1; });
+  const ready = visitors >= SHOW_VISITS_FROM;
+  document.querySelectorAll("[data-visits]").forEach((el) => { el.hidden = !ready; });
+  document.querySelectorAll("[data-before-visits]").forEach((el) => { el.hidden = ready; });
 }
 
 /** Count this view, or on any other address (such as a local copy) only read the totals. Each browser is one visitor. */

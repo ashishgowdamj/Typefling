@@ -58,6 +58,9 @@ export const LINKS = {
   newsletter: "",
 };
 
+/** The visitor count is always real. It stays off the site until it reaches this many. */
+export const SHOW_VISITS_FROM = 100;
+
 /** Real quotes and real projects only. Both sections appear once you add the first one. */
 export const QUOTES = []; // { name: "Sam", handle: "@sam", text: "What they said", url: "https://x.com/..." }
 export const USED_BY = []; // { name: "Acme", url: "https://acme.com" }
