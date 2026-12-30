@@ -4,6 +4,7 @@ import { countView } from "./count.js";
 import { showPlanTag } from "./plan-tag.js";
 import { recall, remember } from "./remember.js";
 import { toast } from "./toast.js";
+import { initSubscribe } from "./subscribe.js";
 import { showStars } from "./stars.js";
 import { parsePromptToScene } from "./prompt-engine.js";
 import {
@@ -1124,6 +1125,7 @@ initPages();
 initHome();
 initShowcase();
 initLibrary({ withPro });
+initSubscribe();
 initSectionObserver();
 showPlanTag();
 refreshLicense();
