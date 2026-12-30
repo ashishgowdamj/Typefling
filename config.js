@@ -37,7 +37,7 @@ for (const plan of Object.values(PLANS)) plan.checkoutUrl = plan.product ? buy(p
  * The Dodo products sponsors pay for. While one is empty, the booking page collects the details and says a payment link will follow.
  * Every letter pack uses the same "pack" product.
  */
-export const SPONSOR_PRODUCTS = { title: "", navbar: "", pack: "" };
+export const SPONSOR_PRODUCTS = { title: "", navbar: "pdt_0NvCeSlGnSUMWKRkrn47W", pack: "pdt_0NvCeMXUcNz7iV5tefreY" };
 /** Where a sponsor pays. The booking number travels with the payment, so the two can be matched up. */
 export function sponsorCheckout(spot, booking) {
   const product = SPONSOR_PRODUCTS[spot.id] ?? SPONSOR_PRODUCTS.pack;

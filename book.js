@@ -21,7 +21,7 @@ function show() {
   $("book-art").innerHTML = pack ? [..."ABC"].map((c) => `<img alt="" width="64" height="64" src="data:image/svg+xml,${encodeURIComponent(letterSvg(pack.id, c, { animated: true }))}">`).join("") : "";
   const pays = Boolean(sponsorCheckout(s, "x"));
   button.textContent = pays ? "Continue to payment" : "Send my details";
-  $("book-next").textContent = pays ? "Next, you pay on Dodo Payments. We check every sponsor before they go live, and if it isn't a fit you get all your money back." : "You don't pay now. We check your details, then email you a payment link.";
+  $("book-next").textContent = pays ? "Next, you pay on Dodo Payments. The price is before tax, and you see the total in your currency before you pay. It renews every month until you cancel. We check every sponsor before they go live, and if it isn't a fit you get all your money back." : "You don't pay now. We check your details, then email you a payment link.";
 }
 pick.addEventListener("change", () => { note.textContent = ""; history.replaceState(null, "", `?spot=${pick.value}`); show(); });
 show();
