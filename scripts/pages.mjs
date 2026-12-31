@@ -9,6 +9,7 @@ import { POLICIES } from "./policies.mjs";
 import { CHANGES, POSTS } from "./posts.mjs";
 import { throwPage } from "./throw.mjs";
 import { COMPONENTS, componentScripts, componentsPage } from "./components.mjs";
+import { CONTROLS } from "./controls.mjs";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const read = (f) => readFileSync(join(ROOT, f), "utf8");
@@ -98,8 +99,8 @@ for (const p of PACKS) {
 
 /* Throw */
 write("components-run.js", componentScripts());
-page("/components/", { nav: "components", shell: "tf-throw cp-page", title: `Components: ${COMPONENTS.length} things people can throw`, about: `${COMPONENTS.length} free HTML components people can grab and throw: toasts, card decks, sale tags, a cookie bar, a pull cord and more. Copy and paste, no dependencies.`,
-  extra: `\n  <script src="/fling-it.js" defer></script>\n  <script type="module" src="/components.js"></script>`, main: componentsPage() });
+page("/components/", { nav: "components", shell: "tf-throw cp-page", title: "Components: controls made of letters", about: `${CONTROLS.length} free website controls where a letter does the work, from a switch to a loader, and ${COMPONENTS.length} pieces people can throw. Copy and paste.`,
+  extra: `\n  <script src="/fling-ui.js" defer></script>\n  <script src="/fling-it.js" defer></script>\n  <script type="module" src="/components.js"></script>`, main: componentsPage() });
 page("/throw/", { nav: "components", shell: "tf-throw", title: "Throw: make anything on your page throwable", about: "One free HTML tag that lets people grab, pull and throw pictures, buttons, notices and cards on your page.",
   extra: `\n  <script src="/fling-it.js" defer></script>\n  <script type="module" src="/throw.js"></script>`, main: throwPage(tray, SITE_URL) });
 
@@ -198,6 +199,9 @@ Modes: elastic, magnet, wave, gravity, orbit.
 <fling-it><img src="shoe.png" alt="Shoe"></fling-it>
 \`\`\`
 Springs back by default. Add hang to swing from the top edge, or away to let it leave the page. "away" fires before it is removed (preventDefault keeps it; detail.x is 1 for right, -1 for left). "letgo" fires after every pull with detail.x and detail.y in pixels. A button with data-fling inside throws it on press. Clicks inside keep working.
+
+Letter controls: add ${SITE_URL}/fling-ui.js, then write a tag.
+${CONTROLS.map((c) => `- ${c.name}: ${c.about} ${c.tag}`).join("\n")}
 
 Ready-made components, with code on the page:
 ${COMPONENTS.map((c) => `- ${c.name}: ${c.about} ${SITE_URL}/components/#${c.id}`).join("\n")}

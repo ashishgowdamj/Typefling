@@ -76,6 +76,20 @@ Modes: elastic, magnet, wave, gravity, orbit.
 ```
 Springs back by default. Add hang to swing from the top edge, or away to let it leave the page. "away" fires before it is removed (preventDefault keeps it; detail.x is 1 for right, -1 for left). "letgo" fires after every pull with detail.x and detail.y in pixels. A button with data-fling inside throws it on press. Clicks inside keep working.
 
+Letter controls: add https://typefling.vortexlane.in/fling-ui.js, then write a tag.
+- Switch: The O sleeps until you slide, throw or press it, then rolls across. <fling-switch label="Alerts"></fling-switch>
+- Like: <3 tips over and closes into a heart. <fling-like count="41"></fling-like>
+- Checkbox: The V jumps up and becomes the tick. <fling-check>Remember me</fling-check>
+- Theme: C is the moon. Press it and it closes into an O, the sun. <fling-theme value="dark"></fling-theme>
+- Copy: The C makes a copy of itself. <fling-copy label="Copy link" value="https://example.com"></fling-copy>
+- Search: The Q is the magnifying glass, and it reads as you type. <fling-search placeholder="Search letters"></fling-search>
+- Progress: The U is a cup that fills up. <fling-progress value="45"></fling-progress>
+- Menu: The E is already a menu icon. Press it and it crosses its bars. <fling-menu></fling-menu>
+- Send: The word throws itself out of the button. <fling-send label="Send" done="Sent"></fling-send>
+- Delete: It asks first. Press again and the letters fall off. <fling-delete></fling-delete>
+- Rating: Slide the face from ugh to WOW. <fling-rating value="2"></fling-rating>
+- Loader: The dot of the i goes for a walk while people wait. <fling-loader></fling-loader>
+
 Ready-made components, with code on the page:
 - Toast: Throw it away, or press the cross. https://typefling.vortexlane.in/components/#toast
 - Notice stack: New ones join the pile. Clear them one throw at a time. https://typefling.vortexlane.in/components/#notices

@@ -46,6 +46,18 @@ It takes its font, size and colour from your CSS, like any other text.
 Tune the feel with `k` (how hard letters pull back) and `c` (how fast they settle), and add a drop shadow with `shadow="#ff5a26"`.
 
 
+## Controls made of letters
+
+Twelve free controls where a letter does the work: the E is a menu, the V becomes the tick, the C is the moon. [Try them all](https://typefling.vortexlane.in/components/).
+
+```html
+<script src="https://typefling.vortexlane.in/fling-ui.js" defer></script>
+
+<fling-switch label="Alerts"></fling-switch>
+<fling-like count="41"></fling-like>
+<fling-loader></fling-loader>
+```
+
 ## Throw anything
 
 `<fling-it>` makes pictures, buttons, notices and cards throwable. Clicks inside keep working. [Copy one of 16 components](https://typefling.vortexlane.in/components/) or [see a full page](https://typefling.vortexlane.in/throw/).

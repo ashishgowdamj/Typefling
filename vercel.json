@@ -1,5 +1,5 @@
 {
   "headers": [
-    { "source": "/(letters.js|letters-core.js|typefling.js|fling-it.js|shoe.webp|hightop.webp|typefling.tgz)", "headers": [{ "key": "Access-Control-Allow-Origin", "value": "*" }] }
+    { "source": "/(letters.js|letters-core.js|typefling.js|fling-it.js|fling-ui.js|shoe.webp|hightop.webp|typefling.tgz)", "headers": [{ "key": "Access-Control-Allow-Origin", "value": "*" }] }
   ]
 }

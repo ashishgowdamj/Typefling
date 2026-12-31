@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Components: 16 things people can throw · Typefling</title>
-  <meta name="description" content="16 free HTML components people can grab and throw: toasts, card decks, sale tags, a cookie bar, a pull cord and more. Copy and paste, no dependencies." />
+  <title>Components: controls made of letters · Typefling</title>
+  <meta name="description" content="12 free website controls where a letter does the work, from a switch to a loader, and 16 pieces people can throw. Copy and paste." />
   <link rel="canonical" href="https://typefling.vortexlane.in/components/" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
-  <meta property="og:title" content="Components: 16 things people can throw" />
-  <meta property="og:description" content="16 free HTML components people can grab and throw: toasts, card decks, sale tags, a cookie bar, a pull cord and more. Copy and paste, no dependencies." />
+  <meta property="og:title" content="Components: controls made of letters" />
+  <meta property="og:description" content="12 free website controls where a letter does the work, from a switch to a loader, and 16 pieces people can throw. Copy and paste." />
   <meta property="og:image" content="https://typefling.vortexlane.in/og-image.png?v=4" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -36,6 +36,7 @@
       } catch (e) {}
     })();
   </script>
+  <script src="/fling-ui.js" defer></script>
   <script src="/fling-it.js" defer></script>
   <script type="module" src="/components.js"></script>
 </head>
@@ -98,13 +99,19 @@
 .fl-toast p { margin: 0; }
 .fl-toast b { display: block; }
 .fl-toast button { width: 44px; height: 44px; border: 0; background: none; color: inherit; font-size: 24px; cursor: pointer; }
+.fl-toast { border-radius: 24px; }
 .fl-stack { display: grid; align-content: end; gap: 8px; width: 300px; max-width: 100%; min-height: 190px; }
 .fl-stack fling-it { display: flex; align-items: center; justify-content: space-between; padding: 4px 4px 4px 18px; background: #fff8e6; color: #181617; font: 500 16px/1.4 system-ui, sans-serif; }
 .fl-stack fling-it button { width: 44px; height: 44px; border: 0; background: none; color: inherit; font-size: 22px; cursor: pointer; }
 .fl-stack-add { min-height: 44px; margin-top: 14px; padding: 0 18px; border: 0; background: #ffc72e; color: #181617; font: 700 15px system-ui, sans-serif; cursor: pointer; }
+.fl-stack fling-it { border-radius: 20px; }
+.fl-stack-add { border-radius: 22px; }
 .fl-cookies { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; max-width: 360px; padding: 20px; border: 2px solid #181617; background: #fff; color: #181617; font: 500 16px/1.4 system-ui, sans-serif; }
 .fl-cookies p { flex: 1 1 100%; margin: 0 0 6px; }
 .fl-cookies button { flex: 1; min-height: 44px; border: 2px solid #181617; background: none; color: inherit; font: inherit; font-weight: 700; cursor: pointer; }
+.fl-cookies { border: 0; border-radius: 28px; }
+.fl-cookies button { border: 0; border-radius: 22px; background: #eceae4; }
+.fl-cookies button[value="yes"] { background: #181617; color: #fff; }
 .fl-deck { position: relative; width: 210px; height: 230px; }
 .fl-deck fling-it { position: absolute; inset: 0; z-index: 1; padding: 20px; border: 2px solid #181617; background: #ffc72e; color: #181617; font: 500 16px/1.4 system-ui, sans-serif; }
 .fl-deck b { display: block; margin-bottom: 8px; font-size: 32px; line-height: 1; }
@@ -112,17 +119,24 @@
 .fl-deck fling-it:nth-child(2) { z-index: 2; rotate: 4deg; }
 .fl-deck fling-it:nth-child(3) { rotate: -4deg; }
 .fl-deck-next { min-height: 44px; margin-top: 18px; border: 0; background: none; color: inherit; font: 700 15px system-ui, sans-serif; text-decoration: underline; cursor: pointer; }
+.fl-deck fling-it { border: 0; border-radius: 28px; }
+.fl-deck fling-it:nth-child(2) { background: #ff8a5c; }
+.fl-deck fling-it:nth-child(3) { background: #bfe4ff; }
 .fl-ask { display: grid; justify-items: center; gap: 14px; color: #181617; font: 500 16px/1.4 system-ui, sans-serif; }
 .fl-ask fling-it { display: grid; place-items: center; width: 220px; height: 150px; background: #181617; color: #fff; }
 .fl-ask b { font-size: 34px; }
 .fl-ask div { display: flex; gap: 8px; }
 .fl-ask button { width: 106px; min-height: 44px; border: 2px solid #181617; background: none; color: inherit; font: inherit; font-weight: 700; cursor: pointer; }
 .fl-ask p { margin: 0; }
+.fl-ask fling-it { border-radius: 32px; }
+.fl-ask button { border: 0; border-radius: 22px; background: #fff; }
 .fl-list { width: 290px; max-width: 100%; min-height: 168px; margin: 0; padding: 0; list-style: none; }
 .fl-list fling-it { display: flex; align-items: center; justify-content: space-between; padding: 4px 4px 4px 18px; border-bottom: 2px solid #181617; background: #fff; color: #181617; font: 500 16px/1.4 system-ui, sans-serif; }
 .fl-list button { width: 44px; height: 46px; border: 0; background: none; color: inherit; font-size: 22px; cursor: pointer; }
 .fl-undo { min-height: 44px; margin-top: 12px; border: 0; background: none; color: inherit; font: 700 15px system-ui, sans-serif; text-decoration: underline; cursor: pointer; }
 .fl-undo:disabled { opacity: 0.55; cursor: default; }
+.fl-list li + li { margin-top: 6px; }
+.fl-list fling-it { border: 0; border-radius: 20px; }
 .fl-photos { position: relative; width: 270px; height: 230px; }
 .fl-photos fling-it { position: absolute; padding: 10px 10px 34px; background: #fff; box-shadow: 0 6px 18px rgb(0 0 0 / 0.28); }
 .fl-photos img { display: block; box-sizing: border-box; width: 140px; height: 124px; padding: 8px; object-fit: contain; }
@@ -132,25 +146,32 @@
 .fl-photos fling-it:nth-child(1) img { background: #0b6b4f; }
 .fl-photos fling-it:nth-child(2) img { background: #2457d6; }
 .fl-photos fling-it:nth-child(3) img { background: #45413d; }
+.fl-photos fling-it { border-radius: 14px; }
+.fl-photos img { border-radius: 8px; }
 .fl-shop { display: flex; align-items: center; gap: 24px; }
 .fl-shop fling-it { touch-action: none; }
 .fl-shop img { display: block; width: 190px; }
 .fl-bag { display: grid; justify-items: center; width: 110px; padding: 20px 8px; border: 2px dashed currentColor; background: none; color: inherit; font: 700 16px system-ui, sans-serif; cursor: pointer; }
 .fl-bag b { font-size: 40px; line-height: 1.1; }
 .fl-bag small { font-weight: 500; }
+.fl-bag { border-radius: 28px; }
 .fl-sale { display: grid; justify-items: center; width: 150px; margin-top: 70px; padding: 44px 0 26px; background: #181617; color: #fff; font: 500 16px/1.4 system-ui, sans-serif; transform-origin: 50% -70px; }
 .fl-sale::before { content: ""; position: absolute; top: -70px; left: 50%; width: 2px; height: 92px; background: #181617; }
 .fl-sale::after { content: ""; position: absolute; top: 14px; left: 50%; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%; background: #ffc72e; }
 .fl-sale b { font-size: 48px; line-height: 1.1; }
+.fl-sale { border-radius: 28px; }
 .fl-coupon { position: relative; width: 280px; height: 150px; background: #fff8e6; color: #181617; font: 500 16px/1.4 system-ui, sans-serif; }
 .fl-coupon p { display: grid; place-content: center; justify-items: center; height: 100%; margin: 0; }
 .fl-coupon b { font-size: 38px; line-height: 1.2; }
 .fl-coupon fling-it { position: absolute; inset: 0; background: #ffc72e; }
 .fl-coupon button { width: 100%; height: 100%; border: 0; background: none; color: #181617; font: 800 26px system-ui, sans-serif; cursor: inherit; }
+.fl-coupon, .fl-coupon fling-it, .fl-coupon button { border-radius: 28px; }
 .fl-button { min-height: 60px; padding: 0 34px; border: 0; background: #181617; color: #fff; font: 800 22px system-ui, sans-serif; cursor: inherit; }
+.fl-button { border-radius: 30px; background: #ff5a26; color: #181617; }
 .fl-sign { margin-top: 64px; transform-origin: 50% -64px; }
 .fl-sign::before { content: ""; position: absolute; bottom: 100%; left: 50%; width: 90px; height: 64px; margin-left: -45px; background: linear-gradient(to bottom right, transparent 48%, #fff8e6 48% 52%, transparent 52%) 0 0 / 50% 100% no-repeat, linear-gradient(to bottom left, transparent 48%, #fff8e6 48% 52%, transparent 52%) 100% 0 / 50% 100% no-repeat; }
 .fl-sign button { width: 210px; height: 104px; border: 6px double #181617; background: #ffc72e; color: #181617; font: 800 36px system-ui, sans-serif; cursor: inherit; }
+.fl-sign button { border: 0; border-radius: 28px; }
 .fl-lamp { position: relative; width: 260px; height: 270px; }
 .fl-lamp i { position: absolute; inset: 0 40px auto; height: 100px; background: #ffc72e; clip-path: polygon(28% 0, 72% 0, 100% 100%, 0 100%); }
 .fl-lamp::before { content: ""; position: absolute; inset: 100px 0 0; background: linear-gradient(#ffc72e66, #ffc72e00); clip-path: polygon(16% 0, 84% 0, 100% 100%, 0 100%); opacity: 0; transition: opacity 0.2s; }
@@ -160,6 +181,7 @@
 .fl-badge { display: grid; justify-items: center; width: 170px; margin-top: 90px; padding: 30px 12px 22px; border: 2px solid #181617; background: #fff; color: #181617; font: 500 16px/1.4 system-ui, sans-serif; transform-origin: 50% -90px; }
 .fl-badge::before { content: ""; position: absolute; bottom: calc(100% - 14px); left: 50%; width: 18px; height: 106px; margin-left: -9px; background: #ff5a26; }
 .fl-badge b { margin-top: 10px; font-size: 21px; }
+.fl-badge { border: 0; border-radius: 28px; }
 .fl-team { display: flex; margin: 0; padding: 0; list-style: none; }
 .fl-team li + li { margin-left: -14px; }
 .fl-team img { display: block; width: 84px; height: 84px; border: 4px solid #fff; border-radius: 50%; background: #fff; }
@@ -167,14 +189,135 @@
 .fl-404-big { margin: 0 0 18px; font: 900 150px/0.85 system-ui, sans-serif; letter-spacing: -0.05em; }
 .fl-404 a { display: inline-block; padding: 12px 0; color: inherit; }
     </style>
-    <section class="tw-wrap cp-top"><h1>16 things people can throw</h1><p>Copy one, paste it into any page, and change the words and colours. They are free and need nothing installed. The ones that do something also work with a keyboard.</p><p><a class="inline-action" href="/throw/">See a full page made with them</a></p></section>
+    <section class="ui-top"><h1 aria-label="Letters that do the work"><span aria-hidden="true"><fling-it>Letters</fling-it> <fling-it>that</fling-it> <fling-it>do</fling-it> <fling-it>the</fling-it> <fling-it>work</fling-it></span></h1>
+      <div class="ui-intro"><p>Twelve free controls for your website. Add one line, then write the tag you want.</p><div class="ui-line1"><code>&lt;script src=&quot;https://typefling.vortexlane.in/fling-ui.js&quot; defer&gt;&lt;/script&gt;</code><button class="ui-text" type="button" data-ui-copy>Copy</button></div></div></section>
+    <section class="ui-grid" aria-label="Controls">
+      <article class="ui-item" id="ui-switch"><div class="ui-stage"><fling-switch label="Alerts"></fling-switch></div><div class="ui-foot"><h2>Switch</h2><button class="ui-text" type="button" data-ui-code aria-label="Code for Switch">Code</button></div>
+        <template data-about="The O sleeps until you slide, throw or press it, then rolls across."><pre><code>&lt;script src=&quot;https://typefling.vortexlane.in/fling-ui.js&quot; defer&gt;&lt;/script&gt;
+
+&lt;fling-switch label=&quot;Alerts&quot;&gt;&lt;/fling-switch&gt;
+
+&lt;script&gt;
+  document.querySelector(&quot;fling-switch&quot;)
+    .addEventListener(&quot;change&quot;, (e) =&gt; {
+      console.log(e.target.checked);
+    });
+&lt;/script&gt;</code></pre><dl><div><dt>checked</dt><dd>start switched on</dd></div><div><dt>label</dt><dd>its name for screen readers</dd></div><div><dt>name, value</dt><dd>sent with a form</dd></div></dl></template></article>
+      <article class="ui-item" id="ui-like"><div class="ui-stage"><fling-like count="41"></fling-like></div><div class="ui-foot"><h2>Like</h2><button class="ui-text" type="button" data-ui-code aria-label="Code for Like">Code</button></div>
+        <template data-about="&lt;3 tips over and closes into a heart."><pre><code>&lt;script src=&quot;https://typefling.vortexlane.in/fling-ui.js&quot; defer&gt;&lt;/script&gt;
+
+&lt;fling-like count=&quot;41&quot;&gt;&lt;/fling-like&gt;
+
+&lt;script&gt;
+  document.querySelector(&quot;fling-like&quot;)
+    .addEventListener(&quot;change&quot;, (e) =&gt; {
+      console.log(e.target.liked);
+    });
+&lt;/script&gt;</code></pre><dl><div><dt>count</dt><dd>likes from other people</dd></div><div><dt>liked</dt><dd>start liked</dd></div><div><dt>label</dt><dd>its name for screen readers</dd></div></dl></template></article>
+      <article class="ui-item" id="ui-check"><div class="ui-stage"><fling-check>Remember me</fling-check></div><div class="ui-foot"><h2>Checkbox</h2><button class="ui-text" type="button" data-ui-code aria-label="Code for Checkbox">Code</button></div>
+        <template data-about="The V jumps up and becomes the tick."><pre><code>&lt;script src=&quot;https://typefling.vortexlane.in/fling-ui.js&quot; defer&gt;&lt;/script&gt;
+
+&lt;fling-check&gt;Remember me&lt;/fling-check&gt;
+
+&lt;script&gt;
+  document.querySelector(&quot;fling-check&quot;)
+    .addEventListener(&quot;change&quot;, (e) =&gt; {
+      console.log(e.target.checked);
+    });
+&lt;/script&gt;</code></pre><dl><div><dt>checked</dt><dd>start ticked</dd></div><div><dt>name, value</dt><dd>sent with a form</dd></div></dl></template></article>
+      <article class="ui-item" id="ui-theme"><div class="ui-stage"><fling-theme value="dark"></fling-theme></div><div class="ui-foot"><h2>Theme</h2><button class="ui-text" type="button" data-ui-code aria-label="Code for Theme">Code</button></div>
+        <template data-about="C is the moon. Press it and it closes into an O, the sun."><pre><code>&lt;script src=&quot;https://typefling.vortexlane.in/fling-ui.js&quot; defer&gt;&lt;/script&gt;
+
+&lt;fling-theme value=&quot;dark&quot;&gt;&lt;/fling-theme&gt;
+
+&lt;script&gt;
+  document.querySelector(&quot;fling-theme&quot;)
+    .addEventListener(&quot;change&quot;, (e) =&gt; {
+      document.documentElement.dataset.theme = e.target.value;
+    });
+&lt;/script&gt;</code></pre><dl><div><dt>value</dt><dd>light or dark</dd></div><div><dt>label</dt><dd>its name for screen readers</dd></div></dl></template></article>
+      <article class="ui-item" id="ui-copy"><div class="ui-stage"><fling-copy label="Copy link" value="https://example.com"></fling-copy></div><div class="ui-foot"><h2>Copy</h2><button class="ui-text" type="button" data-ui-code aria-label="Code for Copy">Code</button></div>
+        <template data-about="The C makes a copy of itself."><pre><code>&lt;script src=&quot;https://typefling.vortexlane.in/fling-ui.js&quot; defer&gt;&lt;/script&gt;
+
+&lt;fling-copy label=&quot;Copy link&quot; value=&quot;https://example.com&quot;&gt;&lt;/fling-copy&gt;</code></pre><dl><div><dt>value</dt><dd>the text to copy; the page address if you leave it out</dd></div><div><dt>label, done</dt><dd>the words before and after</dd></div></dl></template></article>
+      <article class="ui-item" id="ui-search"><div class="ui-stage"><fling-search placeholder="Search letters"></fling-search></div><div class="ui-foot"><h2>Search</h2><button class="ui-text" type="button" data-ui-code aria-label="Code for Search">Code</button></div>
+        <template data-about="The Q is the magnifying glass, and it reads as you type."><pre><code>&lt;script src=&quot;https://typefling.vortexlane.in/fling-ui.js&quot; defer&gt;&lt;/script&gt;
+
+&lt;fling-search placeholder=&quot;Search letters&quot;&gt;&lt;/fling-search&gt;
+
+&lt;script&gt;
+  document.querySelector(&quot;fling-search&quot;)
+    .addEventListener(&quot;search&quot;, (e) =&gt; {
+      console.log(e.detail.value);
+    });
+&lt;/script&gt;</code></pre><dl><div><dt>placeholder</dt><dd>the hint inside</dd></div><div><dt>name, value</dt><dd>sent with a form</dd></div><div><dt>search event</dt><dd>fires on Enter</dd></div></dl></template></article>
+      <article class="ui-item" id="ui-progress"><div class="ui-stage"><fling-progress value="45"></fling-progress></div><div class="ui-foot"><h2>Progress</h2><button class="ui-text" type="button" data-ui-code aria-label="Code for Progress">Code</button></div>
+        <template data-about="The U is a cup that fills up."><pre><code>&lt;script src=&quot;https://typefling.vortexlane.in/fling-ui.js&quot; defer&gt;&lt;/script&gt;
+
+&lt;fling-progress value=&quot;45&quot;&gt;&lt;/fling-progress&gt;
+
+&lt;script&gt;
+  // Change the value and it pours
+  document.querySelector(&quot;fling-progress&quot;).value = 80;
+&lt;/script&gt;</code></pre><dl><div><dt>value</dt><dd>0 to 100</dd></div><div><dt>done</dt><dd>the word at 100</dd></div><div><dt>done event</dt><dd>fires when it is full</dd></div></dl></template></article>
+      <article class="ui-item" id="ui-menu"><div class="ui-stage"><fling-menu></fling-menu></div><div class="ui-foot"><h2>Menu</h2><button class="ui-text" type="button" data-ui-code aria-label="Code for Menu">Code</button></div>
+        <template data-about="The E is already a menu icon. Press it and it crosses its bars."><pre><code>&lt;script src=&quot;https://typefling.vortexlane.in/fling-ui.js&quot; defer&gt;&lt;/script&gt;
+
+&lt;fling-menu&gt;&lt;/fling-menu&gt;
+
+&lt;script&gt;
+  document.querySelector(&quot;fling-menu&quot;)
+    .addEventListener(&quot;toggle&quot;, (e) =&gt; {
+      console.log(e.detail.open);
+    });
+&lt;/script&gt;</code></pre><dl><div><dt>label</dt><dd>its name for screen readers</dd></div><div><dt>open</dt><dd>set it from your code</dd></div></dl></template></article>
+      <article class="ui-item" id="ui-send"><div class="ui-stage"><fling-send label="Send" done="Sent"></fling-send></div><div class="ui-foot"><h2>Send</h2><button class="ui-text" type="button" data-ui-code aria-label="Code for Send">Code</button></div>
+        <template data-about="The word throws itself out of the button."><pre><code>&lt;script src=&quot;https://typefling.vortexlane.in/fling-ui.js&quot; defer&gt;&lt;/script&gt;
+
+&lt;fling-send label=&quot;Send&quot; done=&quot;Sent&quot;&gt;&lt;/fling-send&gt;
+
+&lt;script&gt;
+  document.querySelector(&quot;fling-send&quot;)
+    .addEventListener(&quot;click&quot;, (e) =&gt; {
+      // send your message here
+    });
+&lt;/script&gt;</code></pre><dl><div><dt>label, done</dt><dd>the words before and after</dd></div></dl></template></article>
+      <article class="ui-item" id="ui-delete"><div class="ui-stage"><fling-delete></fling-delete></div><div class="ui-foot"><h2>Delete</h2><button class="ui-text" type="button" data-ui-code aria-label="Code for Delete">Code</button></div>
+        <template data-about="It asks first. Press again and the letters fall off."><pre><code>&lt;script src=&quot;https://typefling.vortexlane.in/fling-ui.js&quot; defer&gt;&lt;/script&gt;
+
+&lt;fling-delete&gt;&lt;/fling-delete&gt;
+
+&lt;script&gt;
+  document.querySelector(&quot;fling-delete&quot;)
+    .addEventListener(&quot;confirm&quot;, (e) =&gt; {
+      // delete it here
+    });
+&lt;/script&gt;</code></pre><dl><div><dt>label, ask, done</dt><dd>the three words</dd></div><div><dt>confirm event</dt><dd>fires after the second press</dd></div></dl></template></article>
+      <article class="ui-item" id="ui-rating"><div class="ui-stage"><fling-rating value="2"></fling-rating></div><div class="ui-foot"><h2>Rating</h2><button class="ui-text" type="button" data-ui-code aria-label="Code for Rating">Code</button></div>
+        <template data-about="Slide the face from ugh to WOW."><pre><code>&lt;script src=&quot;https://typefling.vortexlane.in/fling-ui.js&quot; defer&gt;&lt;/script&gt;
+
+&lt;fling-rating value=&quot;2&quot;&gt;&lt;/fling-rating&gt;
+
+&lt;script&gt;
+  document.querySelector(&quot;fling-rating&quot;)
+    .addEventListener(&quot;change&quot;, (e) =&gt; {
+      console.log(e.target.value);
+    });
+&lt;/script&gt;</code></pre><dl><div><dt>value</dt><dd>1 to 5</dd></div><div><dt>words</dt><dd>your own five, with commas between</dd></div><div><dt>name</dt><dd>sent with a form</dd></div></dl></template></article>
+      <article class="ui-item" id="ui-loader"><div class="ui-stage"><fling-loader></fling-loader></div><div class="ui-foot"><h2>Loader</h2><button class="ui-text" type="button" data-ui-code aria-label="Code for Loader">Code</button></div>
+        <template data-about="The dot of the i goes for a walk while people wait."><pre><code>&lt;script src=&quot;https://typefling.vortexlane.in/fling-ui.js&quot; defer&gt;&lt;/script&gt;
+
+&lt;fling-loader&gt;&lt;/fling-loader&gt;</code></pre><dl><div><dt>label</dt><dd>any word; the dot starts on its i</dd></div></dl></template></article>
+    </section>
+    <dialog class="ui-dialog" aria-labelledby="ui-name"><div class="ui-stage"></div><div class="ui-info"><div class="ui-foot"><h2 id="ui-name"></h2><button class="ui-text" type="button" data-ui-close autofocus>Close</button></div><p></p><div data-ui-body></div><button class="tf-btn is-primary" type="button" data-ui-copy>Copy code</button></div></dialog>
+    <section class="ui-more"><h2>Anything else can be thrown</h2><p>Sixteen ready-made pieces that people can grab and throw. Copy one and change the words and colours. <a class="inline-action" href="/throw/">See a full page made with them</a></p></section>
     <nav class="tw-wrap cp-jump" aria-label="Component groups"><a href="#all-notices">Notices</a><a href="#all-cards">Cards</a><a href="#all-shop">Shop</a><a href="#all-buttons-and-signs">Buttons and signs</a><a href="#all-people-and-pages">People and pages</a></nav>
-    <section class="tw-wrap cp-group" id="all-notices"><h2>Notices</h2><div class="cp-grid">
+    <section class="tw-wrap cp-group" id="all-notices"><h3 class="cp-name">Notices</h3><div class="cp-grid">
       <article class="cp-item" id="toast"><div class="cp-stage"><div class="cp-demo"><fling-it away class="fl-toast" role="status">
   <p><b>Changes saved</b>Your page is up to date.</p>
   <button data-fling aria-label="Close">×</button>
 </fling-it></div></div>
-        <div class="cp-line"><div><h3>Toast</h3><p>Throw it away, or press the cross.</p></div><div class="cp-acts"><button class="tf-btn is-quiet" type="button" data-again aria-label="Start Toast again">Reset</button><button class="tf-btn is-primary" type="button" data-copy aria-label="Copy the code for Toast">Copy code</button></div></div>
+        <div class="cp-line"><div><h4>Toast</h4><p>Throw it away, or press the cross.</p></div><div class="cp-acts"><button class="tf-btn is-quiet" type="button" data-again aria-label="Start Toast again">Reset</button><button class="tf-btn is-primary" type="button" data-copy aria-label="Copy the code for Toast">Copy code</button></div></div>
         <details><summary>View code</summary><div data-code data-lang="HTML"><pre><code>&lt;script src="https://typefling.vortexlane.in/fling-it.js" defer&gt;&lt;/script&gt;
 
 &lt;style&gt;
@@ -182,6 +325,7 @@
 .fl-toast p { margin: 0; }
 .fl-toast b { display: block; }
 .fl-toast button { width: 44px; height: 44px; border: 0; background: none; color: inherit; font-size: 24px; cursor: pointer; }
+.fl-toast { border-radius: 24px; }
 &lt;/style&gt;
 
 &lt;fling-it away class="fl-toast" role="status"&gt;
@@ -193,7 +337,7 @@
   <fling-it away>Your export is ready <button data-fling aria-label="Close">×</button></fling-it>
 </div>
 <button class="fl-stack-add">Send a notice</button></div></div>
-        <div class="cp-line"><div><h3>Notice stack</h3><p>New ones join the pile. Clear them one throw at a time.</p></div><div class="cp-acts"><button class="tf-btn is-quiet" type="button" data-again aria-label="Start Notice stack again">Reset</button><button class="tf-btn is-primary" type="button" data-copy aria-label="Copy the code for Notice stack">Copy code</button></div></div>
+        <div class="cp-line"><div><h4>Notice stack</h4><p>New ones join the pile. Clear them one throw at a time.</p></div><div class="cp-acts"><button class="tf-btn is-quiet" type="button" data-again aria-label="Start Notice stack again">Reset</button><button class="tf-btn is-primary" type="button" data-copy aria-label="Copy the code for Notice stack">Copy code</button></div></div>
         <details><summary>View code</summary><div data-code data-lang="HTML"><pre><code>&lt;script src="https://typefling.vortexlane.in/fling-it.js" defer&gt;&lt;/script&gt;
 
 &lt;style&gt;
@@ -201,6 +345,8 @@
 .fl-stack fling-it { display: flex; align-items: center; justify-content: space-between; padding: 4px 4px 4px 18px; background: #fff8e6; color: #181617; font: 500 16px/1.4 system-ui, sans-serif; }
 .fl-stack fling-it button { width: 44px; height: 44px; border: 0; background: none; color: inherit; font-size: 22px; cursor: pointer; }
 .fl-stack-add { min-height: 44px; margin-top: 14px; padding: 0 18px; border: 0; background: #ffc72e; color: #181617; font: 700 15px system-ui, sans-serif; cursor: pointer; }
+.fl-stack fling-it { border-radius: 20px; }
+.fl-stack-add { border-radius: 22px; }
 &lt;/style&gt;
 
 &lt;div class="fl-stack" role="log" aria-label="Notices"&gt;
@@ -227,13 +373,16 @@
   <button data-fling value="no">No thanks</button>
   <button data-fling value="yes">Allow</button>
 </fling-it></div></div>
-        <div class="cp-line"><div><h3>Cookie bar</h3><p>Throwing it away means no.</p></div><div class="cp-acts"><button class="tf-btn is-quiet" type="button" data-again aria-label="Start Cookie bar again">Reset</button><button class="tf-btn is-primary" type="button" data-copy aria-label="Copy the code for Cookie bar">Copy code</button></div></div>
+        <div class="cp-line"><div><h4>Cookie bar</h4><p>Throwing it away means no.</p></div><div class="cp-acts"><button class="tf-btn is-quiet" type="button" data-again aria-label="Start Cookie bar again">Reset</button><button class="tf-btn is-primary" type="button" data-copy aria-label="Copy the code for Cookie bar">Copy code</button></div></div>
         <details><summary>View code</summary><div data-code data-lang="HTML"><pre><code>&lt;script src="https://typefling.vortexlane.in/fling-it.js" defer&gt;&lt;/script&gt;
 
 &lt;style&gt;
 .fl-cookies { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; max-width: 360px; padding: 20px; border: 2px solid #181617; background: #fff; color: #181617; font: 500 16px/1.4 system-ui, sans-serif; }
 .fl-cookies p { flex: 1 1 100%; margin: 0 0 6px; }
 .fl-cookies button { flex: 1; min-height: 44px; border: 2px solid #181617; background: none; color: inherit; font: inherit; font-weight: 700; cursor: pointer; }
+.fl-cookies { border: 0; border-radius: 28px; }
+.fl-cookies button { border: 0; border-radius: 22px; background: #eceae4; }
+.fl-cookies button[value="yes"] { background: #181617; color: #fff; }
 &lt;/style&gt;
 
 &lt;fling-it away class="fl-cookies" role="region" aria-label="Cookies"&gt;
@@ -251,14 +400,14 @@
 }
 &lt;/script&gt;</code></pre></div></details></article>
     </div></section>
-    <section class="tw-wrap cp-group" id="all-cards"><h2>Cards</h2><div class="cp-grid">
+    <section class="tw-wrap cp-group" id="all-cards"><h3 class="cp-name">Cards</h3><div class="cp-grid">
       <article class="cp-item" id="deck"><div class="cp-stage is-night"><div class="cp-demo"><div class="fl-deck">
   <fling-it away><b>Plan</b>Write down one thing to finish today.</fling-it>
   <fling-it away><b>Build</b>Make the smallest version that works.</fling-it>
   <fling-it away><b>Show</b>Put it in front of one person.</fling-it>
 </div>
 <button class="fl-deck-next">Next card</button></div></div>
-        <div class="cp-line"><div><h3>Card deck</h3><p>Throw the top card and it goes to the back.</p></div><div class="cp-acts"><button class="tf-btn is-quiet" type="button" data-again aria-label="Start Card deck again">Reset</button><button class="tf-btn is-primary" type="button" data-copy aria-label="Copy the code for Card deck">Copy code</button></div></div>
+        <div class="cp-line"><div><h4>Card deck</h4><p>Throw the top card and it goes to the back.</p></div><div class="cp-acts"><button class="tf-btn is-quiet" type="button" data-again aria-label="Start Card deck again">Reset</button><button class="tf-btn is-primary" type="button" data-copy aria-label="Copy the code for Card deck">Copy code</button></div></div>
         <details><summary>View code</summary><div data-code data-lang="HTML"><pre><code>&lt;script src="https://typefling.vortexlane.in/fling-it.js" defer&gt;&lt;/script&gt;
 
 &lt;style&gt;
@@ -269,6 +418,9 @@
 .fl-deck fling-it:nth-child(2) { z-index: 2; rotate: 4deg; }
 .fl-deck fling-it:nth-child(3) { rotate: -4deg; }
 .fl-deck-next { min-height: 44px; margin-top: 18px; border: 0; background: none; color: inherit; font: 700 15px system-ui, sans-serif; text-decoration: underline; cursor: pointer; }
+.fl-deck fling-it { border: 0; border-radius: 28px; }
+.fl-deck fling-it:nth-child(2) { background: #ff8a5c; }
+.fl-deck fling-it:nth-child(3) { background: #bfe4ff; }
 &lt;/style&gt;
 
 &lt;div class="fl-deck"&gt;
@@ -293,7 +445,7 @@
   <div><button value="-1100">No</button><button value="1100">Yes</button></div>
   <p role="status">Throw the card, or press a button.</p>
 </div></div></div>
-        <div class="cp-line"><div><h3>Yes or no</h3><p>Right for yes, left for no.</p></div><div class="cp-acts"><button class="tf-btn is-quiet" type="button" data-again aria-label="Start Yes or no again">Reset</button><button class="tf-btn is-primary" type="button" data-copy aria-label="Copy the code for Yes or no">Copy code</button></div></div>
+        <div class="cp-line"><div><h4>Yes or no</h4><p>Right for yes, left for no.</p></div><div class="cp-acts"><button class="tf-btn is-quiet" type="button" data-again aria-label="Start Yes or no again">Reset</button><button class="tf-btn is-primary" type="button" data-copy aria-label="Copy the code for Yes or no">Copy code</button></div></div>
         <details><summary>View code</summary><div data-code data-lang="HTML"><pre><code>&lt;script src="https://typefling.vortexlane.in/fling-it.js" defer&gt;&lt;/script&gt;
 
 &lt;style&gt;
@@ -303,6 +455,8 @@
 .fl-ask div { display: flex; gap: 8px; }
 .fl-ask button { width: 106px; min-height: 44px; border: 2px solid #181617; background: none; color: inherit; font: inherit; font-weight: 700; cursor: pointer; }
 .fl-ask p { margin: 0; }
+.fl-ask fling-it { border-radius: 32px; }
+.fl-ask button { border: 0; border-radius: 22px; background: #fff; }
 &lt;/style&gt;
 
 &lt;div class="fl-ask"&gt;
@@ -332,7 +486,7 @@
   <li><fling-it away>Book the train <button data-fling aria-label="Delete Book the train">×</button></fling-it></li>
 </ul>
 <button class="fl-undo" disabled>Undo</button></div></div>
-        <div class="cp-line"><div><h3>Throw to delete</h3><p>Throw a row to remove it. Undo brings it back.</p></div><div class="cp-acts"><button class="tf-btn is-quiet" type="button" data-again aria-label="Start Throw to delete again">Reset</button><button class="tf-btn is-primary" type="button" data-copy aria-label="Copy the code for Throw to delete">Copy code</button></div></div>
+        <div class="cp-line"><div><h4>Throw to delete</h4><p>Throw a row to remove it. Undo brings it back.</p></div><div class="cp-acts"><button class="tf-btn is-quiet" type="button" data-again aria-label="Start Throw to delete again">Reset</button><button class="tf-btn is-primary" type="button" data-copy aria-label="Copy the code for Throw to delete">Copy code</button></div></div>
         <details><summary>View code</summary><div data-code data-lang="HTML"><pre><code>&lt;script src="https://typefling.vortexlane.in/fling-it.js" defer&gt;&lt;/script&gt;
 
 &lt;style&gt;
@@ -341,6 +495,8 @@
 .fl-list button { width: 44px; height: 46px; border: 0; background: none; color: inherit; font-size: 22px; cursor: pointer; }
 .fl-undo { min-height: 44px; margin-top: 12px; border: 0; background: none; color: inherit; font: 700 15px system-ui, sans-serif; text-decoration: underline; cursor: pointer; }
 .fl-undo:disabled { opacity: 0.55; cursor: default; }
+.fl-list li + li { margin-top: 6px; }
+.fl-list fling-it { border: 0; border-radius: 20px; }
 &lt;/style&gt;
 
 &lt;ul class="fl-list"&gt;
@@ -373,7 +529,7 @@
   <fling-it><img src="/shoe.webp" alt="Running shoe on blue"></fling-it>
   <fling-it><img src="/hightop.webp" alt="High-top on dark grey"></fling-it>
 </div></div></div>
-        <div class="cp-line"><div><h3>Photo pile</h3><p>Prints on a table. Pull one out to see it.</p></div><div class="cp-acts"><button class="tf-btn is-quiet" type="button" data-again aria-label="Start Photo pile again">Reset</button><button class="tf-btn is-primary" type="button" data-copy aria-label="Copy the code for Photo pile">Copy code</button></div></div>
+        <div class="cp-line"><div><h4>Photo pile</h4><p>Prints on a table. Pull one out to see it.</p></div><div class="cp-acts"><button class="tf-btn is-quiet" type="button" data-again aria-label="Start Photo pile again">Reset</button><button class="tf-btn is-primary" type="button" data-copy aria-label="Copy the code for Photo pile">Copy code</button></div></div>
         <details><summary>View code</summary><div data-code data-lang="HTML"><pre><code>&lt;script src="https://typefling.vortexlane.in/fling-it.js" defer&gt;&lt;/script&gt;
 
 &lt;style&gt;
@@ -386,6 +542,8 @@
 .fl-photos fling-it:nth-child(1) img { background: #0b6b4f; }
 .fl-photos fling-it:nth-child(2) img { background: #2457d6; }
 .fl-photos fling-it:nth-child(3) img { background: #45413d; }
+.fl-photos fling-it { border-radius: 14px; }
+.fl-photos img { border-radius: 8px; }
 &lt;/style&gt;
 
 &lt;div class="fl-photos"&gt;
@@ -394,12 +552,12 @@
   &lt;fling-it&gt;&lt;img src="https://typefling.vortexlane.in/hightop.webp" alt="High-top on dark grey"&gt;&lt;/fling-it&gt;
 &lt;/div&gt;</code></pre></div></details></article>
     </div></section>
-    <section class="tw-wrap cp-group" id="all-shop"><h2>Shop</h2><div class="cp-grid">
+    <section class="tw-wrap cp-group" id="all-shop"><h3 class="cp-name">Shop</h3><div class="cp-grid">
       <article class="cp-item" id="basket"><div class="cp-stage"><div class="cp-demo"><div class="fl-shop">
   <fling-it><img src="/shoe.webp" alt="Orange running shoe"></fling-it>
   <button class="fl-bag">Bag <b>0</b><small>Press to add</small></button>
 </div></div></div>
-        <div class="cp-line"><div><h3>Throw it in the bag</h3><p>Drop the shoe on the bag to add it.</p></div><div class="cp-acts"><button class="tf-btn is-quiet" type="button" data-again aria-label="Start Throw it in the bag again">Reset</button><button class="tf-btn is-primary" type="button" data-copy aria-label="Copy the code for Throw it in the bag">Copy code</button></div></div>
+        <div class="cp-line"><div><h4>Throw it in the bag</h4><p>Drop the shoe on the bag to add it.</p></div><div class="cp-acts"><button class="tf-btn is-quiet" type="button" data-again aria-label="Start Throw it in the bag again">Reset</button><button class="tf-btn is-primary" type="button" data-copy aria-label="Copy the code for Throw it in the bag">Copy code</button></div></div>
         <details><summary>View code</summary><div data-code data-lang="HTML"><pre><code>&lt;script src="https://typefling.vortexlane.in/fling-it.js" defer&gt;&lt;/script&gt;
 
 &lt;style&gt;
@@ -409,6 +567,7 @@
 .fl-bag { display: grid; justify-items: center; width: 110px; padding: 20px 8px; border: 2px dashed currentColor; background: none; color: inherit; font: 700 16px system-ui, sans-serif; cursor: pointer; }
 .fl-bag b { font-size: 40px; line-height: 1.1; }
 .fl-bag small { font-weight: 500; }
+.fl-bag { border-radius: 28px; }
 &lt;/style&gt;
 
 &lt;div class="fl-shop"&gt;
@@ -429,7 +588,7 @@
 }
 &lt;/script&gt;</code></pre></div></details></article>
       <article class="cp-item" id="sale"><div class="cp-stage is-sun is-hung"><div class="cp-demo"><fling-it hang class="fl-sale"><b>30%</b>off today</fling-it></div></div>
-        <div class="cp-line"><div><h3>Sale tag</h3><p>Hangs from any edge and swings.</p></div><div class="cp-acts"><button class="tf-btn is-quiet" type="button" data-again aria-label="Start Sale tag again">Reset</button><button class="tf-btn is-primary" type="button" data-copy aria-label="Copy the code for Sale tag">Copy code</button></div></div>
+        <div class="cp-line"><div><h4>Sale tag</h4><p>Hangs from any edge and swings.</p></div><div class="cp-acts"><button class="tf-btn is-quiet" type="button" data-again aria-label="Start Sale tag again">Reset</button><button class="tf-btn is-primary" type="button" data-copy aria-label="Copy the code for Sale tag">Copy code</button></div></div>
         <details><summary>View code</summary><div data-code data-lang="HTML"><pre><code>&lt;script src="https://typefling.vortexlane.in/fling-it.js" defer&gt;&lt;/script&gt;
 
 &lt;style&gt;
@@ -437,6 +596,7 @@
 .fl-sale::before { content: ""; position: absolute; top: -70px; left: 50%; width: 2px; height: 92px; background: #181617; }
 .fl-sale::after { content: ""; position: absolute; top: 14px; left: 50%; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%; background: #ffc72e; }
 .fl-sale b { font-size: 48px; line-height: 1.1; }
+.fl-sale { border-radius: 28px; }
 &lt;/style&gt;
 
 &lt;fling-it hang class="fl-sale"&gt;&lt;b&gt;30%&lt;/b&gt;off today&lt;/fling-it&gt;</code></pre></div></details></article>
@@ -444,7 +604,7 @@
   <p>Your code<b>FLING10</b></p>
   <fling-it away><button data-fling>Throw me off</button></fling-it>
 </div></div></div>
-        <div class="cp-line"><div><h3>Hidden coupon</h3><p>Throw the cover off to find the code.</p></div><div class="cp-acts"><button class="tf-btn is-quiet" type="button" data-again aria-label="Start Hidden coupon again">Reset</button><button class="tf-btn is-primary" type="button" data-copy aria-label="Copy the code for Hidden coupon">Copy code</button></div></div>
+        <div class="cp-line"><div><h4>Hidden coupon</h4><p>Throw the cover off to find the code.</p></div><div class="cp-acts"><button class="tf-btn is-quiet" type="button" data-again aria-label="Start Hidden coupon again">Reset</button><button class="tf-btn is-primary" type="button" data-copy aria-label="Copy the code for Hidden coupon">Copy code</button></div></div>
         <details><summary>View code</summary><div data-code data-lang="HTML"><pre><code>&lt;script src="https://typefling.vortexlane.in/fling-it.js" defer&gt;&lt;/script&gt;
 
 &lt;style&gt;
@@ -453,6 +613,7 @@
 .fl-coupon b { font-size: 38px; line-height: 1.2; }
 .fl-coupon fling-it { position: absolute; inset: 0; background: #ffc72e; }
 .fl-coupon button { width: 100%; height: 100%; border: 0; background: none; color: #181617; font: 800 26px system-ui, sans-serif; cursor: inherit; }
+.fl-coupon, .fl-coupon fling-it, .fl-coupon button { border-radius: 28px; }
 &lt;/style&gt;
 
 &lt;div class="fl-coupon"&gt;
@@ -469,13 +630,14 @@
 }
 &lt;/script&gt;</code></pre></div></details></article>
     </div></section>
-    <section class="tw-wrap cp-group" id="all-buttons-and-signs"><h2>Buttons and signs</h2><div class="cp-grid">
+    <section class="tw-wrap cp-group" id="all-buttons-and-signs"><h3 class="cp-name">Buttons and signs</h3><div class="cp-grid">
       <article class="cp-item" id="button"><div class="cp-stage"><div class="cp-demo"><fling-it><button class="fl-button">Start for free</button></fling-it></div></div>
-        <div class="cp-line"><div><h3>Springy button</h3><p>Press it and it works. Pull it and it bounces.</p></div><div class="cp-acts"><button class="tf-btn is-quiet" type="button" data-again aria-label="Start Springy button again">Reset</button><button class="tf-btn is-primary" type="button" data-copy aria-label="Copy the code for Springy button">Copy code</button></div></div>
+        <div class="cp-line"><div><h4>Springy button</h4><p>Press it and it works. Pull it and it bounces.</p></div><div class="cp-acts"><button class="tf-btn is-quiet" type="button" data-again aria-label="Start Springy button again">Reset</button><button class="tf-btn is-primary" type="button" data-copy aria-label="Copy the code for Springy button">Copy code</button></div></div>
         <details><summary>View code</summary><div data-code data-lang="HTML"><pre><code>&lt;script src="https://typefling.vortexlane.in/fling-it.js" defer&gt;&lt;/script&gt;
 
 &lt;style&gt;
 .fl-button { min-height: 60px; padding: 0 34px; border: 0; background: #181617; color: #fff; font: 800 22px system-ui, sans-serif; cursor: inherit; }
+.fl-button { border-radius: 30px; background: #ff5a26; color: #181617; }
 &lt;/style&gt;
 
 &lt;fling-it&gt;&lt;button class="fl-button"&gt;Start for free&lt;/button&gt;&lt;/fling-it&gt;
@@ -486,13 +648,14 @@
 }
 &lt;/script&gt;</code></pre></div></details></article>
       <article class="cp-item" id="sign"><div class="cp-stage is-night is-hung"><div class="cp-demo"><fling-it hang class="fl-sign"><button aria-live="polite">Open</button></fling-it></div></div>
-        <div class="cp-line"><div><h3>Shop sign</h3><p>Swing it, or press to turn it over.</p></div><div class="cp-acts"><button class="tf-btn is-quiet" type="button" data-again aria-label="Start Shop sign again">Reset</button><button class="tf-btn is-primary" type="button" data-copy aria-label="Copy the code for Shop sign">Copy code</button></div></div>
+        <div class="cp-line"><div><h4>Shop sign</h4><p>Swing it, or press to turn it over.</p></div><div class="cp-acts"><button class="tf-btn is-quiet" type="button" data-again aria-label="Start Shop sign again">Reset</button><button class="tf-btn is-primary" type="button" data-copy aria-label="Copy the code for Shop sign">Copy code</button></div></div>
         <details><summary>View code</summary><div data-code data-lang="HTML"><pre><code>&lt;script src="https://typefling.vortexlane.in/fling-it.js" defer&gt;&lt;/script&gt;
 
 &lt;style&gt;
 .fl-sign { margin-top: 64px; transform-origin: 50% -64px; }
 .fl-sign::before { content: ""; position: absolute; bottom: 100%; left: 50%; width: 90px; height: 64px; margin-left: -45px; background: linear-gradient(to bottom right, transparent 48%, #fff8e6 48% 52%, transparent 52%) 0 0 / 50% 100% no-repeat, linear-gradient(to bottom left, transparent 48%, #fff8e6 48% 52%, transparent 52%) 100% 0 / 50% 100% no-repeat; }
 .fl-sign button { width: 210px; height: 104px; border: 6px double #181617; background: #ffc72e; color: #181617; font: 800 36px system-ui, sans-serif; cursor: inherit; }
+.fl-sign button { border: 0; border-radius: 28px; }
 &lt;/style&gt;
 
 &lt;fling-it hang class="fl-sign"&gt;&lt;button aria-live="polite"&gt;Open&lt;/button&gt;&lt;/fling-it&gt;
@@ -508,7 +671,7 @@
   <i></i>
   <fling-it><button aria-label="Lamp" aria-pressed="false"></button></fling-it>
 </div></div></div>
-        <div class="cp-line"><div><h3>Pull cord</h3><p>Pull it down to switch the lamp. Use it for dark mode.</p></div><div class="cp-acts"><button class="tf-btn is-quiet" type="button" data-again aria-label="Start Pull cord again">Reset</button><button class="tf-btn is-primary" type="button" data-copy aria-label="Copy the code for Pull cord">Copy code</button></div></div>
+        <div class="cp-line"><div><h4>Pull cord</h4><p>Pull it down to switch the lamp. Use it for dark mode.</p></div><div class="cp-acts"><button class="tf-btn is-quiet" type="button" data-again aria-label="Start Pull cord again">Reset</button><button class="tf-btn is-primary" type="button" data-copy aria-label="Copy the code for Pull cord">Copy code</button></div></div>
         <details><summary>View code</summary><div data-code data-lang="HTML"><pre><code>&lt;script src="https://typefling.vortexlane.in/fling-it.js" defer&gt;&lt;/script&gt;
 
 &lt;style&gt;
@@ -537,18 +700,19 @@
 }
 &lt;/script&gt;</code></pre></div></details></article>
     </div></section>
-    <section class="tw-wrap cp-group" id="all-people-and-pages"><h2>People and pages</h2><div class="cp-grid">
+    <section class="tw-wrap cp-group" id="all-people-and-pages"><h3 class="cp-name">People and pages</h3><div class="cp-grid">
       <article class="cp-item" id="badge"><div class="cp-stage is-hung"><div class="cp-demo"><fling-it hang class="fl-badge">
   <img src="/api/initials?name=Maria&shape=circle" alt="" width="76" height="76">
   <b>Maria Lopez</b>Speaker
 </fling-it></div></div>
-        <div class="cp-line"><div><h3>Name badge</h3><p>For event and speaker pages.</p></div><div class="cp-acts"><button class="tf-btn is-quiet" type="button" data-again aria-label="Start Name badge again">Reset</button><button class="tf-btn is-primary" type="button" data-copy aria-label="Copy the code for Name badge">Copy code</button></div></div>
+        <div class="cp-line"><div><h4>Name badge</h4><p>For event and speaker pages.</p></div><div class="cp-acts"><button class="tf-btn is-quiet" type="button" data-again aria-label="Start Name badge again">Reset</button><button class="tf-btn is-primary" type="button" data-copy aria-label="Copy the code for Name badge">Copy code</button></div></div>
         <details><summary>View code</summary><div data-code data-lang="HTML"><pre><code>&lt;script src="https://typefling.vortexlane.in/fling-it.js" defer&gt;&lt;/script&gt;
 
 &lt;style&gt;
 .fl-badge { display: grid; justify-items: center; width: 170px; margin-top: 90px; padding: 30px 12px 22px; border: 2px solid #181617; background: #fff; color: #181617; font: 500 16px/1.4 system-ui, sans-serif; transform-origin: 50% -90px; }
 .fl-badge::before { content: ""; position: absolute; bottom: calc(100% - 14px); left: 50%; width: 18px; height: 106px; margin-left: -9px; background: #ff5a26; }
 .fl-badge b { margin-top: 10px; font-size: 21px; }
+.fl-badge { border: 0; border-radius: 28px; }
 &lt;/style&gt;
 
 &lt;fling-it hang class="fl-badge"&gt;
@@ -561,7 +725,7 @@
   <li><fling-it><img src="/api/initials?name=Ada&shape=circle" alt="Ada"></fling-it></li>
   <li><fling-it><img src="/api/initials?name=Omar&shape=circle" alt="Omar"></fling-it></li>
 </ul></div></div>
-        <div class="cp-line"><div><h3>Team faces</h3><p>Profile pictures you can poke. Swap in your own photos.</p></div><div class="cp-acts"><button class="tf-btn is-quiet" type="button" data-again aria-label="Start Team faces again">Reset</button><button class="tf-btn is-primary" type="button" data-copy aria-label="Copy the code for Team faces">Copy code</button></div></div>
+        <div class="cp-line"><div><h4>Team faces</h4><p>Profile pictures you can poke. Swap in your own photos.</p></div><div class="cp-acts"><button class="tf-btn is-quiet" type="button" data-again aria-label="Start Team faces again">Reset</button><button class="tf-btn is-primary" type="button" data-copy aria-label="Copy the code for Team faces">Copy code</button></div></div>
         <details><summary>View code</summary><div data-code data-lang="HTML"><pre><code>&lt;script src="https://typefling.vortexlane.in/fling-it.js" defer&gt;&lt;/script&gt;
 
 &lt;style&gt;
@@ -580,7 +744,7 @@
   <div class="fl-404-big" role="img" aria-label="404, page not found"><fling-it>4</fling-it><fling-it>0</fling-it><fling-it>4</fling-it></div>
   <a href="/">Take me home</a>
 </div></div></div>
-        <div class="cp-line"><div><h3>Page not found</h3><p>Give people something to do on a 404.</p></div><div class="cp-acts"><button class="tf-btn is-quiet" type="button" data-again aria-label="Start Page not found again">Reset</button><button class="tf-btn is-primary" type="button" data-copy aria-label="Copy the code for Page not found">Copy code</button></div></div>
+        <div class="cp-line"><div><h4>Page not found</h4><p>Give people something to do on a 404.</p></div><div class="cp-acts"><button class="tf-btn is-quiet" type="button" data-again aria-label="Start Page not found again">Reset</button><button class="tf-btn is-primary" type="button" data-copy aria-label="Copy the code for Page not found">Copy code</button></div></div>
         <details><summary>View code</summary><div data-code data-lang="HTML"><pre><code>&lt;script src="https://typefling.vortexlane.in/fling-it.js" defer&gt;&lt;/script&gt;
 
 &lt;style&gt;

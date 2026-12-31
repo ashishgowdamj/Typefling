@@ -1,5 +1,6 @@
 /** The ready-made components on /components/. Each one is complete: its code is exactly what runs in the demo. */
 import { SITE_URL as S } from "../config.js";
+import { controlsPart } from "./controls.mjs";
 const FONT = "font: 500 16px/1.4 system-ui, sans-serif;";
 
 export const COMPONENTS = [
@@ -65,7 +66,24 @@ export const COMPONENTS = [
   { id: "lost", group: "People and pages", name: "Page not found", about: "Give people something to do on a 404.",
     html: `<div class="fl-404">\n  <div class="fl-404-big" role="img" aria-label="404, page not found"><fling-it>4</fling-it><fling-it>0</fling-it><fling-it>4</fling-it></div>\n  <a href="/">Take me home</a>\n</div>`,
     css: `.fl-404 { text-align: center; font: 700 16px system-ui, sans-serif; }\n.fl-404-big { margin: 0 0 18px; font: 900 150px/0.85 system-ui, sans-serif; letter-spacing: -0.05em; }\n.fl-404 a { display: inline-block; padding: 12px 0; color: inherit; }` },
-].map((c) => ({ js: "", tone: "", ...c, css: c.css.replace(" clip-path: none;", "") }));
+];
+// Rounded corners and softer colours, added to the end of each one's CSS.
+const SOFT = {
+  toast: `.fl-toast { border-radius: 24px; }`,
+  notices: `.fl-stack fling-it { border-radius: 20px; }\n.fl-stack-add { border-radius: 22px; }`,
+  cookies: `.fl-cookies { border: 0; border-radius: 28px; }\n.fl-cookies button { border: 0; border-radius: 22px; background: #eceae4; }\n.fl-cookies button[value="yes"] { background: #181617; color: #fff; }`,
+  deck: `.fl-deck fling-it { border: 0; border-radius: 28px; }\n.fl-deck fling-it:nth-child(2) { background: #ff8a5c; }\n.fl-deck fling-it:nth-child(3) { background: #bfe4ff; }`,
+  choose: `.fl-ask fling-it { border-radius: 32px; }\n.fl-ask button { border: 0; border-radius: 22px; background: #fff; }`,
+  list: `.fl-list li + li { margin-top: 6px; }\n.fl-list fling-it { border: 0; border-radius: 20px; }`,
+  photos: `.fl-photos fling-it { border-radius: 14px; }\n.fl-photos img { border-radius: 8px; }`,
+  basket: `.fl-bag { border-radius: 28px; }`,
+  sale: `.fl-sale { border-radius: 28px; }`,
+  coupon: `.fl-coupon, .fl-coupon fling-it, .fl-coupon button { border-radius: 28px; }`,
+  button: `.fl-button { border-radius: 30px; background: #ff5a26; color: #181617; }`,
+  sign: `.fl-sign button { border: 0; border-radius: 28px; }`,
+  badge: `.fl-badge { border: 0; border-radius: 28px; }`,
+};
+COMPONENTS.forEach((c) => { c.js ??= ""; c.tone ??= ""; c.css = c.css.replace(" clip-path: none;", "") + (SOFT[c.id] ? `\n${SOFT[c.id]}` : ""); });
 
 export const codeOf = (c, site = S) => `<script src="${S}/fling-it.js" defer></script>\n\n<style>\n${c.css}\n</style>\n\n${c.html}${c.js ? `\n\n<script>\n{\n${c.js.replace(/^(?=.)/gm, "  ")}\n}\n</script>` : ""}`.replaceAll(S, site);
 
@@ -73,11 +91,11 @@ const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, 
 export function componentsPage() {
   const groups = [...new Set(COMPONENTS.map((c) => c.group))];
   return `    <style>\n${COMPONENTS.map((c) => c.css.replaceAll(S, "")).join("\n")}\n    </style>
-    <section class="tw-wrap cp-top"><h1>${COMPONENTS.length} things people can throw</h1><p>Copy one, paste it into any page, and change the words and colours. They are free and need nothing installed. The ones that do something also work with a keyboard.</p><p><a class="inline-action" href="/throw/">See a full page made with them</a></p></section>
+${controlsPart()}
     <nav class="tw-wrap cp-jump" aria-label="Component groups">${groups.map((g) => `<a href="#all-${g.toLowerCase().replace(/ /g, "-")}">${g}</a>`).join("")}</nav>
-${groups.map((g) => `    <section class="tw-wrap cp-group" id="all-${g.toLowerCase().replace(/ /g, "-")}"><h2>${g}</h2><div class="cp-grid">
+${groups.map((g) => `    <section class="tw-wrap cp-group" id="all-${g.toLowerCase().replace(/ /g, "-")}"><h3 class="cp-name">${g}</h3><div class="cp-grid">
 ${COMPONENTS.filter((c) => c.group === g).map((c) => `      <article class="cp-item" id="${c.id}"><div class="cp-stage${c.tone ? ` is-${c.tone}` : ""}${c.hung ? " is-hung" : ""}"><div class="cp-demo">${c.html.replaceAll(S, "")}</div></div>
-        <div class="cp-line"><div><h3>${c.name}</h3><p>${c.about}</p></div><div class="cp-acts"><button class="tf-btn is-quiet" type="button" data-again aria-label="Start ${c.name} again">Reset</button><button class="tf-btn is-primary" type="button" data-copy aria-label="Copy the code for ${c.name}">Copy code</button></div></div>
+        <div class="cp-line"><div><h4>${c.name}</h4><p>${c.about}</p></div><div class="cp-acts"><button class="tf-btn is-quiet" type="button" data-again aria-label="Start ${c.name} again">Reset</button><button class="tf-btn is-primary" type="button" data-copy aria-label="Copy the code for ${c.name}">Copy code</button></div></div>
         <details><summary>View code</summary><div data-code data-lang="HTML"><pre><code>${esc(codeOf(c))}</code></pre></div></details></article>`).join("\n")}
     </div></section>`).join("\n")}`;
 }
