@@ -4,6 +4,8 @@
 
 ## Links
 - Library: https://typefling.vortexlane.in/library/
+- Components: https://typefling.vortexlane.in/components/
+- Throw anything (<fling-it>): https://typefling.vortexlane.in/throw/
 - Docs: https://typefling.vortexlane.in/docs/
 - Pricing: https://typefling.vortexlane.in/pricing/
 - Terms of service: https://typefling.vortexlane.in/terms/
@@ -66,6 +68,31 @@ Other entries: `typefling/core` (returns SVG text) and `typefling/web` (register
 <type-fling text="Hello there" mode="elastic"></type-fling>
 ```
 Modes: elastic, magnet, wave, gravity, orbit.
+
+## Anything people can throw
+```html
+<script src="https://typefling.vortexlane.in/fling-it.js" defer></script>
+<fling-it><img src="shoe.png" alt="Shoe"></fling-it>
+```
+Springs back by default. Add hang to swing from the top edge, or away to let it leave the page. "away" fires before it is removed (preventDefault keeps it; detail.x is 1 for right, -1 for left). "letgo" fires after every pull with detail.x and detail.y in pixels. A button with data-fling inside throws it on press. Clicks inside keep working.
+
+Ready-made components, with code on the page:
+- Toast: Throw it away, or press the cross. https://typefling.vortexlane.in/components/#toast
+- Notice stack: New ones join the pile. Clear them one throw at a time. https://typefling.vortexlane.in/components/#notices
+- Cookie bar: Throwing it away means no. https://typefling.vortexlane.in/components/#cookies
+- Card deck: Throw the top card and it goes to the back. https://typefling.vortexlane.in/components/#deck
+- Yes or no: Right for yes, left for no. https://typefling.vortexlane.in/components/#choose
+- Throw to delete: Throw a row to remove it. Undo brings it back. https://typefling.vortexlane.in/components/#list
+- Photo pile: Prints on a table. Pull one out to see it. https://typefling.vortexlane.in/components/#photos
+- Throw it in the bag: Drop the shoe on the bag to add it. https://typefling.vortexlane.in/components/#basket
+- Sale tag: Hangs from any edge and swings. https://typefling.vortexlane.in/components/#sale
+- Hidden coupon: Throw the cover off to find the code. https://typefling.vortexlane.in/components/#coupon
+- Springy button: Press it and it works. Pull it and it bounces. https://typefling.vortexlane.in/components/#button
+- Shop sign: Swing it, or press to turn it over. https://typefling.vortexlane.in/components/#sign
+- Pull cord: Pull it down to switch the lamp. Use it for dark mode. https://typefling.vortexlane.in/components/#lamp
+- Name badge: For event and speaker pages. https://typefling.vortexlane.in/components/#badge
+- Team faces: Profile pictures you can poke. Swap in your own photos. https://typefling.vortexlane.in/components/#team
+- Page not found: Give people something to do on a 404. https://typefling.vortexlane.in/components/#lost
 
 ## Guides
 - How to animate letters in SVG without JavaScript: https://typefling.vortexlane.in/blog/animate-letters-svg-without-javascript/

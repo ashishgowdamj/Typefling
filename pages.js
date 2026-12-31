@@ -53,6 +53,7 @@ const SNIPPETS = {
   selfhost: ["HTML", `<!-- Save typefling.js next to your page -->\n<script src="/typefling.js" defer></script>`],
   style: ["HTML", `<type-fling\n  text="Launch day"\n  shadow="#f0412e"\n  style="font: 700 72px Georgia; color: #2f6bff"\n></type-fling>`],
   pulse: ["JavaScript", `const title = document.querySelector("type-fling");\n\ntitle.pulse();                       // knock the letters outwards\ntitle.setAttribute("mode", "wave");  // change motion at any time`],
+  anything: ["HTML", `<script src="${SITE_URL}/fling-it.js" defer></script>\n\n<fling-it><img src="shoe.png" alt="Shoe"></fling-it>\n<fling-it hang>Sale</fling-it>\n<fling-it away>Your order has shipped</fling-it>`],
   react: ["React", `import { useEffect } from "react";\n\nexport function Fling(props) {\n  useEffect(() => {\n    if (customElements.get("type-fling")) return;\n    const script = document.createElement("script");\n    script.src = "${SITE_URL}/typefling.js";\n    document.head.append(script);\n  }, []);\n\n  return <type-fling {...props} />;\n}\n\n// <Fling text="Hello" mode="magnet" k="300" c="12" />`],
   share: ["URL", `${SITE_URL}/?text=Hello&mode=wave&font=bodoni&theme=cobalt&k=240&c=14`],
 };

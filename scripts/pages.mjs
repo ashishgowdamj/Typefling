@@ -7,6 +7,8 @@ import { CHARS, PACKS, PALETTES, SHAPES, TOTAL, charName, letterSvg } from "../p
 import { LEGAL, ROUTES, SITE_URL, SPONSOR_SPOTS } from "../config.js";
 import { POLICIES } from "./policies.mjs";
 import { CHANGES, POSTS } from "./posts.mjs";
+import { throwPage } from "./throw.mjs";
+import { COMPONENTS, componentScripts, componentsPage } from "./components.mjs";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const read = (f) => readFileSync(join(ROOT, f), "utf8");
@@ -40,7 +42,7 @@ for (const [r, o] of Object.entries(ROUTES)) {
   ];
   write(`${r}/index.html`, swaps.reduce((html, [from, to]) => { const next = html.replace(from, to); if (next === html) throw new Error(`${r}: nothing matched ${from}`); return next; }, home));
 }
-function page(path, { title, about, main, list = true, extra = "", nav = "" }) {
+function page(path, { title, about, main, list = true, extra = "", nav = "", shell = "library-shell tf-page" }) {
   if (list) urls.push(path);
   write(path.endsWith("/") ? `${path.slice(1)}index.html` : path.slice(1), `<!DOCTYPE html>
 <html lang="en" data-theme="paper" data-ui-mode="light" data-route="page">
@@ -66,7 +68,7 @@ function page(path, { title, about, main, list = true, extra = "", nav = "" }) {
 </head>
 <body>
   ${nav ? HEADER.replace(`class="nav-link" data-nav="${nav}"`, `class="nav-link is-active" aria-current="page" data-nav="${nav}"`) : HEADER}
-  <main class="library-shell tf-page">
+  <main class="${shell}">
 ${main}
   </main>
   ${FOOTER}
@@ -93,6 +95,13 @@ for (const p of PACKS) {
       <section class="tf-section"><div><h2>Other packs</h2></div><div class="tf-show-row" style="margin:6px 0;width:100%">${PACKS.filter((o) => o !== p).map((o, i) => `<a href="/packs/${o.id}/"><img loading="lazy" alt="" width="64" height="64" src="${uri(letterSvg(o.id, CHARS[i], { animated: false }))}"><span>${o.name}</span></a>`).join("")}</div></section>
     </div>` });
 }
+
+/* Throw */
+write("components-run.js", componentScripts());
+page("/components/", { nav: "components", shell: "tf-throw cp-page", title: `Components: ${COMPONENTS.length} things people can throw`, about: `${COMPONENTS.length} free HTML components people can grab and throw: toasts, card decks, sale tags, a cookie bar, a pull cord and more. Copy and paste, no dependencies.`,
+  extra: `\n  <script src="/fling-it.js" defer></script>\n  <script type="module" src="/components.js"></script>`, main: componentsPage() });
+page("/throw/", { nav: "components", shell: "tf-throw", title: "Throw: make anything on your page throwable", about: "One free HTML tag that lets people grab, pull and throw pictures, buttons, notices and cards on your page.",
+  extra: `\n  <script src="/fling-it.js" defer></script>\n  <script type="module" src="/throw.js"></script>`, main: throwPage(tray, SITE_URL) });
 
 /* Blog and changelog */
 const block = (b) => (b.p ? `<p>${b.p}</p>` : b.h ? `<h2>${esc(b.h)}</h2>` : b.ul ? `<ul>${b.ul.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>` : tray(b.lang, b.code));
@@ -134,6 +143,8 @@ const llms = `# Typefling
 
 ## Links
 - Library: ${SITE_URL}/library/
+- Components: ${SITE_URL}/components/
+- Throw anything (<fling-it>): ${SITE_URL}/throw/
 - Docs: ${SITE_URL}/docs/
 - Pricing: ${SITE_URL}/pricing/
 ${POLICIES.map((o) => `- ${o.title}: ${SITE_URL}${o.path}`).join("\n")}
@@ -180,6 +191,16 @@ Other entries: \`typefling/core\` (returns SVG text) and \`typefling/web\` (regi
 <type-fling text="Hello there" mode="elastic"></type-fling>
 \`\`\`
 Modes: elastic, magnet, wave, gravity, orbit.
+
+## Anything people can throw
+\`\`\`html
+<script src="${SITE_URL}/fling-it.js" defer></script>
+<fling-it><img src="shoe.png" alt="Shoe"></fling-it>
+\`\`\`
+Springs back by default. Add hang to swing from the top edge, or away to let it leave the page. "away" fires before it is removed (preventDefault keeps it; detail.x is 1 for right, -1 for left). "letgo" fires after every pull with detail.x and detail.y in pixels. A button with data-fling inside throws it on press. Clicks inside keep working.
+
+Ready-made components, with code on the page:
+${COMPONENTS.map((c) => `- ${c.name}: ${c.about} ${SITE_URL}/components/#${c.id}`).join("\n")}
 
 ## Guides
 ${POSTS.map((o) => `- ${o.title}: ${SITE_URL}/blog/${o.slug}/`).join("\n")}

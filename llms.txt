@@ -4,6 +4,8 @@
 
 ## Links
 - Library: https://typefling.vortexlane.in/library/
+- Components: https://typefling.vortexlane.in/components/
+- Throw anything (<fling-it>): https://typefling.vortexlane.in/throw/
 - Docs: https://typefling.vortexlane.in/docs/
 - Pricing: https://typefling.vortexlane.in/pricing/
 - Terms of service: https://typefling.vortexlane.in/terms/

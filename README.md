@@ -45,6 +45,19 @@ It takes its font, size and colour from your CSS, like any other text.
 
 Tune the feel with `k` (how hard letters pull back) and `c` (how fast they settle), and add a drop shadow with `shadow="#ff5a26"`.
 
+
+## Throw anything
+
+`<fling-it>` makes pictures, buttons, notices and cards throwable. Clicks inside keep working. [Copy one of 16 components](https://typefling.vortexlane.in/components/) or [see a full page](https://typefling.vortexlane.in/throw/).
+
+```html
+<script src="https://typefling.vortexlane.in/fling-it.js" defer></script>
+
+<fling-it><img src="shoe.png" alt="Shoe"></fling-it>
+<fling-it hang>Sale</fling-it>
+<fling-it away>Your order has shipped</fling-it>
+```
+
 ## Letter packs
 
 <p align="center"><a href="https://typefling.vortexlane.in/library/"><img src="./readme/packs.png" alt="The letters A, B and C in all twelve packs" width="820" /></a></p>
