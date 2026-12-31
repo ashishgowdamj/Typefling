@@ -10,6 +10,19 @@ html { scrollbar-width: none; }
 .header-inner { max-width: none; gap: 20px; padding-inline: clamp(16px, 3.2vw, 44px); }
 .brand-link { font: 800 1.5rem/1 var(--font-display); letter-spacing: -0.055em; }
 .brand-wordmark i { display: inline-block; font-style: normal; transform: translate(0.05em, 0.05em) rotate(16deg); transform-origin: 20% 80%; transition: transform 380ms var(--ease-spring-soft); }
+.brand-mark { flex: none; width: 44px; height: 44px; margin: 0 7px 0 -4px; overflow: visible; transform-origin: 50% 60%; }
+.brand-wordmark { white-space: nowrap; }
+@media (max-width: 359px) { .brand-link { font-size: 1.25rem; } .brand-mark { width: 36px; height: 36px; margin-right: 4px; } .brand-tag { margin-left: 5px; } }
+.brand-mark :is(.fly-eye, path) { transform-box: fill-box; transform-origin: center; }
+.brand-mark .fly-arm-l { transform-origin: 100% 100%; }
+.brand-mark .fly-arm-r { transform-origin: 0 100%; }
+@media (prefers-reduced-motion: no-preference) {
+  .brand-link:is(:hover, :focus-visible) .brand-mark { animation: fly-fling 900ms cubic-bezier(0.3, 0.7, 0.3, 1); }
+  .brand-link:is(:hover, :focus-visible) .fly-arm-l { animation: fly-wave 300ms ease-in-out 3 alternate; }
+  .brand-link:is(:hover, :focus-visible) .fly-arm-r { animation: fly-wave 300ms ease-in-out 3 alternate-reverse; }
+}
+@keyframes fly-fling { 0% { transform: none; } 14% { transform: translateY(3px) scale(1.1, 0.86); } 55% { transform: translateY(-9px) rotate(300deg); } 78% { transform: translateY(2px) rotate(360deg) scale(1.07, 0.92); } 100% { transform: rotate(360deg); } }
+@keyframes fly-wave { from { transform: rotate(-14deg); } to { transform: rotate(18deg); } }
 .brand-tag { margin-left: 9px; padding: 3px 6px; border-radius: 6px; font: 700 0.6875rem/1.2 var(--font-heading); letter-spacing: 0; vertical-align: 0.42em; }
 .brand-tag.is-license { background: var(--nav-gold); color: #181617; }
 .brand-tag.is-trial { box-shadow: inset 0 0 0 1px currentColor; }

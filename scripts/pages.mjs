@@ -50,7 +50,9 @@ function page(path, { title, about, main, list = true, extra = "", nav = "" }) {
   <title>${esc(title)} · Typefling</title>
   <meta name="description" content="${esc(about)}" />
   ${list ? `<link rel="canonical" href="${SITE_URL}${path}" />` : '<meta name="robots" content="noindex" />'}
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
   <meta property="og:title" content="${esc(title)}" />
   <meta property="og:description" content="${esc(about)}" />
   <meta property="og:image" content="${SHARE}" />
