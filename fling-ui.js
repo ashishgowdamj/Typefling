@@ -193,7 +193,7 @@ button{font:inherit;letter-spacing:inherit;color:inherit;border:0;padding:0;back
 
   /* Q is the magnifying glass. It reads along as you type. */
   class Search extends Letter {
-    css = `:host{width:16em;max-width:100%}.pill{width:100%;justify-content:flex-start;background:${TRACK};padding:0 1.2em 0 .9em;gap:.5em;cursor:text}.pill:focus-within{outline:3px solid ${BLUE};outline-offset:4px}svg{width:2.5em;height:2.5em;flex:none}input{all:unset;flex:1;min-width:0;font:inherit;font-size:max(1em,16px);letter-spacing:inherit;color:${INK};height:100%}input::placeholder{color:#66625a;opacity:1}input::-webkit-search-cancel-button{display:none}`;
+    css = `:host{width:16em;max-width:100%}.pill{width:100%;justify-content:flex-start;background:${TRACK};padding:0 1.2em 0 .9em;gap:.5em;cursor:text}.pill:focus-within{outline:3px solid ${BLUE};outline-offset:4px}svg{width:2.5em;height:2.5em;flex:none}input{all:unset;flex:1;min-width:0;font:inherit;font-size:max(1em,16px);letter-spacing:inherit;color:${INK};height:100%}input:focus-visible{outline:0}input::placeholder{color:#66625a;opacity:1}input::-webkit-search-cancel-button{display:none}`;
     view() { const l = esc(this.at("label", "Search")); return `<label class="pill"><svg class="face" viewBox="0 0 100 100"><g class="q"><circle cx="46" cy="46" r="29" stroke="${BLUE}" stroke-width="19"/><path class="tail" d="M62 62L83 83" stroke="${BLUE}" stroke-width="19"/>${eyes(46, 40, 13, 12)}</g></svg><input type="search" aria-label="${l}" placeholder="${esc(this.at("placeholder", this.at("label", "Search")))}" enterkeyhint="search"></label>`; }
     setup() {
       const i = this.$("input") ; this.r = this.spring(0, 380, 11); i.value = this.at("value", ""); this.form.setFormValue(i.value);
