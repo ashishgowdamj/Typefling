@@ -101,6 +101,8 @@ button{font:inherit;letter-spacing:inherit;color:inherit;border:0;padding:0;back
     mood(m, ms) { const s = this.$(".face"); s.classList.remove("joy", "nap"); if (m) s.classList.add(m); clearTimeout(this.moodTimer); if (ms) this.moodTimer = setTimeout(() => this.mood(this.rest || ""), ms); }
     fire(name = "change", detail) { this.dispatchEvent(new CustomEvent(name, { bubbles: true, composed: true, detail })); }
     say(text) { this.$(".sr").textContent = text; }
+    // Letters that leave the button change to the page's own text colour, so they show on light and dark.
+    leave(c, a, b, time) { const color = getComputedStyle(this).color; c.animate([{ offset: a }, { color, offset: b }, { color }], { ...time, fill: "forwards" }); }
     word(box, text, from) { // swap the label, letter by letter
       this.m = null; box.innerHTML = [...text].map((c) => `<i>${esc(c)}</i>`).join("");
       if (from && !still.matches) [...box.children].forEach((e, i) => e.animate([{ transform: from, opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 420, delay: i * 32, easing: "cubic-bezier(.3,1.7,.5,1)", fill: "backwards" }));
@@ -241,7 +243,7 @@ button{font:inherit;letter-spacing:inherit;color:inherit;border:0;padding:0;back
       const w = this.$(".w"), b = this.$("button"), label = this.at("label", "Send"); this.$("button .sr").textContent = label; this.word(w, label);
       b.addEventListener("click", (e) => {
         if (this.busy) { e.stopPropagation(); return; } this.busy = true; const out = this.at("done", "Sent"), n = w.children.length; this.kick(-120, 40, -30); setTimeout(() => this.kick(170, -60, 50), 150);
-        if (!still.matches) [...w.children].forEach((c, i) => c.animate([{ transform: "none" }, { transform: "translate(-.18em,.1em) rotate(-14deg)", offset: 0.22, easing: "cubic-bezier(.5,0,.9,.6)" }, { transform: `translate(${5 + i * 0.6}em,-${2.4 + (i % 3) * 0.9}em) rotate(${220 + i * 70}deg)`, opacity: 1, offset: 0.9 }, { transform: `translate(${7 + i * 0.6}em,-${2.2 + (i % 3)}em) rotate(${300 + i * 80}deg)`, opacity: 0 }], { duration: 620, delay: (n - 1 - i) * 45, fill: "forwards" }));
+        if (!still.matches) [...w.children].forEach((c, i) => { const time = { duration: 620, delay: (n - 1 - i) * 45 }; this.leave(c, 0.4, 0.6, time); c.animate([{ transform: "none" }, { transform: "translate(-.18em,.1em) rotate(-14deg)", offset: 0.22, easing: "cubic-bezier(.5,0,.9,.6)" }, { transform: `translate(${5 + i * 0.6}em,-${2.4 + (i % 3) * 0.9}em) rotate(${220 + i * 70}deg)`, opacity: 1, offset: 0.9 }, { transform: `translate(${7 + i * 0.6}em,-${2.2 + (i % 3)}em) rotate(${300 + i * 80}deg)`, opacity: 0 }], { ...time, fill: "forwards" }); });
         this.timer = setTimeout(() => { this.word(w, out, "translateY(1.2em)"); this.$('[role="status"]').textContent = out; this.timer = setTimeout(() => { this.word(w, label, "translateX(-1em)"); this.$('[role="status"]').textContent = ""; this.busy = false; }, 1700); }, still.matches ? 0 : 640 + n * 40);
       });
     }
@@ -260,7 +262,7 @@ button{font:inherit;letter-spacing:inherit;color:inherit;border:0;padding:0;back
         if (this.state === 2) return;
         if (!this.state) { this.state = 1; this.kick(0, -130, 60); b.classList.add("sure"); show(ask, "scale(.4)"); this.timer = setTimeout(calm, 3500); return; }
         clearTimeout(this.timer); this.state = 2; this.kick(0, 200, -40); b.classList.remove("sure"); show(label);
-        if (!still.matches) [...w.children].forEach((c, i) => { const d = (i * 37 % 5 - 2) * 0.5; c.animate([{ transform: "none" }, { transform: `translate(${d * 0.3}em,-.7em) rotate(${d * 20}deg)`, offset: 0.25, easing: "cubic-bezier(.5,0,1,.6)" }, { transform: `translate(${d}em,7em) rotate(${d * 150}deg)`, opacity: 1, offset: 0.92 }, { transform: `translate(${d}em,8em) rotate(${d * 170}deg)`, opacity: 0 }], { duration: 760, delay: i * 38, fill: "forwards" }); });
+        if (!still.matches) [...w.children].forEach((c, i) => { const d = (i * 37 % 5 - 2) * 0.5, time = { duration: 760, delay: i * 38 }; this.leave(c, 0.45, 0.6, time); c.animate([{ transform: "none" }, { transform: `translate(${d * 0.3}em,-.7em) rotate(${d * 20}deg)`, offset: 0.25, easing: "cubic-bezier(.5,0,1,.6)" }, { transform: `translate(${d}em,7em) rotate(${d * 150}deg)`, opacity: 1, offset: 0.92 }, { transform: `translate(${d}em,8em) rotate(${d * 170}deg)`, opacity: 0 }], { ...time, fill: "forwards" }); });
         this.timer = setTimeout(() => { show(done, "translateY(-.8em)"); this.fire("confirm"); this.timer = setTimeout(() => { this.state = 0; show(label, "translateY(-.8em)"); }, 1700); }, still.matches ? 0 : 800);
       };
     }
